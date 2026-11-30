@@ -1,6 +1,9 @@
 import { Stack } from '../ui/layout/Stack.jsx'
 import { LOCKOUT, lockoutView } from './lockout.js'
 
+// MLB.com's own photo for the 2021 lockout story (a ball on an empty mound),
+// off MLB's image CDN in the deck's 5x2 cut, like the spring countdown's photo.
+const PHOTO = 'https://img.mlbstatic.com/mlb-images/image/private/t_5x2/t_w1080/mlb/viid7w3ztnqmjpjoihzm.jpg'
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const shortDate = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`
 
@@ -12,12 +15,16 @@ export function LockoutCard({ winter }) {
   const { headline, toOpening, bar, status } = view
 
   return (
-    <article className="lockout" aria-label="Labor watch">
-      <Stack gap="snug">
-      <p className="lockout__eyebrow">Labor watch</p>
-      <p className="lockout__big">
-        {headline.lead} <b>{headline.mark}</b>
-      </p>
+    <article className="deck-sign lockout" aria-label="Labor watch">
+      <div className="deck-sign__photo">
+        <img src={PHOTO} alt="" loading="lazy" decoding="async" />
+        <div className="deck-sign__cap">
+          <h2 className="deck-sign__head">
+            {headline.lead} {headline.mark}
+          </h2>
+        </div>
+      </div>
+      <Stack gap="snug" className="deck-sign__deal">
       {toOpening != null && (
         <p className="lockout__od">
           <span>Opening Day</span> {shortDate(winter.openingDay)} · {toOpening} {toOpening === 1 ? 'day' : 'days'}
