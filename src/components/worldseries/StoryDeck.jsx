@@ -45,7 +45,9 @@ export function StoryDeck({ bracket, winter }) {
   // The lockout leads while it is news (Gary, 2026-11-30); it drops out on Opening Day.
   const lockout = winter && lockoutView(winter.today, winter.openingDay) ? [{ id: 'lockout', tab: 'Lockout' }] : []
   const slides = [...lockout, { id: 'ws', tab: 'World Series' }, ...STORIES.filter((s) => s.season === bracket.season)]
-  const [at, setAt] = useState(0)
+  const [rawAt, setAt] = useState(0)
+  // The lockout slide drops out on Opening Day; wrap so an open page never lands past the end.
+  const at = rawAt % slides.length
   // Hover and focus each pause it; a touch ends with pointerleave while focus stays inside, so the
   // two are kept apart. Paused stops it for good (WCAG 2.2.2), as does using an arrow.
   const [hover, setHover] = useState(false)

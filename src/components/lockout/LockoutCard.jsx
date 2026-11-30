@@ -12,7 +12,7 @@ const longDate = (iso) => `${FULL_MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(
 export function LockoutCard({ winter }) {
   const view = lockoutView(winter.today, winter.openingDay)
   if (!view) return null
-  const { headline, toOpening, bar, status } = view
+  const { headline, toOpening, lockedOutDays, status } = view
 
   return (
     <article className="deck-sign lockout" aria-label="Labor watch">
@@ -28,17 +28,17 @@ export function LockoutCard({ winter }) {
       {/* Option A (Gary, 2026-11-30): three scorebook figures, the Skubal slide's deal line. */}
       <dl className="deck-sign__terms lockout__terms">
         {toOpening != null && (
-          <div className="lockout__hot"><dd>{toOpening}</dd><dt>days to Opening Day</dt></div>
+          <div className="lockout__hot"><dt>days to Opening Day</dt><dd>{toOpening}</dd></div>
         )}
-        {bar && <div><dd>{bar.day}</dd><dt>days locked out</dt></div>}
-        <div><dd>{LOCKOUT.lastLockoutDays}</dd><dt>days, 2021–22 lockout</dt></div>
+        <div><dt>days locked out</dt><dd>{lockedOutDays}</dd></div>
+        <div><dt>days, 2021–22 lockout</dt><dd>{LOCKOUT.lastLockoutDays}</dd></div>
       </dl>
       {toOpening != null && (
         <p className="deck-sign__note">
-          Opening Day is {longDate(winter.openingDay)}. The last lockout ended March 10, 2022, and that season opened a week late.
+          Opening Day is {longDate(winter.openingDay)}. The last lockout ended {longDate(LOCKOUT.lastLockoutEnded)}, {LOCKOUT.lastLockoutEnded.slice(0, 4)}, and that season opened a week late.
         </p>
       )}
-      {status && <p className="lockout__status"><span>Status</span> {status}</p>}
+      {status && <p className="deck-sign__note"><strong>Status</strong> {status}</p>}
       </Stack>
     </article>
   )

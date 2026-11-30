@@ -9,8 +9,7 @@ test('the day before expiry says tomorrow and counts to Opening Day', () => {
   const v = lockoutView('2026-11-30', OD, facts)
   assert.deepEqual(v.headline, { lead: 'CBA expires', mark: 'tomorrow' })
   assert.equal(v.toOpening, 114)
-  assert.equal(v.bar.fill, 0)
-  assert.equal(v.bar.span, 113)
+  assert.equal(v.lockedOutDays, 0)
 })
 
 test('after expiry it counts days, and says Lockout once one is announced', () => {
@@ -27,10 +26,13 @@ test('the card is gone on Opening Day', () => {
   assert.equal(lockoutView(OD, OD, facts), null)
 })
 
-test('no Opening Day known: headline only, no bar', () => {
-  const v = lockoutView('2026-11-30', undefined, facts)
-  assert.equal(v.bar, null)
-  assert.equal(v.toOpening, null)
+test('no Opening Day known: no countdown', () => {
+  assert.equal(lockoutView('2026-11-30', undefined, facts).toOpening, null)
+})
+
+test('an expired CBA with no lockout counts no days locked out', () => {
+  assert.equal(lockoutView('2026-12-15', OD, facts).lockedOutDays, 0)
+  assert.equal(lockoutView('2026-12-15', OD, { ...facts, lockedOut: true }).lockedOutDays, 14)
 })
 
 test('a hand-set headline replaces the countdown wording', () => {
