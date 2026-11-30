@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { lockoutView } from '../src/components/lockout/lockout.js'
 
-const facts = { cbaExpires: '2026-12-01', lockedOut: false, status: null, lastLockoutDays: 99 }
+const facts = { headline: null, cbaExpires: '2026-12-01', lockedOut: false, status: null, lastLockoutDays: 99 }
 const OD = '2027-03-24'
 
 test('the day before expiry says tomorrow and counts to Opening Day', () => {
@@ -31,4 +31,8 @@ test('no Opening Day known: headline only, no bar', () => {
   const v = lockoutView('2026-11-30', undefined, facts)
   assert.equal(v.bar, null)
   assert.equal(v.toOpening, null)
+})
+
+test('a hand-set headline replaces the countdown wording', () => {
+  assert.equal(lockoutView('2026-11-30', OD, { ...facts, headline: 'Owners lock out players' }).headline.lead, 'Owners lock out players')
 })

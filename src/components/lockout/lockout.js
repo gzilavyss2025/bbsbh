@@ -7,6 +7,8 @@ export const LOCKOUT = {
   cbaExpires: '2026-12-01',
   // true once a lockout is announced; the headline then says "Lockout".
   lockedOut: false,
+  // Gary's headline for the photo (2026-11-30); null falls back to the CBA countdown.
+  headline: 'Owners lock out players',
   // One plain line Gary supplies; null shows no status line.
   status: null,
   // The 2021-22 lockout, Dec 2, 2021 to Mar 10, 2022.
@@ -21,7 +23,8 @@ export function lockoutView(today, openingDay, facts = LOCKOUT) {
   if (toOpening != null && toOpening <= 0) return null
 
   let headline
-  if (sinceExpiry < -1) headline = { lead: 'CBA expires in', mark: `${-sinceExpiry} days` }
+  if (facts.headline) headline = { lead: facts.headline, mark: '' }
+  else if (sinceExpiry < -1) headline = { lead: 'CBA expires in', mark: `${-sinceExpiry} days` }
   else if (sinceExpiry === -1) headline = { lead: 'CBA expires', mark: 'tomorrow' }
   else if (sinceExpiry === 0) headline = { lead: 'CBA expires', mark: 'today' }
   else headline = { lead: `${facts.lockedOut ? 'Lockout' : 'CBA expired'} · Day`, mark: String(sinceExpiry) }
