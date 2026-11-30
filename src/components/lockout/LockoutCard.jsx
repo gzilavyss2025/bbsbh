@@ -4,10 +4,8 @@ import { LOCKOUT, lockoutView } from './lockout.js'
 // MLB.com's own photo for the 2021 lockout story (a ball on an empty mound),
 // off MLB's image CDN in the deck's 5x2 cut, like the spring countdown's photo.
 const PHOTO = 'https://img.mlbstatic.com/mlb-images/image/private/t_5x2/t_w1080/mlb/viid7w3ztnqmjpjoihzm.jpg'
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const FULL_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 const longDate = (iso) => `${FULL_MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`
-const shortDate = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`
 
 // The labor slide that leads the home page's story deck (wireframe 2026-11-30): the CBA,
 // the days to Opening Day, and a bar against the 2021-22 lockout.
@@ -45,7 +43,7 @@ export function LockoutCard({ winter }) {
             </span>
           </div>
           <div className="lockout__ends">
-            <span>{shortDate(LOCKOUT.cbaExpires)}</span>
+            <span>{longDate(LOCKOUT.cbaExpires)}</span>
             <span>Opening Day</span>
           </div>
         </div>
