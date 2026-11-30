@@ -713,8 +713,18 @@
   background: var(--hold-texture);
 }
 
-/* The lockout card (components/lockout/), first on MLB's winter page. */
-.lockout { margin-bottom: 14px; }
+/* The lockout slide (components/lockout/), first in the story deck. Paper,
+   framed like the signing slide; the deck's tallest slide sets the height. */
+/* layout-exempt: the slide fills the deck's grid cell and centres its text */
+.lockout {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding: var(--space-6) var(--space-8);
+  border: 2px solid var(--text-heading);
+  background: var(--surface-card);
+}
 .lockout p { margin: 0; }
 .lockout__eyebrow {
   font-family: var(--font-display);

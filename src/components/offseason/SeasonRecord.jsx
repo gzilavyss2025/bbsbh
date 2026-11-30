@@ -58,7 +58,7 @@ import { StoryDeck } from '../worldseries/StoryDeck.jsx'
 const MILB_STANDINGS = 'https://www.milb.com/standings'
 const MILB_POSTSEASON = 'https://www.milb.com/events/playoffs' // word-choice-exempt: MiLB's own address, not our word for October
 
-export function SeasonRecord({ sportId, season, dateStr }) {
+export function SeasonRecord({ sportId, season, dateStr, winter }) {
   const inward = sportId === SPORT_IDS.MLB
   const { bracket, loading } = usePostseasonBracket(inward ? dateStr : null, { season })
   const champion = bracket?.champion ?? null
@@ -66,7 +66,7 @@ export function SeasonRecord({ sportId, season, dateStr }) {
   // MLB with a champion: the story deck (StoryDeck.jsx), the World Series
   // slide first, then the winter's top stories. Its doors stand apart, under the countdown
   // (OffseasonLead.jsx renders RecordDoors there).
-  if (inward && champion) return <StoryDeck bracket={bracket} />
+  if (inward && champion) return <StoryDeck bracket={bracket} winter={winter} />
   // The champion's hero is ~650px at 390px wide and lands after the bracket read; a small
   // card here first pushed the countdown down by the difference (#2907). Hold its height.
   if (inward && loading) return <div className="srecord-reserve" aria-hidden="true" />

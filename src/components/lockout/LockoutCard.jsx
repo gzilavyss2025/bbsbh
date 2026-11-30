@@ -1,11 +1,10 @@
-import { Card } from '../ui/frame/Card.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
 import { LOCKOUT, lockoutView } from './lockout.js'
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 const shortDate = (iso) => `${MONTHS[Number(iso.slice(5, 7)) - 1]} ${Number(iso.slice(8, 10))}`
 
-// The labor card that leads MLB's winter page (wireframe 2026-11-30): the CBA,
+// The labor slide that leads the home page's story deck (wireframe 2026-11-30): the CBA,
 // the days to Opening Day, and a bar against the 2021-22 lockout.
 export function LockoutCard({ winter }) {
   const view = lockoutView(winter.today, winter.openingDay)
@@ -13,7 +12,7 @@ export function LockoutCard({ winter }) {
   const { headline, toOpening, bar, status } = view
 
   return (
-    <Card as="aside" frame="stamped" className="lockout" aria-label="Labor watch">
+    <article className="lockout" aria-label="Labor watch">
       <Stack gap="snug">
       <p className="lockout__eyebrow">Labor watch</p>
       <p className="lockout__big">
@@ -44,6 +43,6 @@ export function LockoutCard({ winter }) {
       )}
       {status && <p className="lockout__status"><span>Status</span> {status}</p>}
       </Stack>
-    </Card>
+    </article>
   )
 }

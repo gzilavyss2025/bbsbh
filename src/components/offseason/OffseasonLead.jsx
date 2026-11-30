@@ -155,7 +155,7 @@ export function OffseasonLead({ endDate, sportId, winter, children }) {
       {/* The hero: how the season finished, beside the days until the next
           one. One row of two stamped cards; a phone stacks them. */}
       <div className="ohero">
-        <SeasonRecord sportId={sportId} season={winter.seasonEnded} dateStr={endDate} />
+        <SeasonRecord sportId={sportId} season={winter.seasonEnded} dateStr={endDate} winter={winter} />
         <div className="ohero__side">
           {children}
           <RecordDoors />
