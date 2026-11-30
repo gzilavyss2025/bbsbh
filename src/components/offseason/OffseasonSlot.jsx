@@ -1,5 +1,6 @@
 import { LevelOffseason } from './LevelOffseason.jsx'
 import { OffseasonLead } from './OffseasonLead.jsx'
+import { LockoutCard } from '../lockout/LockoutCard.jsx'
 import { WinterCountdown } from './WinterCalendar.jsx'
 import { SPORT_IDS } from '../../lib/teams.js'
 
@@ -21,10 +22,14 @@ export function OffseasonSlot({ dateStr, sportId, winter }) {
   const countdown = <WinterCountdown winter={winter} />
 
   if (sportId === SPORT_IDS.MLB) {
+    // The lockout card leads MLB's winter (Gary, 2026-11-30).
     return (
-      <OffseasonLead endDate={dateStr} sportId={sportId} winter={winter}>
-        {countdown}
-      </OffseasonLead>
+      <>
+        <LockoutCard winter={winter} />
+        <OffseasonLead endDate={dateStr} sportId={sportId} winter={winter}>
+          {countdown}
+        </OffseasonLead>
+      </>
     )
   }
   return (
