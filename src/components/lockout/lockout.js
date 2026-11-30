@@ -8,7 +8,7 @@ export const LOCKOUT = {
   // true once a lockout is announced; the headline then says "Lockout".
   lockedOut: false,
   // Gary's headline for the photo (2026-11-30); null falls back to the CBA countdown.
-  headline: 'Owners lock out players',
+  headline: 'Lockout looms',
   // One plain line Gary supplies; null shows no status line.
   status: null,
   // The 2021-22 lockout, Dec 2, 2021 to Mar 10, 2022.

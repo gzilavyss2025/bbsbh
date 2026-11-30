@@ -714,45 +714,10 @@
 }
 
 /* The lockout slide (components/lockout/), first in the story deck: the
-   signing slide's frame and photo (deck.css), its own line and bar below. */
-.lockout__od {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-label);
-  color: var(--text-heading);
-}
-.lockout__od span, .lockout__status span { color: var(--text-caption); }
-.lockout__barwrap { padding-top: var(--space-4); }
-.lockout__bar {
-  position: relative;
-  height: 12px;
-  background: var(--surface-inset);
-  border: 1px solid var(--text-caption);
-}
-.lockout__bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent-primary); }
-.lockout__tick {
-  position: absolute;
-  top: -6px;
-  bottom: -6px;
-  width: 2px;
-  background: var(--text-heading);
-}
-.lockout__tick em {
-  position: absolute;
-  bottom: 100%;
-  right: 0;
-  padding-bottom: 2px;
-  font-family: var(--font-display);
-  font-size: var(--fs-small);
-  font-style: normal;
-  letter-spacing: var(--ls-label);
-  white-space: nowrap;
-  color: var(--text-heading);
-}
-.lockout__ends {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--space-1);
-  font-size: var(--fs-small);
-  color: var(--text-caption);
-}
+   signing slide's frame, photo and figures (deck.css). */
+/* The first figure, the one that counts down, wears the highlighter. */
+.lockout__hot dd { background: var(--marker); padding: 0 var(--space-1); }
+/* Bigger than a signing's deal figures: these three are the slide's whole story. */
+/* layout-exempt: each figure stacks over its label inside the shared deal row */
+.lockout__terms > div { flex-direction: column; gap: 0; }
+.lockout__terms dd { font-family: var(--font-mono); font-size: clamp(2rem, 9cqw, 3rem); }
