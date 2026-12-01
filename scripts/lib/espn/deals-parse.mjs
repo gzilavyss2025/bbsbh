@@ -57,11 +57,13 @@ export function headingDate(heading, asOf) {
 // neither is { years: null, dollarsM: null }. Two money figures in one entry
 // (the deal and its incentives) take the first, which is the guarantee.
 export function termsOf(text) {
-  const money = /\b([a-z]+|\d+)[- ]years?,? \$([\d.]+) (million|billion)/i.exec(text)
-  if (money) {
-    const scale = money[3].toLowerCase() === 'billion' ? 1000 : 1
-    return { years: wordNumber(money[1]), dollarsM: Number(money[2]) * scale }
-  }
+  const dollars = (n, unit) => Number(n) * (unit.toLowerCase() === 'billion' ? 1000 : 1)
+  // "a two-year, $34 million", "five years, $110 million", "a three-year deal worth $42 million"
+  const money = /\b([a-z]+|\d+)[- ]years?,?(?: [a-z]+ worth)? \$([\d.]+) (million|billion)/i.exec(text)
+  if (money) return { years: wordNumber(money[1]), dollarsM: dollars(money[2], money[3]) }
+  // "a $25 million, one-year deal"
+  const first = /\$([\d.]+) (million|billion),? ([a-z]+|\d+)-year\b/i.exec(text)
+  if (first) return { years: wordNumber(first[3]), dollarsM: dollars(first[1], first[2]) }
   const length = /\b([a-z]+|\d+)-year\b/i.exec(text)
   return { years: length ? wordNumber(length[1]) : null, dollarsM: null }
 }
@@ -74,7 +76,8 @@ export function extrasOf(text) {
   const optOut = /opt[- ]outs? after (?:the )?(\w+) (?:season|year)/i.exec(text)
   if (optOut) {
     const n = ORDINALS[optOut[1].toLowerCase()] ?? wordNumber(optOut[1])
-    out.push(n ? `Opt-out after year ${n}` : 'Opt-out')
+    // "after the third season" counts years of the deal; "after the 2028 season" names one.
+    out.push(!n ? 'Opt-out' : n >= 1900 ? `Opt-out after ${n}` : `Opt-out after year ${n}`)
   } else if (/opt[- ]out/i.test(text)) out.push('Opt-out')
   const option = /\b(club|team|mutual|player|vesting) option\b/i.exec(text)
   if (option) {

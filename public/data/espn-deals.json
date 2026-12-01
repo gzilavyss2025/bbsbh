@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T16:22:35.125Z",
+ "generatedAt": "2026-12-01T17:02:37.199Z",
  "meta": {
   "storyUrl": "https://www.espn.com/mlb/story/_/id/50328768",
   "storyUpdated": "2026-12-01T16:05:30Z"
@@ -13,7 +13,8 @@
    "years": 1,
    "dollarsM": 9,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "502671": {
    "name": "Paul Goldschmidt",
@@ -23,7 +24,8 @@
    "years": 1,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-25"
   },
   "543243": {
    "name": "Sonny Gray",
@@ -35,7 +37,8 @@
    "extension": false,
    "extras": [
     "Opt-out after year 1"
-   ]
+   ],
+   "filed": "2026-11-18"
   },
   "545121": {
    "name": "Ildemaro Vargas",
@@ -45,7 +48,8 @@
    "years": 1,
    "dollarsM": 3,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "545341": {
    "name": "Randal Grichuk",
@@ -55,7 +59,8 @@
    "years": 1,
    "dollarsM": 5,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "571510": {
    "name": "Matthew Boyd",
@@ -65,7 +70,8 @@
    "years": 1,
    "dollarsM": 13,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "573204": {
    "name": "Caleb Thielbar",
@@ -75,7 +81,8 @@
    "years": 1,
    "dollarsM": 3.25,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-23"
   },
   "592332": {
    "name": "Kevin Gausman",
@@ -85,7 +92,8 @@
    "years": 1,
    "dollarsM": 25,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-12-01"
   },
   "595345": {
    "name": "Steven Okert",
@@ -97,7 +105,8 @@
    "extension": false,
    "extras": [
     "Club option"
-   ]
+   ],
+   "filed": null
   },
   "596142": {
    "name": "Gary Sanchez",
@@ -107,7 +116,8 @@
    "years": 1,
    "dollarsM": 6.5,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-29"
   },
   "605280": {
    "name": "Clay Holmes",
@@ -117,7 +127,8 @@
    "years": 2,
    "dollarsM": 34,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "607067": {
    "name": "Colin Rea",
@@ -127,7 +138,8 @@
    "years": null,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "608718": {
    "name": "Brent Suter",
@@ -139,7 +151,8 @@
    "extension": false,
    "extras": [
     "Club option"
-   ]
+   ],
+   "filed": "2026-11-24"
   },
   "621112": {
    "name": "Paul Blackburn",
@@ -149,7 +162,8 @@
    "years": 2,
    "dollarsM": 12,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "621438": {
    "name": "Tyrone Taylor",
@@ -159,7 +173,8 @@
    "years": 2,
    "dollarsM": 17,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-30"
   },
   "623465": {
    "name": "Evan Phillips",
@@ -169,7 +184,8 @@
    "years": 3,
    "dollarsM": 35,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-12"
   },
   "640462": {
    "name": "A.J. Puk",
@@ -182,7 +198,8 @@
    "extras": [
     "+$2.5M incentives",
     "Trade kicker"
-   ]
+   ],
+   "filed": "2026-11-26"
   },
   "641343": {
    "name": "Jake Bauers",
@@ -192,7 +209,8 @@
    "years": 4,
    "dollarsM": 58,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-17"
   },
   "641941": {
    "name": "Emilio Pagan",
@@ -202,7 +220,8 @@
    "years": 1,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-17"
   },
   "642528": {
    "name": "Jonathan Loaisiga",
@@ -214,7 +233,8 @@
    "extension": false,
    "extras": [
     "Club option"
-   ]
+   ],
+   "filed": "2026-11-25"
   },
   "642547": {
    "name": "Freddy Peralta",
@@ -224,7 +244,8 @@
    "years": 5,
    "dollarsM": 125,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-24"
   },
   "643396": {
    "name": "Isiah Kiner-Falefa",
@@ -234,7 +255,8 @@
    "years": null,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "650333": {
    "name": "Luis Arraez",
@@ -244,7 +266,8 @@
    "years": 3,
    "dollarsM": 45,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "650402": {
    "name": "Gleyber Torres",
@@ -254,7 +277,8 @@
    "years": 1,
    "dollarsM": 12,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "656464": {
    "name": "Kevin Ginkel",
@@ -264,7 +288,8 @@
    "years": 2,
    "dollarsM": 18,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-28"
   },
   "656849": {
    "name": "David Peterson",
@@ -274,7 +299,8 @@
    "years": 2,
    "dollarsM": 32,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-27"
   },
   "656876": {
    "name": "Drew Rasmussen",
@@ -284,7 +310,8 @@
    "years": 3,
    "dollarsM": 60,
    "extension": true,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "657612": {
    "name": "Tim Hill",
@@ -294,7 +321,8 @@
    "years": 1,
    "dollarsM": 2.25,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-24"
   },
   "657757": {
    "name": "Gavin Sheets",
@@ -304,7 +332,8 @@
    "years": 3,
    "dollarsM": 11,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "661563": {
    "name": "Luis Gil",
@@ -314,7 +343,8 @@
    "years": 1,
    "dollarsM": 2.3,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-27"
   },
   "662139": {
    "name": "Daulton Varsho",
@@ -324,7 +354,8 @@
    "years": 1,
    "dollarsM": 12,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "663460": {
    "name": "Kris Bubic",
@@ -334,7 +365,8 @@
    "years": 1,
    "dollarsM": 17.5,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-25"
   },
   "663776": {
    "name": "Patrick Sandoval",
@@ -344,7 +376,8 @@
    "years": 3,
    "dollarsM": 42,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-29"
   },
   "663886": {
    "name": "Tyler Stephenson",
@@ -356,7 +389,8 @@
    "extension": false,
    "extras": [
     "Opt-out after year 2"
-   ]
+   ],
+   "filed": "2026-11-25"
   },
   "664761": {
    "name": "Alec Bohm",
@@ -366,7 +400,8 @@
    "years": 2,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-27"
   },
   "665862": {
    "name": "Jazz Chisholm Jr",
@@ -378,7 +413,8 @@
    "extension": false,
    "extras": [
     "Player option"
-   ]
+   ],
+   "filed": "2026-11-29"
   },
   "668941": {
    "name": "JoJo Romero",
@@ -388,7 +424,8 @@
    "years": null,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-27"
   },
   "669160": {
    "name": "Dustin May",
@@ -398,7 +435,8 @@
    "years": 3,
    "dollarsM": 52.5,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-18"
   },
   "669373": {
    "name": "Tarik Skubal",
@@ -408,7 +446,8 @@
    "years": 9,
    "dollarsM": 450,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-25"
   },
   "669432": {
    "name": "Trevor Rogers",
@@ -418,7 +457,8 @@
    "years": 5,
    "dollarsM": 120,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-25"
   },
   "673357": {
    "name": "Luis Robert Jr",
@@ -428,7 +468,8 @@
    "years": 1,
    "dollarsM": 12,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-28"
   },
   "673490": {
    "name": "Ha-Seong Kim",
@@ -438,7 +479,8 @@
    "years": 1,
    "dollarsM": 5,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-27"
   },
   "675512": {
    "name": "Troy Melton",
@@ -448,7 +490,8 @@
    "years": 6,
    "dollarsM": 46.5,
    "extension": true,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "676477": {
    "name": "Garrett Whitlock",
@@ -458,7 +501,8 @@
    "years": null,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "676664": {
    "name": "JP Sears",
@@ -468,7 +512,8 @@
    "years": 1,
    "dollarsM": 1.75,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "677976": {
    "name": "Randy Dobnak",
@@ -478,7 +523,8 @@
    "years": 1,
    "dollarsM": 1.35,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "680802": {
    "name": "Ryan Weiss",
@@ -488,7 +534,8 @@
    "years": null,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-10"
   },
   "684007": {
    "name": "Shota Imanaga",
@@ -498,7 +545,8 @@
    "years": 3,
    "dollarsM": 51,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": "2026-11-30"
   },
   "695243": {
    "name": "Mason Miller",
@@ -508,7 +556,8 @@
    "years": 6,
    "dollarsM": 83,
    "extension": true,
-   "extras": []
+   "extras": [],
+   "filed": null
   },
   "696285": {
    "name": "Jacob Young",
@@ -518,7 +567,8 @@
    "years": null,
    "dollarsM": null,
    "extension": false,
-   "extras": []
+   "extras": [],
+   "filed": null
   }
  }
 }

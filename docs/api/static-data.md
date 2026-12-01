@@ -1351,8 +1351,10 @@ ledger calls per story (`test/transactions-major.test.js`).
 Reads `espn-deals.json` (`wire/gen-espn-deals.mjs`) through `staticJson`; a missing or
 failed file is `{}`, and the wire is what it was before ESPN. `mergeEspnDeals` runs in
 `leagueFeed.js` after grouping, MLB only. MLB wins: an MLB signing story for the same
-player and club gets `story.deal` (`{ terms, extras }`, drawn by `MoveRow`), and an MLB
-`SFA`/`SGN` row on or after the ESPN date stops the ESPN story. A deal MLB has not filed
+player and club gets `story.deal` (`{ terms, extras }`, drawn by `MoveRow`). No ESPN story
+is made for a deal the generator saw MLB file (`filed`, so a ledger window paged back
+never draws a deal MLB filed later), or one with an `SFA`/`SGN` row in the live fetch
+filed up to seven days before ESPN's date (ESPN posts late too). A deal MLB has not filed
 is an ordinary signing story on its reported day; readers see no difference (Gary,
 2026-12-01). It joins as a finished story, never a fake row, because the grouper orders
 and words rows by MLB's ids and descriptions (`test/espn-deals.test.js`).

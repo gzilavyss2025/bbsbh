@@ -99,11 +99,14 @@ async function main() {
   for (const deal of deals) {
     const teamId = teamByName.get(deal.team)
     const key = nameKey(deal.name)
+    // Each source in turn until one names exactly one player: the free-agent
+    // class, the signing club's 40-man (extensions, re-signings, and the one
+    // of two same-named free agents the club actually has), then statsapi's own
+    // name search over active players. Still two ids is a name to leave alone.
+    const unique = (s) => s?.size === 1
     let ids = faIndex.get(key)
-    if (!ids && teamId) ids = (await rosterOf(teamId)).get(key)
-    // Last: statsapi's own name search over active players (a free agent the
-    // class list missed). One id or none; two is a name to leave alone.
-    if (!ids) ids = await searchName(deal.name)
+    if (!unique(ids) && teamId) ids = (await rosterOf(teamId)).get(key) ?? ids
+    if (!unique(ids)) ids = (await searchName(deal.name)) ?? ids
     if (!teamId || !ids || ids.size !== 1) {
       unmatched.push(`${deal.name} (${deal.team})${ids?.size > 1 ? ' ambiguous' : ''}`)
       continue
@@ -121,9 +124,26 @@ async function main() {
     return abbr === 'P' ? `${p.pitchHand?.code ?? 'R'}HP` : abbr
   }
 
+  // When MLB filed each deal: the first SFA/SGN row for the player on or after a
+  // week before his ESPN date. The wire then never draws an ESPN row for it, even
+  // in a window paged back to before the filing (src/api/transactions/espn/deals.js).
+  const earliest = matched.reduce((min, d) => (d.date < min ? d.date : min), matched[0].date)
+  const back = new Date(Date.parse(earliest) - 7 * 86400000).toISOString().slice(0, 10)
+  const today = new Date().toISOString().slice(0, 10)
+  const signings = ((await getJson(`/api/v1/transactions?sportId=1&startDate=${back}&endDate=${today}&fields=transactions,date,typeCode,person,id`)).transactions ?? [])
+    .filter((r) => r.typeCode === 'SFA' || r.typeCode === 'SGN')
+  const filedOn = (d) => {
+    const from = new Date(Date.parse(d.date) - 7 * 86400000).toISOString().slice(0, 10)
+    const dates = signings.filter((r) => r.person?.id === d.personId && r.date >= from).map((r) => r.date.slice(0, 10))
+    return dates.sort()[0] ?? null
+  }
+
   // One deal per player: the newest entry wins (a re-report or a correction).
+  // The tracker lists newest first, so a newest-first stable sort keeps the
+  // first entry of a day, and the first entry per player is kept.
   const byPerson = {}
-  for (const d of matched.sort((a, b) => (a.date < b.date ? -1 : 1))) {
+  for (const d of matched.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))) {
+    if (byPerson[d.personId]) continue
     byPerson[d.personId] = {
       name: d.name,
       pos: posOf(people.get(d.personId)),
@@ -133,6 +153,7 @@ async function main() {
       dollarsM: d.dollarsM,
       extension: d.extension,
       extras: d.extras,
+      filed: filedOn(d),
     }
   }
 

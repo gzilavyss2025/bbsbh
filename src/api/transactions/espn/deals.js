@@ -54,7 +54,13 @@ function dealLine(deal, slot, several) {
   }
 }
 
-const dayOf = (row) => (row.effectiveDate || row.date || '').slice(0, 10)
+// MLB often files a day or two after ESPN reports, but ESPN also posts late: an
+// MLB signing filed up to this many days BEFORE ESPN's date is the same deal.
+const FILED_SLACK_DAYS = 7
+function daysBefore(apiDate, n) {
+  const [y, m, d] = apiDate.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d - n)).toISOString().slice(0, 10)
+}
 
 // ESPN deal -> the story the wire's grouper would have made from MLB's row.
 function storyFor(personId, deal) {
@@ -79,8 +85,10 @@ function storyFor(personId, deal) {
 const rankOf = (story) => STORY_TYPE_RANK[story.type] ?? 9
 
 // The league feed's days (newest first) with ESPN's deals folded in. Pure.
-// `rows` are the raw MLB rows the feed was built from: a player with an MLB
-// signing row on or after his ESPN date is MLB's, so no ESPN story is made.
+// A deal is MLB's, so no ESPN story is made, when the generator saw MLB file it
+// (`deal.filed`, any date: a window paged back must not draw a deal MLB filed
+// days later), or when `rows` (the raw MLB rows this feed was built from, for a
+// filing since the nightly build) hold his signing near or after the ESPN date.
 // `window` is leagueFeed's `{ windowStart, endDate }`; `teamIds` the clubs the
 // feed covers (an ESPN story is only ever an MLB club's).
 export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
@@ -92,8 +100,9 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
   for (const row of rows ?? []) {
     const id = row.person?.id
     const deal = byId.get(id)
-    if (deal && SIGNING_CODES.has(row.typeCode) && dayOf(row) >= deal.date) filed.add(id)
+    if (deal && SIGNING_CODES.has(row.typeCode) && (row.date ?? '').slice(0, 10) >= daysBefore(deal.date, FILED_SLACK_DAYS)) filed.add(id)
   }
+  for (const [id, deal] of entries) if (deal.filed) filed.add(id)
 
   const out = days.map((day) => ({
     date: day.date,

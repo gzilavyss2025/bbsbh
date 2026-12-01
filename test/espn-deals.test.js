@@ -154,3 +154,26 @@ test('no deals file leaves the feed untouched', () => {
   assert.equal(mergeEspnDeals(days, [], {}, WINDOW), days)
   assert.equal(mergeEspnDeals(days, [], null, WINDOW), days)
 })
+
+// --- review fixes (2026-12-01) ------------------------------------------------
+
+test('a deal MLB filed after the window (generator `filed`) makes no ESPN story when paging back', () => {
+  const out = mergeEspnDeals([], [], { 605280: deal({ filed: '2026-12-03' }) }, WINDOW)
+  assert.deepEqual(out, [])
+})
+
+test('an MLB signing filed a day before ESPN dated the deal still counts as filed', () => {
+  const days = [{ date: '2026-11-29', stories: [mlbSigning(605280, DODGERS, '2026-11-29')] }]
+  const out = mergeEspnDeals(days, [sfaRow(605280, '2026-11-29')], { 605280: deal({ date: '2026-11-30' }) }, WINDOW)
+  assert.equal(out.flatMap((d) => d.stories).length, 1)
+  assert.deepEqual(out[0].stories[0].deal, { terms: '2 yr / $34M', extras: null })
+})
+
+test('an opt-out written with a year names the year', () => {
+  assert.deepEqual(extrasOf('with an opt-out after the 2028 season'), ['Opt-out after 2028'])
+})
+
+test('termsOf reads money-first phrasing', () => {
+  assert.deepEqual(termsOf('a $25 million, one-year deal'), { years: 1, dollarsM: 25 })
+  assert.deepEqual(termsOf('a three-year deal worth $42 million'), { years: 3, dollarsM: 42 })
+})
