@@ -25,7 +25,10 @@
 // it. A story untouched for STALE_DAYS (the winter is over) writes nothing.
 //
 // Usage: node scripts/wire/gen-espn-deals.mjs
-import { writeFile, rename } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { writeJsonAtomic } from '../lib/io.js'
+import { shiftDays } from '../../src/lib/time/standingsDates.js'
+import { FILED_SLACK_DAYS } from '../../src/api/transactions/espn/deals.js'
 import { getJson, getPeople } from '../lib/statsapi.mjs'
 import { fetchSeasonInPlay } from '../lib/time/season-in-play.mjs'
 import { parseTracker, nameKey } from '../lib/espn/deals-parse.mjs'
@@ -94,6 +97,7 @@ async function main() {
     return hits.length ? new Set(hits.map((p) => p.id)) : undefined
   }
 
+  const unique = (set) => set?.size === 1
   const matched = []
   const unmatched = []
   for (const deal of deals) {
@@ -103,11 +107,10 @@ async function main() {
     // class, the signing club's 40-man (extensions, re-signings, and the one
     // of two same-named free agents the club actually has), then statsapi's own
     // name search over active players. Still two ids is a name to leave alone.
-    const unique = (s) => s?.size === 1
     let ids = faIndex.get(key)
     if (!unique(ids) && teamId) ids = (await rosterOf(teamId)).get(key) ?? ids
     if (!unique(ids)) ids = (await searchName(deal.name)) ?? ids
-    if (!teamId || !ids || ids.size !== 1) {
+    if (!teamId || !unique(ids)) {
       unmatched.push(`${deal.name} (${deal.team})${ids?.size > 1 ? ' ambiguous' : ''}`)
       continue
     }
@@ -128,33 +131,23 @@ async function main() {
   // week before his ESPN date. The wire then never draws an ESPN row for it, even
   // in a window paged back to before the filing (src/api/transactions/espn/deals.js).
   const earliest = matched.reduce((min, d) => (d.date < min ? d.date : min), matched[0].date)
-  const back = new Date(Date.parse(earliest) - 7 * 86400000).toISOString().slice(0, 10)
   const today = new Date().toISOString().slice(0, 10)
-  const signings = ((await getJson(`/api/v1/transactions?sportId=1&startDate=${back}&endDate=${today}&fields=transactions,date,typeCode,person,id`)).transactions ?? [])
-    .filter((r) => r.typeCode === 'SFA' || r.typeCode === 'SGN')
-  const filedOn = (d) => {
-    const from = new Date(Date.parse(d.date) - 7 * 86400000).toISOString().slice(0, 10)
-    const dates = signings.filter((r) => r.person?.id === d.personId && r.date >= from).map((r) => r.date.slice(0, 10))
-    return dates.sort()[0] ?? null
+  const signedOn = new Map() // person id -> his MLB signing dates, oldest first
+  const tx = await getJson(`/api/v1/transactions?sportId=1&startDate=${shiftDays(earliest, -FILED_SLACK_DAYS)}&endDate=${today}&fields=transactions,date,typeCode,person,id`)
+  for (const r of tx.transactions ?? []) {
+    if ((r.typeCode !== 'SFA' && r.typeCode !== 'SGN') || !r.person?.id) continue
+    signedOn.set(r.person.id, [...(signedOn.get(r.person.id) ?? []), r.date.slice(0, 10)].sort())
   }
+  const filedOn = (d) => signedOn.get(d.personId)?.find((date) => date >= shiftDays(d.date, -FILED_SLACK_DAYS)) ?? null
 
   // One deal per player: the newest entry wins (a re-report or a correction).
   // The tracker lists newest first, so a newest-first stable sort keeps the
   // first entry of a day, and the first entry per player is kept.
   const byPerson = {}
-  for (const d of matched.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))) {
+  for (const d of matched.sort((a, b) => b.date.localeCompare(a.date))) {
     if (byPerson[d.personId]) continue
-    byPerson[d.personId] = {
-      name: d.name,
-      pos: posOf(people.get(d.personId)),
-      teamId: d.teamId,
-      date: d.date,
-      years: d.years,
-      dollarsM: d.dollarsM,
-      extension: d.extension,
-      extras: d.extras,
-      filed: filedOn(d),
-    }
+    const { personId, team, ...deal } = d
+    byPerson[personId] = { ...deal, pos: posOf(people.get(personId)), teamId: d.teamId, filed: filedOn(d) }
   }
 
   const out = {
@@ -162,9 +155,7 @@ async function main() {
     meta: { storyUrl: STORY_URL, storyUpdated: updated },
     deals: byPerson,
   }
-  const tmp = new URL('espn-deals.json.tmp', OUT)
-  await writeFile(tmp, `${JSON.stringify(out, null, 1)}\n`)
-  await rename(tmp, OUT)
+  await writeJsonAtomic(fileURLToPath(OUT), out)
   console.log(
     `gen-espn-deals: ${Object.keys(byPerson).length} deals; skipped ${JSON.stringify(skipped)}; unmatched ${unmatched.length}: ${unmatched.join(', ')}`,
   )

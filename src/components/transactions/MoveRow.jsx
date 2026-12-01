@@ -275,6 +275,8 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
   // A November selection is Rule 5 protection (combineMoves.js): it keeps its
   // label even on the winter ledger, which hides the others.
   const protect = story.typeLabel === 'Rule 5 protection'
+  // Every full-sentence Cutline gets the sentence and the signing's terms together.
+  const cut = { segments: story.cutline, deal: story.deal }
   const tone = TYPE_TONE[story.type] ?? (protect ? 'add' : undefined)
   const abbr = teamAbbr({ id: story.teamId })
   const lead = compact ? story.rail?.[0] : null
@@ -335,14 +337,14 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
           )}
         </div>
         {date ? (
-          <WireFactsBoundary fallback={<Cutline segments={story.cutline} deal={story.deal} />}>
-            <Suspense fallback={<Cutline segments={story.cutline} deal={story.deal} />}>
+          <WireFactsBoundary fallback={<Cutline {...cut} />}>
+            <Suspense fallback={<Cutline {...cut} />}>
               {/* A 27th man's trip is told in his note, so even a one-line row runs it on. */}
               <WireFacts story={factsStory} date={date} line={line && !quotes?.some((q) => q.game)} extra={grade}>
                 {(tail, notes, toggle) =>
                   notes?.size > 1 ? (
                     <>
-                      <Cutline segments={story.cutline} tail={tail} deal={story.deal} className="wire__cutline wire__cutline--joined" />
+                      <Cutline {...cut} tail={tail} className="wire__cutline wire__cutline--joined" />
                       <div className="wire__split">
                         {splitClauses(story.cutline).map((clause, i, all) => {
                           // A combined card's clause names several players: each keeps his note.
@@ -358,14 +360,14 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
                       </div>
                     </>
                   ) : (
-                    <Cutline segments={story.cutline} tail={tail} deal={story.deal} />
+                    <Cutline {...cut} tail={tail} />
                   )
                 }
               </WireFacts>
             </Suspense>
           </WireFactsBoundary>
         ) : (
-          <Cutline segments={story.cutline} deal={story.deal} />
+          <Cutline {...cut} />
         )}
       </div>
     </li>

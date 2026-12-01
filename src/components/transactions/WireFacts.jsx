@@ -4,13 +4,6 @@ import { Button } from '../ui/control/Button.jsx'
 import { callUpSentence, factLines, subjectsOf } from '../../api/transactions/templates.js'
 import { FactSheet } from './FactSheet.jsx'
 
-// A row that shows a player's NEW deal (story.deal, api/transactions/espn/deals.js)
-// leaves the deal he is coming off out of his note: "on a one-year, $4 million
-// deal" one line above "6 yr / $83M" reads as two contracts for one signing.
-function withoutOldDeal(facts, deal) {
-  if (!deal || facts?.id !== deal.playerId || !facts.contract?.terms) return facts
-  return { ...facts, contract: { ...facts.contract, terms: null } }
-}
 
 // One move's player background on the offseason ledger. One player: his note
 // runs on in the move's sentence, with a "More" control that opens his full
@@ -80,7 +73,7 @@ export function WireFacts({ story, date, line: oneLine = false, extra = null, ch
   const sheetId = useId()
   // Each player's note is his own move's template (transactions/templates.js).
   const people = (all ?? [])
-    .map((facts, i) => ({ facts, note: facts && factLines(subjects[i].template, withoutOldDeal(facts, story.deal), { moveDate: date, clause: subjects[i].clause, teamId: story.teamId }).join(' ') }))
+    .map((facts, i) => ({ facts, note: facts && factLines(subjects[i].template, facts, { newDeal: story.deal?.playerId === facts?.id, moveDate: date, clause: subjects[i].clause, teamId: story.teamId }).join(' ') }))
     .filter((p) => p.facts)
   // A card with no facts yet draws its sentence alone; a one-line move keeps
   // its More until the tap has read and found nothing.

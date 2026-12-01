@@ -184,3 +184,10 @@ test("an extension's terms leave off the word when its sentence already says it"
   assert.equal(story.cutline.map((s) => s.text).join(''), 'Signed RHP Drew Rasmussen to a contract extension.')
   assert.equal(story.deal.terms, '3 yr / $60M')
 })
+
+test('a signing note leaves out the old deal when the row shows the new one', async () => {
+  const { factLines } = await import('../src/api/transactions/templates.js')
+  const facts = { id: 1, age: 28, season: 2026, seasonLine: null, seasonClubs: [], clubs: [{ teamId: 135, from: 2026, to: 2026 }], years: [], seasons: 0, contract: { terms: '1 y/$4M (26)' } }
+  assert.match(factLines('signing', facts, {}).join(' '), /\$4 million/)
+  assert.doesNotMatch(factLines('signing', facts, { newDeal: true }).join(' '), /\$4 million/)
+})

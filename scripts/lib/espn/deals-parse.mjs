@@ -18,6 +18,8 @@
 //     in our words ("+$2.5M incentives", "Opt-out after year 3"). Judgements
 //     ("the ace of the rotation", "biggest ever") are dropped.
 
+import { normalizeName } from '../contract-identity-match.mjs'
+
 const NUMBER_WORDS = {
   one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
   eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
@@ -28,7 +30,7 @@ const ORDINALS = {
 const MONTHS = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, sept: 9, oct: 10, nov: 11, dec: 12 }
 
 const ENTITIES = { amp: '&', quot: '"', apos: "'", nbsp: ' ', rsquo: "'", lsquo: "'", ldquo: '"', rdquo: '"', ndash: '-', mdash: '-' }
-export function plainText(html) {
+function plainText(html) {
   return html
     .replace(/<[^>]+>/g, '')
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
@@ -90,8 +92,8 @@ export function extrasOf(text) {
   return out
 }
 
-const PLAYER_LINK = /href="https?:\/\/www\.espn\.com\/mlb\/player\/_\/id\/(\d+)\/[^"]*"[^>]*>([^<]+)<\/a>/g
-const TEAM_LINK = /href="https?:\/\/www\.espn\.com\/mlb\/team\/_\/name\/(\w+)\/[^"]*"[^>]*>([^<]+)<\/a>/g
+const PLAYER_LINK = /href="https?:\/\/www\.espn\.com\/mlb\/player\/_\/id\/\d+\/[^"]*"[^>]*>([^<]+)<\/a>/g
+const TEAM_LINK = /href="https?:\/\/www\.espn\.com\/mlb\/team\/_\/name\/\w+\/[^"]*"[^>]*>([^<]+)<\/a>/g
 const TRADE = /\btrade[sd]?\b|\bacquir/i
 // Contract clauses that say "trade" without being one (a signing with a trade kicker).
 const TRADE_CLAUSE = /trade kicker|no-trade|trade protection/gi
@@ -113,8 +115,8 @@ export function parseTracker(storyHtml, asOf) {
     }
     if (!date) continue
     const html = m[2]
-    const players = [...html.matchAll(PLAYER_LINK)].map((x) => ({ espnId: Number(x[1]), name: plainText(x[2]) }))
-    const teams = [...html.matchAll(TEAM_LINK)].map((x) => ({ espnAbbr: x[1].toLowerCase(), name: plainText(x[2]) }))
+    const players = [...html.matchAll(PLAYER_LINK)].map((x) => ({ name: plainText(x[1]) }))
+    const teams = [...html.matchAll(TEAM_LINK)].map((x) => ({ name: plainText(x[1]) }))
     const text = plainText(html)
     if (!text || (!players.length && !teams.length)) continue
     if (TRADE.test(text.replace(TRADE_CLAUSE, ''))) { skipped.trade += 1; continue }
@@ -123,7 +125,6 @@ export function parseTracker(storyHtml, asOf) {
     if (players.length > 1 || teams.length > 1) { skipped.multi += 1; continue }
     deals.push({
       date,
-      espnId: players[0].espnId,
       name: players[0].name,
       team: teams[0].name,
       ...termsOf(text),

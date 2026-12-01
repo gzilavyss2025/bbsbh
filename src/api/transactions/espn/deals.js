@@ -15,6 +15,7 @@
 import { staticJson } from '../../staticJson.js'
 import { STORY_TYPE_RANK } from '../team.js'
 import { surnameOf } from '../cutline.js'
+import { shiftDays } from '../../../lib/time/standingsDates.js'
 
 const fetchFile = staticJson('/data/espn-deals.json', { fallback: null })
 
@@ -45,10 +46,10 @@ export function dealTerms(deal) {
 
 // The line a story carries: `{ playerId, terms, extras }`, with the player's
 // surname on a story that names several players ("Skubal: 9 yr / $450M").
-// "extension" is left off when the story's own sentence already says it.
-function dealLine(deal, slot, several, story) {
-  const said = deal.extension && story?.cutline?.some((seg) => /extension/i.test(seg.text))
-  const terms = dealTerms(said ? { ...deal, extension: false } : deal)
+// "extension" is left off an ESPN-made story, whose sentence already says it
+// (storyFor); MLB's own sentence never does, so its terms keep the word.
+function dealLine(deal, slot, several, { espnMade = false } = {}) {
+  const terms = dealTerms(espnMade ? { ...deal, extension: false } : deal)
   if (!terms) return null
   return {
     playerId: slot.playerId,
@@ -59,11 +60,8 @@ function dealLine(deal, slot, several, story) {
 
 // MLB often files a day or two after ESPN reports, but ESPN also posts late: an
 // MLB signing filed up to this many days BEFORE ESPN's date is the same deal.
-const FILED_SLACK_DAYS = 7
-function daysBefore(apiDate, n) {
-  const [y, m, d] = apiDate.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d - n)).toISOString().slice(0, 10)
-}
+// The generator's `filed` uses the same window (wire/gen-espn-deals.mjs).
+export const FILED_SLACK_DAYS = 7
 
 // ESPN deal -> the story the wire's grouper would have made from MLB's row.
 function storyFor(personId, deal) {
@@ -103,7 +101,7 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
   for (const row of rows ?? []) {
     const id = row.person?.id
     const deal = byId.get(id)
-    if (deal && SIGNING_CODES.has(row.typeCode) && (row.date ?? '').slice(0, 10) >= daysBefore(deal.date, FILED_SLACK_DAYS)) filed.add(id)
+    if (deal && SIGNING_CODES.has(row.typeCode) && (row.date ?? '').slice(0, 10) >= shiftDays(deal.date, -FILED_SLACK_DAYS)) filed.add(id)
   }
   for (const [id, deal] of entries) if (deal.filed) filed.add(id)
 
@@ -115,7 +113,7 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
       for (const slot of story.rail ?? []) {
         const deal = byId.get(slot.playerId)
         if (deal && deal.teamId === story.teamId) {
-          const line = dealLine(deal, slot, several, story)
+          const line = dealLine(deal, slot, several)
           if (line) return { ...story, deal: line }
         }
       }
@@ -124,7 +122,6 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
   }))
 
   const clubs = teamIds ? new Set(teamIds) : null
-  let added = false
   for (const [id, deal] of entries) {
     if (filed.has(id) || deal.date < window.windowStart || deal.date > window.endDate) continue
     if (clubs && !clubs.has(deal.teamId)) continue
@@ -134,12 +131,10 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
       out.push(day)
     }
     const story = storyFor(id, deal)
-    const line = dealLine(deal, story.rail[0], false, story)
+    const line = dealLine(deal, story.rail[0], false, { espnMade: true })
     day.stories.push(line ? { ...story, deal: line } : story)
-    added = true
   }
-  if (!added) return out
   return out
-    .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0))
+    .sort((a, b) => b.date.localeCompare(a.date))
     .map((day) => ({ ...day, stories: [...day.stories].sort((a, b) => rankOf(a) - rankOf(b) || a.teamId - b.teamId) }))
 }
