@@ -12,8 +12,8 @@ along five seams:
   home slate's rolling roster wire reads on page load, because a feed claiming "the last
   three days" fed from a nightly file is up to a day behind.
 - `transactions/espn/deals.js` folds ESPN's reported contract terms into the league feed
-  after grouping: MLB wins, an unfiled deal is a finished story, never a fake row
-  (`docs/api/static-data.md`).
+  and the club card's first page after grouping: MLB wins, an unfiled deal is a finished
+  story, never a fake row (`docs/api/static-data.md`).
 - `transactions/clubFeed.js` is the sixth (§13 of the wire doc). The club card reads the
   nightly file for the season and lays a live three-day window over its newest days, so a
   move filed at noon reaches the club's own page as fast as it reaches the wire.

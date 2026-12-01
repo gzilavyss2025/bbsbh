@@ -87,3 +87,24 @@ test('November selections read as Rule 5 protection: one lead naming them all', 
   // In-season, the same rows stay selections.
   assert.match(text(combineBatches(day, '2026-09-01')[0]), /^Selected the contracts of/)
 })
+
+test('signings with ESPN terms in their sentences fold into one row, one clause per deal', () => {
+  const SIGN = 'Signed free agent '
+  const a = { ...solo('a', 147, SIGN, 'LHP', 'Tim Hill', 1, [{ text: ' to a one-year, $2.25 million contract' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: { playerIds: [1] } }
+  const b = { ...solo('b', 147, SIGN, 'LHP', 'Brent Suter', 2, [{ text: ' to a one-year, $4 million contract with a club option' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: { playerIds: [2] } }
+  const [out] = combineBatches([a, b])
+  assert.equal(
+    text(out),
+    'Signed free agent LHP Tim Hill to a one-year, $2.25 million contract; signed free agent LHP Brent Suter to a one-year, $4 million contract with a club option.',
+  )
+  assert.deepEqual(out.deal, { playerIds: [1, 2] })
+})
+
+test('two signings with identical ESPN terms keep a clause each, never one shared contract', () => {
+  const SIGN = 'Signed free agent '
+  const deal = (id) => ({ playerIds: [id] })
+  const a = { ...solo('a', 147, SIGN, 'LHP', 'Tim Hill', 1, [{ text: ' to a one-year, $1 million contract' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: deal(1) }
+  const b = { ...solo('b', 147, SIGN, 'LHP', 'Brent Suter', 2, [{ text: ' to a one-year, $1 million contract' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: deal(2) }
+  const [out] = combineBatches([a, b])
+  assert.equal(text(out), 'Signed free agent LHP Tim Hill to a one-year, $1 million contract; signed free agent LHP Brent Suter to a one-year, $1 million contract.')
+})

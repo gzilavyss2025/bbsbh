@@ -1351,13 +1351,26 @@ ledger calls per story (`test/transactions-major.test.js`).
 Reads `espn-deals.json` (`wire/gen-espn-deals.mjs`) through `staticJson`; a missing or
 failed file is `{}`, and the wire is what it was before ESPN. `mergeEspnDeals` runs in
 `leagueFeed.js` after grouping, MLB only. MLB wins: an MLB signing story for the same
-player and club gets `story.deal` (`{ terms, extras }`, drawn by `MoveRow`). No ESPN story
+player and club has the deal written into its sentence right after the player's name, the
+way a newspaper's transactions column reads ("Signed free agent RHP Kevin Gausman to a
+one-year, $25 million contract with a club option."; `withDeal`, Gary 2026-12-01: no
+separate terms line). `story.deal` keeps only `playerIds`, for the note's old-deal rule
+(`templates.factLines`' `newDeal`). No ESPN story
 is made for a deal the generator saw MLB file (`filed`, so a ledger window paged back
 never draws a deal MLB filed later), or one with an `SFA`/`SGN` row in the live fetch
 filed up to seven days before ESPN's date (ESPN posts late too). A deal MLB has not filed
 is an ordinary signing story on its reported day; readers see no difference (Gary,
 2026-12-01). It joins as a finished story, never a fake row, because the grouper orders
 and words rows by MLB's ids and descriptions (`test/espn-deals.test.js`).
+
+The club Transactions card runs the same merge (`clubFeed.js`'s `withEspnDeals`) over its
+first page, file and live days together, with `ownerId` standing in for the `teamId` a
+club file's stories lack. An ESPN story may land anywhere the page already covers (to its
+oldest day, or the whole season when no older page follows); "Load more" pages read the
+file alone and carry no terms. A dated view (`?d=`) gets none. When signings fold
+(`combineMoves.js`), each deal's words make its clause's tail differ, so each player gets his
+own clause: "Signed free agent LHP Tim Hill to a one-year, $2.25 million contract; signed
+free agent LHP Brent Suter to a one-year, $4 million contract."
 
 ## `contractsHistory.js`
 

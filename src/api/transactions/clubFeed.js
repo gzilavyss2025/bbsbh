@@ -43,6 +43,7 @@ import {
   loadMoreTeamTransactions,
 } from './team.js'
 import { TRANSACTION_FIELDS, feedWindow, fetchAffiliateParentMap, fetchPeople } from './leagueFeed.js'
+import { fetchEspnDeals, mergeEspnDeals } from './espn/deals.js'
 
 // One club's live window: the same three-day window and five-day fetch the
 // wire uses, for the same reason — the endpoint filters on the day a row was
@@ -72,9 +73,11 @@ async function fetchClubMoves(orgId, endDate, { signal } = {}) {
   const { positions, debutedIds } = await fetchPeople([...candidates], signal)
 
   const kept = filterStoryworthy(clubRows, { orgId, debutedIds })
-  return groupIntoStories(kept, { positions, orgId, debutedIds }).filter(
+  const days = groupIntoStories(kept, { positions, orgId, debutedIds }).filter(
     (day) => day.date >= window.windowStart && day.date <= window.endDate,
   )
+  // The raw rows ride along for the ESPN merge's "has MLB filed it" check.
+  return { days, rows }
 }
 
 // The join, by DAY rather than by story. A day is told by exactly one of the
@@ -127,14 +130,30 @@ export function mergeLiveDays(fileDays, liveDays, windowStart) {
 // side by side ask about the same three days. Injectable for a test, which
 // cannot depend on what day it runs.
 export async function loadClubTransactionsPage(teamId, asOf, endDate = toApiDate()) {
-  const [file, live] = await Promise.all([
+  const [file, live, deals] = await Promise.all([
     loadMoreTeamTransactions(teamId, null, asOf).catch(() => null),
     asOf ? Promise.resolve(null) : fetchClubMoves(teamId, endDate).catch(() => null),
+    asOf ? Promise.resolve({}) : fetchEspnDeals(),
   ])
-  if (!file) {
-    if (!live) throw new Error(`club transactions unavailable for ${teamId}`)
-    return { days: live, cursor: null, hasMore: false }
-  }
-  if (!live) return file
-  return { ...file, days: mergeLiveDays(file.days, live, feedWindow(endDate).windowStart) }
+  if (!file && !live) throw new Error(`club transactions unavailable for ${teamId}`)
+  const page = !file
+    ? { days: live.days, cursor: null, hasMore: false }
+    : !live ? file : { ...file, days: mergeLiveDays(file.days, live.days, feedWindow(endDate).windowStart) }
+  return withEspnDeals(page, live?.rows, deals, teamId, endDate)
+}
+
+// ESPN's reported terms (espn/deals.js), the same rule as the home wire: MLB's
+// own signing stories gain the terms line, and a deal MLB has not filed is drawn
+// on the day ESPN reported it. A dated view gets none (`deals` is {}): the
+// promise of `?d=` is a page frozen at that date.
+//
+// The span an ESPN story may land in is the days this page already covers:
+// back to its oldest day when older pages follow (a deal from further back
+// belongs to the page that holds its day, which "Load more" reads from the file
+// alone), or all the way back when this page is the club's whole season.
+export function withEspnDeals(page, rows, deals, teamId, endDate) {
+  const oldest = page.days[page.days.length - 1]?.date
+  const windowStart = page.hasMore && oldest ? oldest : '0000-00-00'
+  const days = mergeEspnDeals(page.days, rows ?? [], deals, { windowStart, endDate }, [teamId], { ownerId: teamId })
+  return days === page.days ? page : { ...page, days }
 }

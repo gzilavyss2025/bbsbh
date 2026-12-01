@@ -55,7 +55,9 @@ function clause(verb, members, first) {
 function merge(group) {
   const byTail = new Map()
   for (const m of group) {
-    const k = tailKey(m.tail)
+    // A tail that carries a player's own deal (api/transactions/espn/deals.js)
+    // is his alone: two equal deals must not read as one shared contract.
+    const k = m.story.deal ? `${tailKey(m.tail)}#${m.story.deal.playerIds.join(',')}` : tailKey(m.tail)
     if (!byTail.has(k)) byTail.set(k, [])
     byTail.get(k).push(m)
   }
@@ -70,7 +72,15 @@ function merge(group) {
     moves: group.flatMap((m) => m.story.moves ?? []),
     rail: group.flatMap((m) => m.story.rail),
     cutline,
+    deal: combinedDeal(group),
   }
+}
+
+// The players whose new deals the folded sentence tells (api/transactions/espn/
+// deals.js writes each into its own clause), for the note's old-deal rule.
+function combinedDeal(group) {
+  const ids = group.flatMap((m) => m.story.deal?.playerIds ?? [])
+  return ids.length ? { playerIds: ids } : undefined
 }
 
 // RULE 5 PROTECTION. Each November, clubs add players to the 40-man roster so

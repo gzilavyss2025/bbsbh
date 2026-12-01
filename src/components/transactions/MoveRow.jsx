@@ -149,10 +149,7 @@ export function takeStories(items, n) {
 // an anchor nested inside a button is neither valid HTML nor reliably tappable.
 // `tail` is prose that runs on after the sentence in the same paragraph: a
 // single player's background note on the offseason ledger (WireFacts.jsx).
-// `deal` is a signing's contract terms (api/transactions/espn/deals.js), on its
-// own line right after the sentence and before the note: the deal is the news,
-// so it reads second, not last.
-function Cutline({ segments, className = 'wire__cutline', linked = true, tail = null, deal = null }) {
+function Cutline({ segments, className = 'wire__cutline', linked = true, tail = null }) {
   return (
     <p className={className}>
       {(segments ?? []).map((seg, i) => {
@@ -164,12 +161,6 @@ function Cutline({ segments, className = 'wire__cutline', linked = true, tail = 
         if (linked && seg.teamId) return <TeamLink key={i} id={seg.teamId}>{seg.text}</TeamLink>
         return <Fragment key={i}>{seg.text}</Fragment>
       })}
-      {deal && (
-        <span className="wire__deal">
-          <span className="wire__terms">{deal.terms}</span>
-          {deal.extras && <span className="wire__extras"> · {deal.extras}</span>}
-        </span>
-      )}
       {tail && <span className="wire__tail"> {tail}</span>}
     </p>
   )
@@ -275,8 +266,6 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
   // A November selection is Rule 5 protection (combineMoves.js): it keeps its
   // label even on the winter ledger, which hides the others.
   const protect = story.typeLabel === 'Rule 5 protection'
-  // Every full-sentence Cutline gets the sentence and the signing's terms together.
-  const cut = { segments: story.cutline, deal: story.deal }
   const tone = TYPE_TONE[story.type] ?? (protect ? 'add' : undefined)
   const abbr = teamAbbr({ id: story.teamId })
   const lead = compact ? story.rail?.[0] : null
@@ -337,14 +326,14 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
           )}
         </div>
         {date ? (
-          <WireFactsBoundary fallback={<Cutline {...cut} />}>
-            <Suspense fallback={<Cutline {...cut} />}>
+          <WireFactsBoundary fallback={<Cutline segments={story.cutline} />}>
+            <Suspense fallback={<Cutline segments={story.cutline} />}>
               {/* A 27th man's trip is told in his note, so even a one-line row runs it on. */}
               <WireFacts story={factsStory} date={date} line={line && !quotes?.some((q) => q.game)} extra={grade}>
                 {(tail, notes, toggle) =>
                   notes?.size > 1 ? (
                     <>
-                      <Cutline {...cut} tail={tail} className="wire__cutline wire__cutline--joined" />
+                      <Cutline segments={story.cutline} tail={tail} className="wire__cutline wire__cutline--joined" />
                       <div className="wire__split">
                         {splitClauses(story.cutline).map((clause, i, all) => {
                           // A combined card's clause names several players: each keeps his note.
@@ -360,14 +349,14 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
                       </div>
                     </>
                   ) : (
-                    <Cutline {...cut} tail={tail} />
+                    <Cutline segments={story.cutline} tail={tail} />
                   )
                 }
               </WireFacts>
             </Suspense>
           </WireFactsBoundary>
         ) : (
-          <Cutline {...cut} />
+          <Cutline segments={story.cutline} />
         )}
       </div>
     </li>
