@@ -4,6 +4,7 @@ import { Button } from '../ui/control/Button.jsx'
 import { callUpSentence, factLines, subjectsOf } from '../../api/transactions/templates.js'
 import { FactSheet } from './FactSheet.jsx'
 
+
 // One move's player background on the offseason ledger. One player: his note
 // runs on in the move's sentence, with a "More" control that opens his full
 // sheet. A busy day's folded story names several; the card keeps to the
@@ -72,7 +73,7 @@ export function WireFacts({ story, date, line: oneLine = false, extra = null, ch
   const sheetId = useId()
   // Each player's note is his own move's template (transactions/templates.js).
   const people = (all ?? [])
-    .map((facts, i) => ({ facts, note: facts && factLines(subjects[i].template, facts, { moveDate: date, clause: subjects[i].clause, teamId: story.teamId }).join(' ') }))
+    .map((facts, i) => ({ facts, note: facts && factLines(subjects[i].template, facts, { newDeal: story.deal?.playerId === facts?.id, moveDate: date, clause: subjects[i].clause, teamId: story.teamId }).join(' ') }))
     .filter((p) => p.facts)
   // A card with no facts yet draws its sentence alone; a one-line move keeps
   // its More until the tap has read and found nothing.

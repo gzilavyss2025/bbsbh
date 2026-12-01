@@ -588,6 +588,14 @@ jobs:
         id: notable-players
         continue-on-error: true
         run: node scripts/wire/gen-notable-players.mjs
+      # ESPN's reported contract terms for the winter wire
+      # (src/api/transactions/espn/deals.js). An undocumented ESPN endpoint:
+      # any failure keeps the last file and exits 0. Staged by the
+      # `git add -A -- public …` below.
+      - name: ESPN deals
+        id: espn-deals
+        continue-on-error: true
+        run: node scripts/wire/gen-espn-deals.mjs
       # Every ABS challenge of the season, MLB and Triple-A, for
       # /abs-challenges. Append-only over newly-played games, so the trailing
       # window is all it ever needs; the one-time season backfill is

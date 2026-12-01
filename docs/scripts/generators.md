@@ -70,6 +70,14 @@ don't run these by hand.
   `war-history/`, `all-star-rosters.json`, `awards-history.json` and
   `top-prospects.json`; fetches only career games, for every player in MLB in the last
   three seasons (about 22 batched calls). Refuses to write an empty list.
+- `wire/gen-espn-deals.mjs` → `public/data/espn-deals.json` — this winter's reported
+  contract terms, keyed by MLB player id, from ESPN's free-agency tracker story (an
+  undocumented `content.core.api.espn.com` endpoint; `STORY_ID` changes each winter). The
+  parse (`lib/espn/deals-parse.mjs`) keeps single-player signings and extensions and only
+  facts: years, dollars, date, and contract mechanics in our words, never ESPN's sentences.
+  Names match the free-agent class, then the club's 40-man, then statsapi's name search;
+  an ambiguous name is dropped. Rebuilt whole each night. Any failure, fewer than 5
+  matches, or a story untouched for 120 days keeps the last file and exits 0.
 - `gen-war.mjs` → `public/data/war.json` — season WAR per player, from
   `statsapi.mlb.com`'s own `stats=sabermetrics` stat type (undocumented but
   first-party, same domain the rest of the app depends on; needs

@@ -643,7 +643,8 @@ export function factLines(template, facts, ctx = {}) {
     return [seasonSentence(facts, ctx.moveDate, { named: true }), origin].filter(Boolean) // a trade names two: lead with the last name
   }
   if (template === 'free-agency' || template === 'signing') {
-    return [freeAgentStory(facts, ctx.moveDate)]
+    // `newDeal`: the row shows his new deal (espn/deals.js), so the one he is coming off stays out.
+    return [freeAgentStory(ctx.newDeal && facts.contract ? { ...facts, contract: { ...facts.contract, terms: null } } : facts, ctx.moveDate)]
   }
   if (template === 'cut') return [cutStory(facts, ctx)]
   if (template === 'sold') return [soldStory(facts, ctx)].filter(Boolean)
