@@ -70,8 +70,16 @@ function mechanicsOf(extras) {
 export function dealClause(deal) {
   if (!deal || (!deal.years && deal.dollarsM == null)) return null
   const terms = [deal.years && `${word(deal.years)}-year`, deal.dollarsM != null && money(deal.dollarsM)].filter(Boolean).join(', ')
-  const article = /^(eight|eleven|\$8|\$11 |\$18 )/i.test(terms) ? 'an' : 'a'
-  return ` to ${article} ${terms} ${deal.extension ? 'extension' : 'contract'}${mechanicsOf(deal.extras)}`
+  return ` to ${articleFor(terms)} ${terms} ${deal.extension ? 'extension' : 'contract'}${mechanicsOf(deal.extras)}`
+}
+
+// "an" before a number said with a vowel: eight, eleven, eighteen, eighty,
+// eight hundred ("an 11-year", "an $8 million"); "a" otherwise ("a 12-year").
+function articleFor(terms) {
+  if (/^eight/i.test(terms)) return 'an'
+  const lead = /^\$?(\d+)/.exec(terms)?.[1]
+  if (!lead) return 'a'
+  return lead.startsWith('8') || ((lead.length - 2) % 3 === 0 && /^1[18]/.test(lead)) ? 'an' : 'a'
 }
 
 // The story with the deal written into its sentence right after the player's
@@ -81,12 +89,17 @@ export function dealClause(deal) {
 // player ids, for the note's old-deal rule (templates.factLines, WireFacts).
 export function withDeal(story, personId, deal) {
   const clause = dealClause(deal)
-  const at = story.cutline?.findIndex((seg) => seg.playerId === personId) ?? -1
-  if (!clause || at < 0) return story
+  const mentions = (story.cutline ?? []).flatMap((seg, i) => (seg.playerId === personId ? [i] : []))
+  // His signing clause, when the story names him more than once.
+  const at = mentions.find((i) => /\bsigned\b/i.test(story.cutline[i - 1]?.text ?? '')) ?? mentions[0]
+  if (!clause || at == null) return story
   const cutline = [...story.cutline]
   const next = cutline[at + 1]
-  const said = next && /^ to an? [^.;]*/.exec(next.text)
-  if (said) cutline[at + 1] = { ...next, text: next.text.slice(said[0].length) }
+  // MLB's bare "to a contract extension" gives way to the terms; a sentence that
+  // states MLB's own deal ("to a minor league contract") is left as MLB wrote it.
+  const bare = next && /^ to a contract extension/.exec(next.text)
+  if (!bare && next && /^ to an? /.test(next.text)) return story
+  if (bare) cutline[at + 1] = { ...next, text: next.text.slice(bare[0].length) }
   cutline.splice(at + 1, 0, { text: clause })
   return { ...story, cutline, deal: { playerIds: [...(story.deal?.playerIds ?? []), personId] } }
 }

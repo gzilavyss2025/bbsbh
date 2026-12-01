@@ -99,3 +99,12 @@ test('signings with ESPN terms in their sentences fold into one row, one clause 
   )
   assert.deepEqual(out.deal, { playerIds: [1, 2] })
 })
+
+test('two signings with identical ESPN terms keep a clause each, never one shared contract', () => {
+  const SIGN = 'Signed free agent '
+  const deal = (id) => ({ playerIds: [id] })
+  const a = { ...solo('a', 147, SIGN, 'LHP', 'Tim Hill', 1, [{ text: ' to a one-year, $1 million contract' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: deal(1) }
+  const b = { ...solo('b', 147, SIGN, 'LHP', 'Brent Suter', 2, [{ text: ' to a one-year, $1 million contract' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: deal(2) }
+  const [out] = combineBatches([a, b])
+  assert.equal(text(out), 'Signed free agent LHP Tim Hill to a one-year, $1 million contract; signed free agent LHP Brent Suter to a one-year, $1 million contract.')
+})

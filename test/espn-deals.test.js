@@ -237,3 +237,38 @@ test('club page: a deal older than a paged first page waits for the page that ho
   const out = withEspnDeals(page, [], { 605280: deal({ date: '2026-11-01' }) }, DODGERS, '2026-12-01')
   assert.equal(out.days.length, 1)
 })
+
+// --- review fixes, round 3 ------------------------------------------------------
+
+test("long deals take 'an' where the number is said with a vowel", () => {
+  assert.equal(dealClause({ years: 11, dollarsM: 250 }), ' to an 11-year, $250 million contract')
+  assert.equal(dealClause({ years: 18, dollarsM: 400 }), ' to an 18-year, $400 million contract')
+  assert.equal(dealClause({ years: 12, dollarsM: 300 }), ' to a 12-year, $300 million contract')
+  assert.equal(dealClause({ years: null, dollarsM: 8 }), ' to an $8 million contract')
+  assert.equal(dealClause({ years: null, dollarsM: 11 }), ' to an $11 million contract')
+  assert.equal(dealClause({ years: null, dollarsM: 1.8 }), ' to a $1.8 million contract')
+})
+
+test("MLB wins: a sentence that states MLB's own deal is left as MLB wrote it", async () => {
+  const { withDeal } = await import('../src/api/transactions/espn/deals.js')
+  const minor = { ...mlbSigning(605280, DODGERS, '2026-11-30') }
+  minor.cutline = [{ text: 'Signed free agent RHP ' }, { text: 'X', emphasis: 'primary', playerId: 605280 }, { text: ' to a minor league contract.' }]
+  assert.equal(withDeal(minor, 605280, deal()).cutline.map((s) => s.text).join(''), 'Signed free agent RHP X to a minor league contract.')
+  const ext = { ...minor, cutline: [minor.cutline[0], minor.cutline[1], { text: ' to a contract extension.' }] }
+  assert.equal(withDeal(ext, 605280, deal({ extension: true })).cutline.map((s) => s.text).join(''), 'Signed free agent RHP X to a two-year, $34 million extension.')
+})
+
+test("the terms go in the player's signing clause, not his first mention", async () => {
+  const { withDeal } = await import('../src/api/transactions/espn/deals.js')
+  const story = {
+    ...mlbSigning(605280, DODGERS, '2026-11-30'),
+    cutline: [
+      { text: 'Designated RHP ' }, { text: 'X', emphasis: 'primary', playerId: 605280 }, { text: ' for assignment; ' },
+      { text: 'signed RHP ' }, { text: 'X', emphasis: 'primary', playerId: 605280 }, { text: '.' },
+    ],
+  }
+  assert.equal(
+    withDeal(story, 605280, deal()).cutline.map((s) => s.text).join(''),
+    'Designated RHP X for assignment; signed RHP X to a two-year, $34 million contract.',
+  )
+})

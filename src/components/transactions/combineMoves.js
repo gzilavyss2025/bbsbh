@@ -55,7 +55,9 @@ function clause(verb, members, first) {
 function merge(group) {
   const byTail = new Map()
   for (const m of group) {
-    const k = tailKey(m.tail)
+    // A tail that carries a player's own deal (api/transactions/espn/deals.js)
+    // is his alone: two equal deals must not read as one shared contract.
+    const k = m.story.deal ? `${tailKey(m.tail)}#${m.story.deal.playerIds.join(',')}` : tailKey(m.tail)
     if (!byTail.has(k)) byTail.set(k, [])
     byTail.get(k).push(m)
   }
