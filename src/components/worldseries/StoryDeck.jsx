@@ -3,6 +3,8 @@ import '../../styles/worldseries/deck.css'
 import { TEAM_COLOR_PAIRS } from '../../lib/colors/brandColors.js'
 import { PlayerLink } from '../player/PlayerLink.jsx'
 import { ChampionSlide } from './ChampionSlide.jsx'
+import { LockoutCard } from '../lockout/LockoutCard.jsx'
+import { lockoutView } from '../lockout/lockout.js'
 
 // The offseason's top stories, hand-entered until a feed carries them (Gary, 2026-11-23).
 const STORIES = [
@@ -38,10 +40,14 @@ function SigningSlide({ s }) {
 // The home slate's offseason hero: the World Series first, then the winter's top stories, one at a
 // time, with an arrow on each side. It turns every 8 seconds, pausing while a pointer or focus is on it;
 // never under reduced motion.
-export function StoryDeck({ bracket }) {
+export function StoryDeck({ bracket, winter }) {
   // A winter's stories show only beside that season's champion.
-  const slides = [{ id: 'ws', tab: 'World Series' }, ...STORIES.filter((s) => s.season === bracket.season)]
-  const [at, setAt] = useState(0)
+  // The lockout leads while it is news (Gary, 2026-11-30); it drops out on Opening Day.
+  const lockout = winter && lockoutView(winter.today, winter.openingDay) ? [{ id: 'lockout', tab: 'Lockout' }] : []
+  const slides = [...lockout, { id: 'ws', tab: 'World Series' }, ...STORIES.filter((s) => s.season === bracket.season)]
+  const [rawAt, setAt] = useState(0)
+  // The lockout slide drops out on Opening Day; wrap so an open page never lands past the end.
+  const at = rawAt % slides.length
   // Hover and focus each pause it; a touch ends with pointerleave while focus stays inside, so the
   // two are kept apart. Paused stops it for good (WCAG 2.2.2), as does using an arrow.
   const [hover, setHover] = useState(false)
@@ -60,7 +66,7 @@ export function StoryDeck({ bracket }) {
       <div className="deck__slides">
         {slides.map((s, i) => (
           <div key={s.id} className="deck__slide" aria-hidden={i !== at} inert={i !== at} data-on={i === at || undefined}>
-            {s.id === 'ws' ? <ChampionSlide bracket={bracket} /> : <SigningSlide s={s} />}
+            {s.id === 'lockout' ? <LockoutCard winter={winter} /> : s.id === 'ws' ? <ChampionSlide bracket={bracket} /> : <SigningSlide s={s} />}
           </div>
         ))}
       </div>

@@ -712,3 +712,12 @@
   width: 56px;
   background: var(--hold-texture);
 }
+
+/* The lockout slide (components/lockout/), first in the story deck: the
+   signing slide's frame, photo and figures (deck.css). */
+/* The first figure, the one that counts down, wears the highlighter. */
+.lockout__hot dd { background: var(--marker); padding: 0 var(--space-1); }
+/* Bigger than a signing's deal figures: these three are the slide's whole story. */
+/* layout-exempt: each figure stacks over its label inside the shared deal row */
+.lockout__terms > div { flex-direction: column; gap: 0; }
+.lockout__terms dd { order: -1; font-family: var(--font-mono); font-size: clamp(2rem, 9cqw, 3rem); }  /* term first in the markup, number drawn on top */

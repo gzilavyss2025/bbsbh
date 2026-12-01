@@ -1870,7 +1870,7 @@ test('C6c: the offseason card names are label SectionHeads', () => {
   // The record row lost its heading and tagline (2026-11-02): at MLB with a
   // champion it is the story deck (2026-11-23), whose World Series slide names it.
   assert.doesNotMatch(src('components/offseason/SeasonRecord.jsx'), /Season record<\/SectionHead>/)
-  assert.match(src('components/offseason/SeasonRecord.jsx'), /if \(inward && champion\) return <StoryDeck bracket=\{bracket\} \/>/)
+  assert.match(src('components/offseason/SeasonRecord.jsx'), /if \(inward && champion\) return <StoryDeck bracket=\{bracket\} winter=\{winter\} \/>/)
   // The notebook is one card since the 2026-11-03 redesign, named by its SectionHead.
   assert.match(src('components/offseason/LongAtBats.jsx'), /<SectionHead as="h3" className="oseason__head">\s*Longest at-bats of \{season\}/)
   assert.match(src('components/offseason/YoungestRegulars.jsx'), /<SectionHead look="label" as="h4">/)
