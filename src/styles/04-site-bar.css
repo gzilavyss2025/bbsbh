@@ -454,9 +454,11 @@
   text-wrap: pretty;
 }
 /* A signing's contract terms (api/transactions/espn/deals.js): the deal in
-   scorebook shorthand, then its mechanics, under the sentence. */
+   scorebook shorthand, then its mechanics, on its own line inside the cutline,
+   between the sentence and the note (MoveRow's Cutline). */
 .wire__deal {
-  margin: var(--space-1) 0 0;
+  display: block;
+  margin-block: var(--space-1);
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   font-variant-numeric: tabular-nums;

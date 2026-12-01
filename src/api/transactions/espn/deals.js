@@ -43,12 +43,15 @@ export function dealTerms(deal) {
   return `${parts.join(' / ')}${deal.extension ? ' extension' : ''}`
 }
 
-// The line a story carries: `{ terms, extras }`, with the player's surname on
-// a story that names several players ("Skubal: 9 yr / $450M").
-function dealLine(deal, slot, several) {
-  const terms = dealTerms(deal)
+// The line a story carries: `{ playerId, terms, extras }`, with the player's
+// surname on a story that names several players ("Skubal: 9 yr / $450M").
+// "extension" is left off when the story's own sentence already says it.
+function dealLine(deal, slot, several, story) {
+  const said = deal.extension && story?.cutline?.some((seg) => /extension/i.test(seg.text))
+  const terms = dealTerms(said ? { ...deal, extension: false } : deal)
   if (!terms) return null
   return {
+    playerId: slot.playerId,
     terms: several ? `${slot.surname}: ${terms}` : terms,
     extras: deal.extras?.length ? deal.extras.join(' · ') : null,
   }
@@ -112,7 +115,7 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
       for (const slot of story.rail ?? []) {
         const deal = byId.get(slot.playerId)
         if (deal && deal.teamId === story.teamId) {
-          const line = dealLine(deal, slot, several)
+          const line = dealLine(deal, slot, several, story)
           if (line) return { ...story, deal: line }
         }
       }
@@ -131,7 +134,7 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
       out.push(day)
     }
     const story = storyFor(id, deal)
-    const line = dealLine(deal, story.rail[0], false)
+    const line = dealLine(deal, story.rail[0], false, story)
     day.stories.push(line ? { ...story, deal: line } : story)
     added = true
   }

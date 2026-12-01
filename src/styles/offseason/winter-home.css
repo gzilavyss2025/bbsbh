@@ -131,11 +131,6 @@
   grid-column: 1 / -1;
   margin-top: var(--space-3);
 }
-/* A signing's terms (MoveRow's .wire__deal) run the full row under the sentence. */
-.oseason__list .wire__deal {
-  order: 3;
-  grid-column: 1 / -1;
-}
 /* One player: the note runs on in the move's own sentence (Cutline's tail). */
 #root .wire__tail { text-transform: none } /* caps-exempt: the note reads as prose */
 #root .wire__tail .wirefacts__toggle { text-transform: uppercase } /* caps-exempt: the control keeps the label case */
