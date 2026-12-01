@@ -88,17 +88,14 @@ test('November selections read as Rule 5 protection: one lead naming them all', 
   assert.match(text(combineBatches(day, '2026-09-01')[0]), /^Selected the contracts of/)
 })
 
-test("a combined signing keeps each player's ESPN terms, named by surname", () => {
+test('signings with ESPN terms in their sentences fold into one row, one clause per deal', () => {
   const SIGN = 'Signed free agent '
-  const a = { ...solo('a', 147, SIGN, 'LHP', 'Tim Hill', 1, [{ text: '.' }]), type: 'signing', codes: ['SFA'] }
-  const b = { ...solo('b', 147, SIGN, 'LHP', 'Brent Suter', 2, [{ text: '.' }]), type: 'signing', codes: ['SFA'] }
-  a.rail[0].surname = 'Hill'
-  b.rail[0].surname = 'Suter'
-  a.deal = { playerIds: [1], terms: '1 yr / $2.25M', extras: null }
-  b.deal = { playerIds: [2], terms: '1 yr / $4M', extras: 'Club option' }
+  const a = { ...solo('a', 147, SIGN, 'LHP', 'Tim Hill', 1, [{ text: ' to a one-year, $2.25 million contract' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: { playerIds: [1] } }
+  const b = { ...solo('b', 147, SIGN, 'LHP', 'Brent Suter', 2, [{ text: ' to a one-year, $4 million contract with a club option' }, { text: '.' }]), type: 'signing', codes: ['SFA'], deal: { playerIds: [2] } }
   const [out] = combineBatches([a, b])
-  assert.equal(out.deal.terms, 'Hill: 1 yr / $2.25M · Suter: 1 yr / $4M')
-  assert.equal(out.deal.extras, 'Club option')
-  assert.deepEqual(out.deal.playerIds, [1, 2])
-  assert.deepEqual(out.deal.parts.map((p) => p.terms), ['1 yr / $2.25M', '1 yr / $4M'])
+  assert.equal(
+    text(out),
+    'Signed free agent LHP Tim Hill to a one-year, $2.25 million contract; signed free agent LHP Brent Suter to a one-year, $4 million contract with a club option.',
+  )
+  assert.deepEqual(out.deal, { playerIds: [1, 2] })
 })

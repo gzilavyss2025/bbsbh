@@ -15,6 +15,7 @@
 import { staticJson } from '../../staticJson.js'
 import { STORY_TYPE_RANK } from '../team.js'
 import { surnameOf } from '../cutline.js'
+import { word } from '../voice.js'
 import { shiftDays } from '../../../lib/time/standingsDates.js'
 
 const fetchFile = staticJson('/data/espn-deals.json', { fallback: null })
@@ -28,34 +29,66 @@ export async function fetchEspnDeals() {
 
 const SIGNING_CODES = new Set(['SFA', 'SGN'])
 
+// "$25 million", "$2.25 million", "$1.1 billion", "$750,000": the way a
+// newspaper's transactions column writes money.
 function money(dollarsM) {
-  if (dollarsM >= 1000) return `$${+(dollarsM / 1000).toFixed(2)}B`
-  return dollarsM < 1 ? `$${Math.round(dollarsM * 1000)}K` : `$${dollarsM}M`
+  if (dollarsM >= 1000) return `$${+(dollarsM / 1000).toFixed(3)} billion`
+  if (dollarsM < 1) return `$${Math.round(dollarsM * 1e6).toLocaleString('en-US')}`
+  return `$${+dollarsM.toFixed(3)} million`
 }
 
-// "5 yr / $115M", "1 yr", "3 yr / $60M extension", or null for a deal with no
-// stated length or money.
-export function dealTerms(deal) {
-  if (!deal) return null
-  const parts = []
-  if (deal.years) parts.push(`${deal.years} yr`)
-  if (deal.dollarsM != null) parts.push(money(deal.dollarsM))
-  if (!parts.length) return deal.extension ? 'Extension' : null
-  return `${parts.join(' / ')}${deal.extension ? ' extension' : ''}`
+// ESPN's mechanics (wire/gen-espn-deals.mjs writes them as short notes) as the
+// end of a sentence: "with a club option and up to $2.5 million in incentives".
+const MECHANICS = [
+  [/^\+\$([\d.]+)M incentives$/, (m) => `up to $${m[1]} million in incentives`],
+  [/^Opt-out after year (\d+)$/, (m) => `an opt-out after year ${m[1]}`],
+  [/^Opt-out after (\d{4})$/, (m) => `an opt-out after the ${m[1]} season`],
+  [/^Opt-out$/, () => 'an opt-out'],
+  [/^(Club|Player|Mutual|Vesting) option$/, (m) => `a ${m[1].toLowerCase()} option`],
+  [/^No-trade clause$/, () => 'a no-trade clause'],
+  [/^Trade kicker$/, () => 'a trade kicker'],
+  [/^Deferred money$/, () => 'deferred money'],
+]
+function mechanicsOf(extras) {
+  const said = (extras ?? [])
+    .map((x) => {
+      for (const [re, say] of MECHANICS) {
+        const m = re.exec(x)
+        if (m) return say(m)
+      }
+      return null
+    })
+    .filter(Boolean)
+  if (!said.length) return ''
+  const list = said.length < 3 ? said.join(' and ') : `${said.slice(0, -1).join(', ')} and ${said[said.length - 1]}`
+  return ` with ${list}`
 }
 
-// The line a story carries: `{ playerIds, terms, extras }`, with the player's
-// surname on a story that names several players ("Skubal: 9 yr / $450M").
-// "extension" is left off an ESPN-made story, whose sentence already says it
-// (storyFor); MLB's own sentence never does, so its terms keep the word.
-function dealLine(deal, slot, several, { espnMade = false } = {}) {
-  const terms = dealTerms(espnMade ? { ...deal, extension: false } : deal)
-  if (!terms) return null
-  return {
-    playerIds: [slot.playerId],
-    terms: several ? `${slot.surname}: ${terms}` : terms,
-    extras: deal.extras?.length ? deal.extras.join(' · ') : null,
-  }
+// The deal as the rest of a transactions-column sentence, after the player's
+// name: " to a one-year, $25 million contract with a club option". Null for a
+// deal with neither a length nor money (the sentence already says "signed").
+export function dealClause(deal) {
+  if (!deal || (!deal.years && deal.dollarsM == null)) return null
+  const terms = [deal.years && `${word(deal.years)}-year`, deal.dollarsM != null && money(deal.dollarsM)].filter(Boolean).join(', ')
+  const article = /^(eight|eleven|\$8|\$11 |\$18 )/i.test(terms) ? 'an' : 'a'
+  return ` to ${article} ${terms} ${deal.extension ? 'extension' : 'contract'}${mechanicsOf(deal.extras)}`
+}
+
+// The story with the deal written into its sentence right after the player's
+// name, where a newspaper puts it: "Signed free agent RHP Kevin Gausman to a
+// one-year, $25 million contract." An MLB sentence that already says "to a
+// contract extension" has that phrase replaced, never doubled. `deal` keeps the
+// player ids, for the note's old-deal rule (templates.factLines, WireFacts).
+export function withDeal(story, personId, deal) {
+  const clause = dealClause(deal)
+  const at = story.cutline?.findIndex((seg) => seg.playerId === personId) ?? -1
+  if (!clause || at < 0) return story
+  const cutline = [...story.cutline]
+  const next = cutline[at + 1]
+  const said = next && /^ to an? [^.;]*/.exec(next.text)
+  if (said) cutline[at + 1] = { ...next, text: next.text.slice(said[0].length) }
+  cutline.splice(at + 1, 0, { text: clause })
+  return { ...story, cutline, deal: { playerIds: [...(story.deal?.playerIds ?? []), personId] } }
 }
 
 // MLB often files a day or two after ESPN reports, but ESPN also posts late: an
@@ -111,15 +144,12 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null, { owne
     ...day,
     stories: day.stories.map((story) => {
       if (!story.codes?.some((c) => SIGNING_CODES.has(c))) return story
-      const several = (story.rail?.length ?? 0) > 1
+      let told = story
       for (const slot of story.rail ?? []) {
         const deal = byId.get(slot.playerId)
-        if (deal && deal.teamId === (story.teamId ?? ownerId)) {
-          const line = dealLine(deal, slot, several)
-          if (line) return { ...story, deal: line }
-        }
+        if (deal && deal.teamId === (story.teamId ?? ownerId)) told = withDeal(told, slot.playerId, deal)
       }
-      return story
+      return told
     }),
   }))
 
@@ -132,9 +162,7 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null, { owne
       day = { date: deal.date, stories: [] }
       out.push(day)
     }
-    const story = storyFor(id, deal)
-    const line = dealLine(deal, story.rail[0], false, { espnMade: true })
-    day.stories.push(line ? { ...story, deal: line } : story)
+    day.stories.push(withDeal(storyFor(id, deal), id, deal))
   }
   return out
     .sort((a, b) => b.date.localeCompare(a.date))

@@ -74,24 +74,11 @@ function merge(group) {
   }
 }
 
-// Each signing's contract terms (api/transactions/espn/deals.js), named by
-// surname once a row holds several: "Hill: 1 yr / $2.25M · Suter: 1 yr / $4M".
-// `parts` keeps them apart for the wide split view, one clause at a time
-// (MoveRow's clauseDeal).
+// The players whose new deals the folded sentence tells (api/transactions/espn/
+// deals.js writes each into its own clause), for the note's old-deal rule.
 function combinedDeal(group) {
-  const parts = group
-    .filter((m) => m.story.deal)
-    .map((m) => ({ playerIds: m.story.deal.playerIds, surname: m.story.rail[0]?.surname, terms: m.story.deal.terms, extras: m.story.deal.extras }))
-  return parts.length ? { ...joinDeals(parts, group.length > 1), parts } : undefined
-}
-
-export function joinDeals(parts, named) {
-  const extras = parts.map((p) => p.extras).filter(Boolean)
-  return {
-    playerIds: parts.flatMap((p) => p.playerIds),
-    terms: parts.map((p) => (named ? `${p.surname}: ${p.terms}` : p.terms)).join(' · '),
-    extras: extras.length ? extras.join(' · ') : null,
-  }
+  const ids = group.flatMap((m) => m.story.deal?.playerIds ?? [])
+  return ids.length ? { playerIds: ids } : undefined
 }
 
 // RULE 5 PROTECTION. Each November, clubs add players to the 40-man roster so

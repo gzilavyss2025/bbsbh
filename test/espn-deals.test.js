@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { parseTracker, termsOf, extrasOf, headingDate, nameKey } from '../scripts/lib/espn/deals-parse.mjs'
-import { mergeEspnDeals, dealTerms } from '../src/api/transactions/espn/deals.js'
+import { mergeEspnDeals, dealClause } from '../src/api/transactions/espn/deals.js'
 
 const player = (id, name) => `<a data-player-guid="x" href="https://www.espn.com/mlb/player/_/id/${id}/slug">${name}</a>`
 const team = (abbr, name) => `<a data-clubhouse-guid="y" href="https://www.espn.com/mlb/team/_/name/${abbr}/slug">${name}</a>`
@@ -67,13 +67,23 @@ test('nameKey matches ESPN spellings to MLB ones', () => {
   assert.equal(nameKey('A.J. Puk'), nameKey('AJ Puk'))
 })
 
-test('dealTerms writes scorebook shorthand', () => {
-  assert.equal(dealTerms({ years: 5, dollarsM: 115 }), '5 yr / $115M')
-  assert.equal(dealTerms({ years: 9, dollarsM: 450 }), '9 yr / $450M')
-  assert.equal(dealTerms({ years: 1, dollarsM: 1.75 }), '1 yr / $1.75M')
-  assert.equal(dealTerms({ years: 3, dollarsM: 60, extension: true }), '3 yr / $60M extension')
-  assert.equal(dealTerms({ years: 1, dollarsM: null }), '1 yr')
-  assert.equal(dealTerms({ years: null, dollarsM: null }), null)
+test('dealClause writes the deal the way a newspaper transactions column does', () => {
+  assert.equal(dealClause({ years: 5, dollarsM: 115 }), ' to a five-year, $115 million contract')
+  assert.equal(dealClause({ years: 1, dollarsM: 1.75 }), ' to a one-year, $1.75 million contract')
+  assert.equal(dealClause({ years: 1, dollarsM: 0.75 }), ' to a one-year, $750,000 contract')
+  assert.equal(dealClause({ years: 8, dollarsM: 180 }), ' to an eight-year, $180 million contract')
+  assert.equal(dealClause({ years: 12, dollarsM: 1100 }), ' to a 12-year, $1.1 billion contract')
+  assert.equal(dealClause({ years: 6, dollarsM: 83, extension: true }), ' to a six-year, $83 million extension')
+  assert.equal(dealClause({ years: 2, dollarsM: null }), ' to a two-year contract')
+  assert.equal(dealClause({ years: null, dollarsM: null }), null)
+  assert.equal(
+    dealClause({ years: 1, dollarsM: 5, extras: ['+$2.5M incentives', 'Trade kicker'] }),
+    ' to a one-year, $5 million contract with up to $2.5 million in incentives and a trade kicker',
+  )
+  assert.equal(
+    dealClause({ years: 9, dollarsM: 450, extras: ['Opt-out after 2029', 'No-trade clause', 'Club option'] }),
+    ' to a nine-year, $450 million contract with an opt-out after the 2029 season, a no-trade clause and a club option',
+  )
 })
 
 // --- the merge ---------------------------------------------------------------
@@ -98,8 +108,8 @@ test('an unfiled ESPN deal becomes an ordinary signing story on its reported day
   assert.deepEqual(story.codes, ['SFA'])
   assert.equal(story.teamId, DODGERS)
   assert.equal(story.rail[0].playerId, 605280)
-  assert.equal(story.cutline.map((s) => s.text).join(''), 'Signed free agent RHP Clay Holmes.')
-  assert.deepEqual(story.deal, { playerIds: [605280], terms: '2 yr / $34M', extras: null })
+  assert.equal(story.cutline.map((s) => s.text).join(''), 'Signed free agent RHP Clay Holmes to a two-year, $34 million contract.')
+  assert.deepEqual(story.deal, { playerIds: [605280] })
   assert.ok(!('reported' in story), 'no reported/official distinction')
 })
 
@@ -110,7 +120,7 @@ test('MLB wins: once MLB files the signing, its story carries the terms and no E
   assert.equal(out.length, 1, 'no second row on the ESPN date')
   assert.equal(out[0].date, '2026-12-03', "MLB's filing date")
   assert.equal(out[0].stories.length, 1)
-  assert.deepEqual(out[0].stories[0].deal, { playerIds: [605280], terms: '2 yr / $34M', extras: null })
+  assert.equal(out[0].stories[0].cutline.map((s) => s.text).join(''), 'Signed free agent RHP X to a two-year, $34 million contract.')
   assert.equal(out[0].stories[0].id, '119-2026-12-03-signing-1')
 })
 
@@ -146,7 +156,11 @@ test('a story naming several players prefixes the surname; extras join with a mi
     { 669373: deal({ name: 'Tarik Skubal', teamId: 121, date: '2026-11-22', years: 9, dollarsM: 450, extras: ['Opt-out after year 4', 'No-trade clause'] }) },
     { windowStart: '2026-11-23', endDate: '2026-11-25' },
   )
-  assert.deepEqual(out[0].stories[0].deal, { playerIds: [669373], terms: 'Skubal: 9 yr / $450M', extras: 'Opt-out after year 4 · No-trade clause' })
+  assert.equal(
+    out[0].stories[0].cutline.map((s) => s.text).join(''),
+    'Signed free agent RHP X to a nine-year, $450 million contract with an opt-out after year 4 and a no-trade clause.',
+  )
+  assert.deepEqual(out[0].stories[0].deal, { playerIds: [669373] })
 })
 
 test('no deals file leaves the feed untouched', () => {
@@ -166,7 +180,7 @@ test('an MLB signing filed a day before ESPN dated the deal still counts as file
   const days = [{ date: '2026-11-29', stories: [mlbSigning(605280, DODGERS, '2026-11-29')] }]
   const out = mergeEspnDeals(days, [sfaRow(605280, '2026-11-29')], { 605280: deal({ date: '2026-11-30' }) }, WINDOW)
   assert.equal(out.flatMap((d) => d.stories).length, 1)
-  assert.deepEqual(out[0].stories[0].deal, { playerIds: [605280], terms: '2 yr / $34M', extras: null })
+  assert.equal(out[0].stories[0].cutline.map((s) => s.text).join(''), 'Signed free agent RHP X to a two-year, $34 million contract.')
 })
 
 test('an opt-out written with a year names the year', () => {
@@ -178,11 +192,14 @@ test('termsOf reads money-first phrasing', () => {
   assert.deepEqual(termsOf('a three-year deal worth $42 million'), { years: 3, dollarsM: 42 })
 })
 
-test("an extension's terms leave off the word when its sentence already says it", () => {
+test('an extension is written into its sentence once, never as "to a contract extension to a ..."', () => {
   const out = mergeEspnDeals([], [], { 656876: deal({ name: 'Drew Rasmussen', teamId: 139, years: 3, dollarsM: 60, extension: true }) }, WINDOW)
-  const [story] = out[0].stories
-  assert.equal(story.cutline.map((s) => s.text).join(''), 'Signed RHP Drew Rasmussen to a contract extension.')
-  assert.equal(story.deal.terms, '3 yr / $60M')
+  assert.equal(out[0].stories[0].cutline.map((s) => s.text).join(''), 'Signed RHP Drew Rasmussen to a three-year, $60 million extension.')
+})
+
+test('a deal with no length or money leaves the sentence as it was', () => {
+  const out = mergeEspnDeals([], [], { 605280: deal({ years: null, dollarsM: null }) }, WINDOW)
+  assert.equal(out[0].stories[0].cutline.map((s) => s.text).join(''), 'Signed free agent RHP Clay Holmes.')
 })
 
 test('a signing note leaves out the old deal when the row shows the new one', async () => {
@@ -200,7 +217,7 @@ test('club page: a file signing story with no teamId of its own gains its terms'
   delete story.teamId
   const page = { days: [{ date: '2026-11-30', stories: [story] }], cursor: { season: 2026, index: 1 }, hasMore: true }
   const out = withEspnDeals(page, [], { 605280: deal({ filed: '2026-11-30' }) }, DODGERS, '2026-12-01')
-  assert.equal(out.days[0].stories[0].deal.terms, '2 yr / $34M')
+  assert.equal(out.days[0].stories[0].cutline.map((s) => s.text).join(''), 'Signed free agent RHP X to a two-year, $34 million contract.')
   assert.equal(out.days[0].stories[0].teamId, undefined, 'the row still fills in the club itself')
   assert.equal(out.cursor, page.cursor, 'the file cursor is untouched')
 })
