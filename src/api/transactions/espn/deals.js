@@ -44,7 +44,7 @@ export function dealTerms(deal) {
   return `${parts.join(' / ')}${deal.extension ? ' extension' : ''}`
 }
 
-// The line a story carries: `{ playerId, terms, extras }`, with the player's
+// The line a story carries: `{ playerIds, terms, extras }`, with the player's
 // surname on a story that names several players ("Skubal: 9 yr / $450M").
 // "extension" is left off an ESPN-made story, whose sentence already says it
 // (storyFor); MLB's own sentence never does, so its terms keep the word.
@@ -52,7 +52,7 @@ function dealLine(deal, slot, several, { espnMade = false } = {}) {
   const terms = dealTerms(espnMade ? { ...deal, extension: false } : deal)
   if (!terms) return null
   return {
-    playerId: slot.playerId,
+    playerIds: [slot.playerId],
     terms: several ? `${slot.surname}: ${terms}` : terms,
     extras: deal.extras?.length ? deal.extras.join(' · ') : null,
   }
@@ -92,7 +92,9 @@ const rankOf = (story) => STORY_TYPE_RANK[story.type] ?? 9
 // filing since the nightly build) hold his signing near or after the ESPN date.
 // `window` is leagueFeed's `{ windowStart, endDate }`; `teamIds` the clubs the
 // feed covers (an ESPN story is only ever an MLB club's).
-export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
+// `ownerId` is the club a club page's stories belong to: they carry no `teamId`
+// of their own (clubFeed.js; the row fills it in at render).
+export function mergeEspnDeals(days, rows, deals, window, teamIds = null, { ownerId = null } = {}) {
   const entries = Object.entries(deals ?? {}).map(([id, deal]) => [Number(id), deal])
   if (!entries.length) return days
   const byId = new Map(entries)
@@ -106,13 +108,13 @@ export function mergeEspnDeals(days, rows, deals, window, teamIds = null) {
   for (const [id, deal] of entries) if (deal.filed) filed.add(id)
 
   const out = days.map((day) => ({
-    date: day.date,
+    ...day,
     stories: day.stories.map((story) => {
       if (!story.codes?.some((c) => SIGNING_CODES.has(c))) return story
       const several = (story.rail?.length ?? 0) > 1
       for (const slot of story.rail ?? []) {
         const deal = byId.get(slot.playerId)
-        if (deal && deal.teamId === story.teamId) {
+        if (deal && deal.teamId === (story.teamId ?? ownerId)) {
           const line = dealLine(deal, slot, several)
           if (line) return { ...story, deal: line }
         }

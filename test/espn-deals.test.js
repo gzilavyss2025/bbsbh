@@ -99,7 +99,7 @@ test('an unfiled ESPN deal becomes an ordinary signing story on its reported day
   assert.equal(story.teamId, DODGERS)
   assert.equal(story.rail[0].playerId, 605280)
   assert.equal(story.cutline.map((s) => s.text).join(''), 'Signed free agent RHP Clay Holmes.')
-  assert.deepEqual(story.deal, { playerId: 605280, terms: '2 yr / $34M', extras: null })
+  assert.deepEqual(story.deal, { playerIds: [605280], terms: '2 yr / $34M', extras: null })
   assert.ok(!('reported' in story), 'no reported/official distinction')
 })
 
@@ -110,7 +110,7 @@ test('MLB wins: once MLB files the signing, its story carries the terms and no E
   assert.equal(out.length, 1, 'no second row on the ESPN date')
   assert.equal(out[0].date, '2026-12-03', "MLB's filing date")
   assert.equal(out[0].stories.length, 1)
-  assert.deepEqual(out[0].stories[0].deal, { playerId: 605280, terms: '2 yr / $34M', extras: null })
+  assert.deepEqual(out[0].stories[0].deal, { playerIds: [605280], terms: '2 yr / $34M', extras: null })
   assert.equal(out[0].stories[0].id, '119-2026-12-03-signing-1')
 })
 
@@ -146,7 +146,7 @@ test('a story naming several players prefixes the surname; extras join with a mi
     { 669373: deal({ name: 'Tarik Skubal', teamId: 121, date: '2026-11-22', years: 9, dollarsM: 450, extras: ['Opt-out after year 4', 'No-trade clause'] }) },
     { windowStart: '2026-11-23', endDate: '2026-11-25' },
   )
-  assert.deepEqual(out[0].stories[0].deal, { playerId: 669373, terms: 'Skubal: 9 yr / $450M', extras: 'Opt-out after year 4 · No-trade clause' })
+  assert.deepEqual(out[0].stories[0].deal, { playerIds: [669373], terms: 'Skubal: 9 yr / $450M', extras: 'Opt-out after year 4 · No-trade clause' })
 })
 
 test('no deals file leaves the feed untouched', () => {
@@ -166,7 +166,7 @@ test('an MLB signing filed a day before ESPN dated the deal still counts as file
   const days = [{ date: '2026-11-29', stories: [mlbSigning(605280, DODGERS, '2026-11-29')] }]
   const out = mergeEspnDeals(days, [sfaRow(605280, '2026-11-29')], { 605280: deal({ date: '2026-11-30' }) }, WINDOW)
   assert.equal(out.flatMap((d) => d.stories).length, 1)
-  assert.deepEqual(out[0].stories[0].deal, { playerId: 605280, terms: '2 yr / $34M', extras: null })
+  assert.deepEqual(out[0].stories[0].deal, { playerIds: [605280], terms: '2 yr / $34M', extras: null })
 })
 
 test('an opt-out written with a year names the year', () => {
@@ -190,4 +190,33 @@ test('a signing note leaves out the old deal when the row shows the new one', as
   const facts = { id: 1, age: 28, season: 2026, seasonLine: null, seasonClubs: [], clubs: [{ teamId: 135, from: 2026, to: 2026 }], years: [], seasons: 0, contract: { terms: '1 y/$4M (26)' } }
   assert.match(factLines('signing', facts, {}).join(' '), /\$4 million/)
   assert.doesNotMatch(factLines('signing', facts, { newDeal: true }).join(' '), /\$4 million/)
+})
+
+// --- the club page (clubFeed.js) ----------------------------------------------
+
+test('club page: a file signing story with no teamId of its own gains its terms', async () => {
+  const { withEspnDeals } = await import('../src/api/transactions/clubFeed.js')
+  const story = { ...mlbSigning(605280, DODGERS, '2026-11-30') }
+  delete story.teamId
+  const page = { days: [{ date: '2026-11-30', stories: [story] }], cursor: { season: 2026, index: 1 }, hasMore: true }
+  const out = withEspnDeals(page, [], { 605280: deal({ filed: '2026-11-30' }) }, DODGERS, '2026-12-01')
+  assert.equal(out.days[0].stories[0].deal.terms, '2 yr / $34M')
+  assert.equal(out.days[0].stories[0].teamId, undefined, 'the row still fills in the club itself')
+  assert.equal(out.cursor, page.cursor, 'the file cursor is untouched')
+})
+
+test("club page: an unfiled deal lands on its day, only on its own club's page", async () => {
+  const { withEspnDeals } = await import('../src/api/transactions/clubFeed.js')
+  const page = { days: [{ date: '2026-11-20', stories: [] }], cursor: null, hasMore: false }
+  const own = withEspnDeals(page, [], { 605280: deal({ date: '2026-11-25' }) }, DODGERS, '2026-12-01')
+  assert.deepEqual(own.days.map((d) => [d.date, d.stories.length]), [['2026-11-25', 1], ['2026-11-20', 0]])
+  const other = withEspnDeals(page, [], { 605280: deal({ date: '2026-11-25' }) }, 147, '2026-12-01')
+  assert.deepEqual(other.days, page.days)
+})
+
+test('club page: a deal older than a paged first page waits for the page that holds its day', async () => {
+  const { withEspnDeals } = await import('../src/api/transactions/clubFeed.js')
+  const page = { days: [{ date: '2026-11-28', stories: [] }], cursor: { season: 2026, index: 45 }, hasMore: true }
+  const out = withEspnDeals(page, [], { 605280: deal({ date: '2026-11-01' }) }, DODGERS, '2026-12-01')
+  assert.equal(out.days.length, 1)
 })

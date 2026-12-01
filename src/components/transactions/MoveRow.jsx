@@ -1,5 +1,5 @@
 import { Component, Fragment, Suspense, useMemo } from 'react'
-import { combineBatches } from './combineMoves.js'
+import { combineBatches, joinDeals } from './combineMoves.js'
 import { lazyNamed } from '../../lib/react/lazyNamed.js'
 import { reportCrash } from '../../lib/crash/report.js'
 import { useAsync } from '../../hooks/useAsync.js'
@@ -173,6 +173,15 @@ function Cutline({ segments, className = 'wire__cutline', linked = true, tail = 
       {tail && <span className="wire__tail"> {tail}</span>}
     </p>
   )
+}
+
+// The terms for one clause of the wide split view: only its own players'.
+function clauseDeal(deal, clause) {
+  if (!deal) return null
+  const ids = new Set(clause.filter((seg) => seg.playerId).map((seg) => seg.playerId))
+  if (!deal.parts) return deal.playerIds?.some((id) => ids.has(id)) ? deal : null
+  const own = deal.parts.filter((p) => p.playerIds.some((id) => ids.has(id)))
+  return own.length ? joinDeals(own, own.length > 1) : null
 }
 
 // A cutline cut at its semicolons, one clause per player: the wide card's
@@ -353,6 +362,7 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
                             <Cutline
                               key={i}
                               segments={clause}
+                              deal={clauseDeal(story.deal, clause)}
                               tail={<>{note && `${note} `}{i === all.length - 1 && <>{grade}{toggle}</>}</>}
                             />
                           )

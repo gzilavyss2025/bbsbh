@@ -73,7 +73,7 @@ export function WireFacts({ story, date, line: oneLine = false, extra = null, ch
   const sheetId = useId()
   // Each player's note is his own move's template (transactions/templates.js).
   const people = (all ?? [])
-    .map((facts, i) => ({ facts, note: facts && factLines(subjects[i].template, facts, { newDeal: story.deal?.playerId === facts?.id, moveDate: date, clause: subjects[i].clause, teamId: story.teamId }).join(' ') }))
+    .map((facts, i) => ({ facts, note: facts && factLines(subjects[i].template, facts, { newDeal: story.deal?.playerIds?.includes(facts?.id) ?? false, moveDate: date, clause: subjects[i].clause, teamId: story.teamId }).join(' ') }))
     .filter((p) => p.facts)
   // A card with no facts yet draws its sentence alone; a one-line move keeps
   // its More until the tap has read and found nothing.

@@ -70,6 +70,27 @@ function merge(group) {
     moves: group.flatMap((m) => m.story.moves ?? []),
     rail: group.flatMap((m) => m.story.rail),
     cutline,
+    deal: combinedDeal(group),
+  }
+}
+
+// Each signing's contract terms (api/transactions/espn/deals.js), named by
+// surname once a row holds several: "Hill: 1 yr / $2.25M · Suter: 1 yr / $4M".
+// `parts` keeps them apart for the wide split view, one clause at a time
+// (MoveRow's clauseDeal).
+function combinedDeal(group) {
+  const parts = group
+    .filter((m) => m.story.deal)
+    .map((m) => ({ playerIds: m.story.deal.playerIds, surname: m.story.rail[0]?.surname, terms: m.story.deal.terms, extras: m.story.deal.extras }))
+  return parts.length ? { ...joinDeals(parts, group.length > 1), parts } : undefined
+}
+
+export function joinDeals(parts, named) {
+  const extras = parts.map((p) => p.extras).filter(Boolean)
+  return {
+    playerIds: parts.flatMap((p) => p.playerIds),
+    terms: parts.map((p) => (named ? `${p.surname}: ${p.terms}` : p.terms)).join(' · '),
+    extras: extras.length ? extras.join(' · ') : null,
   }
 }
 

@@ -1359,6 +1359,14 @@ is an ordinary signing story on its reported day; readers see no difference (Gar
 2026-12-01). It joins as a finished story, never a fake row, because the grouper orders
 and words rows by MLB's ids and descriptions (`test/espn-deals.test.js`).
 
+The club Transactions card runs the same merge (`clubFeed.js`'s `withEspnDeals`) over its
+first page, file and live days together, with `ownerId` standing in for the `teamId` a
+club file's stories lack. An ESPN story may land anywhere the page already covers (to its
+oldest day, or the whole season when no older page follows); "Load more" pages read the
+file alone and carry no terms. A dated view (`?d=`) gets none. When rows fold
+(`combineMoves.js`), the folded row names each player's terms by surname and keeps `parts`
+so the wide split view shows each clause its own players' terms (MoveRow's `clauseDeal`).
+
 ## `contractsHistory.js`
 
 `contractsHistory.js` reads sharded `public/data/contracts-history/`

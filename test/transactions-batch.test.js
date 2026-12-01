@@ -87,3 +87,18 @@ test('November selections read as Rule 5 protection: one lead naming them all', 
   // In-season, the same rows stay selections.
   assert.match(text(combineBatches(day, '2026-09-01')[0]), /^Selected the contracts of/)
 })
+
+test("a combined signing keeps each player's ESPN terms, named by surname", () => {
+  const SIGN = 'Signed free agent '
+  const a = { ...solo('a', 147, SIGN, 'LHP', 'Tim Hill', 1, [{ text: '.' }]), type: 'signing', codes: ['SFA'] }
+  const b = { ...solo('b', 147, SIGN, 'LHP', 'Brent Suter', 2, [{ text: '.' }]), type: 'signing', codes: ['SFA'] }
+  a.rail[0].surname = 'Hill'
+  b.rail[0].surname = 'Suter'
+  a.deal = { playerIds: [1], terms: '1 yr / $2.25M', extras: null }
+  b.deal = { playerIds: [2], terms: '1 yr / $4M', extras: 'Club option' }
+  const [out] = combineBatches([a, b])
+  assert.equal(out.deal.terms, 'Hill: 1 yr / $2.25M · Suter: 1 yr / $4M')
+  assert.equal(out.deal.extras, 'Club option')
+  assert.deepEqual(out.deal.playerIds, [1, 2])
+  assert.deepEqual(out.deal.parts.map((p) => p.terms), ['1 yr / $2.25M', '1 yr / $4M'])
+})
