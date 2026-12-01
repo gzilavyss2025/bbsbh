@@ -1,0 +1,524 @@
+{
+ "generatedAt": "2026-12-01T16:22:35.125Z",
+ "meta": {
+  "storyUrl": "https://www.espn.com/mlb/story/_/id/50328768",
+  "storyUpdated": "2026-12-01T16:05:30Z"
+ },
+ "deals": {
+  "445276": {
+   "name": "Kenley Jansen",
+   "pos": "RHP",
+   "teamId": 137,
+   "date": "2026-11-29",
+   "years": 1,
+   "dollarsM": 9,
+   "extension": false,
+   "extras": []
+  },
+  "502671": {
+   "name": "Paul Goldschmidt",
+   "pos": "1B",
+   "teamId": 121,
+   "date": "2026-11-23",
+   "years": 1,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "543243": {
+   "name": "Sonny Gray",
+   "pos": "RHP",
+   "teamId": 142,
+   "date": "2026-11-18",
+   "years": 2,
+   "dollarsM": null,
+   "extension": false,
+   "extras": [
+    "Opt-out after year 1"
+   ]
+  },
+  "545121": {
+   "name": "Ildemaro Vargas",
+   "pos": "2B",
+   "teamId": 146,
+   "date": "2026-11-30",
+   "years": 1,
+   "dollarsM": 3,
+   "extension": false,
+   "extras": []
+  },
+  "545341": {
+   "name": "Randal Grichuk",
+   "pos": "DH",
+   "teamId": 146,
+   "date": "2026-12-01",
+   "years": 1,
+   "dollarsM": 5,
+   "extension": false,
+   "extras": []
+  },
+  "571510": {
+   "name": "Matthew Boyd",
+   "pos": "LHP",
+   "teamId": 139,
+   "date": "2026-11-30",
+   "years": 1,
+   "dollarsM": 13,
+   "extension": false,
+   "extras": []
+  },
+  "573204": {
+   "name": "Caleb Thielbar",
+   "pos": "LHP",
+   "teamId": 118,
+   "date": "2026-11-23",
+   "years": 1,
+   "dollarsM": 3.25,
+   "extension": false,
+   "extras": []
+  },
+  "592332": {
+   "name": "Kevin Gausman",
+   "pos": "RHP",
+   "teamId": 116,
+   "date": "2026-11-25",
+   "years": 1,
+   "dollarsM": 25,
+   "extension": false,
+   "extras": []
+  },
+  "595345": {
+   "name": "Steven Okert",
+   "pos": "LHP",
+   "teamId": 142,
+   "date": "2026-11-30",
+   "years": 1,
+   "dollarsM": null,
+   "extension": false,
+   "extras": [
+    "Club option"
+   ]
+  },
+  "596142": {
+   "name": "Gary Sanchez",
+   "pos": "C",
+   "teamId": 146,
+   "date": "2026-11-25",
+   "years": 1,
+   "dollarsM": 6.5,
+   "extension": false,
+   "extras": []
+  },
+  "605280": {
+   "name": "Clay Holmes",
+   "pos": "RHP",
+   "teamId": 119,
+   "date": "2026-11-30",
+   "years": 2,
+   "dollarsM": 34,
+   "extension": false,
+   "extras": []
+  },
+  "607067": {
+   "name": "Colin Rea",
+   "pos": "RHP",
+   "teamId": 112,
+   "date": "2026-11-02",
+   "years": null,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "608718": {
+   "name": "Brent Suter",
+   "pos": "LHP",
+   "teamId": 147,
+   "date": "2026-11-23",
+   "years": 1,
+   "dollarsM": 4,
+   "extension": false,
+   "extras": [
+    "Club option"
+   ]
+  },
+  "621112": {
+   "name": "Paul Blackburn",
+   "pos": "RHP",
+   "teamId": 147,
+   "date": "2026-11-30",
+   "years": 2,
+   "dollarsM": 12,
+   "extension": false,
+   "extras": []
+  },
+  "621438": {
+   "name": "Tyrone Taylor",
+   "pos": "LF",
+   "teamId": 145,
+   "date": "2026-11-24",
+   "years": 2,
+   "dollarsM": 17,
+   "extension": false,
+   "extras": []
+  },
+  "623465": {
+   "name": "Evan Phillips",
+   "pos": "RHP",
+   "teamId": 144,
+   "date": "2026-11-12",
+   "years": 3,
+   "dollarsM": 35,
+   "extension": false,
+   "extras": []
+  },
+  "640462": {
+   "name": "A.J. Puk",
+   "pos": "LHP",
+   "teamId": 120,
+   "date": "2026-11-25",
+   "years": 1,
+   "dollarsM": 5,
+   "extension": false,
+   "extras": [
+    "+$2.5M incentives",
+    "Trade kicker"
+   ]
+  },
+  "641343": {
+   "name": "Jake Bauers",
+   "pos": "1B",
+   "teamId": 111,
+   "date": "2026-11-13",
+   "years": 4,
+   "dollarsM": 58,
+   "extension": false,
+   "extras": []
+  },
+  "641941": {
+   "name": "Emilio Pagan",
+   "pos": "RHP",
+   "teamId": 116,
+   "date": "2026-11-10",
+   "years": 1,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "642528": {
+   "name": "Jonathan Loaisiga",
+   "pos": "RHP",
+   "teamId": 147,
+   "date": "2026-11-20",
+   "years": 2,
+   "dollarsM": null,
+   "extension": false,
+   "extras": [
+    "Club option"
+   ]
+  },
+  "642547": {
+   "name": "Freddy Peralta",
+   "pos": "RHP",
+   "teamId": 110,
+   "date": "2026-11-24",
+   "years": 5,
+   "dollarsM": 125,
+   "extension": false,
+   "extras": []
+  },
+  "643396": {
+   "name": "Isiah Kiner-Falefa",
+   "pos": "SS",
+   "teamId": 133,
+   "date": "2026-11-30",
+   "years": null,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "650333": {
+   "name": "Luis Arraez",
+   "pos": "2B",
+   "teamId": 147,
+   "date": "2026-11-29",
+   "years": 3,
+   "dollarsM": 45,
+   "extension": false,
+   "extras": []
+  },
+  "650402": {
+   "name": "Gleyber Torres",
+   "pos": "2B",
+   "teamId": 143,
+   "date": "2026-11-30",
+   "years": 1,
+   "dollarsM": 12,
+   "extension": false,
+   "extras": []
+  },
+  "656464": {
+   "name": "Kevin Ginkel",
+   "pos": "RHP",
+   "teamId": 142,
+   "date": "2026-11-25",
+   "years": 2,
+   "dollarsM": 18,
+   "extension": false,
+   "extras": []
+  },
+  "656849": {
+   "name": "David Peterson",
+   "pos": "LHP",
+   "teamId": 115,
+   "date": "2026-11-25",
+   "years": 2,
+   "dollarsM": 32,
+   "extension": false,
+   "extras": []
+  },
+  "656876": {
+   "name": "Drew Rasmussen",
+   "pos": "RHP",
+   "teamId": 139,
+   "date": "2026-11-30",
+   "years": 3,
+   "dollarsM": 60,
+   "extension": true,
+   "extras": []
+  },
+  "657612": {
+   "name": "Tim Hill",
+   "pos": "LHP",
+   "teamId": 147,
+   "date": "2026-11-15",
+   "years": 1,
+   "dollarsM": 2.25,
+   "extension": false,
+   "extras": []
+  },
+  "657757": {
+   "name": "Gavin Sheets",
+   "pos": "1B",
+   "teamId": 135,
+   "date": "2026-11-20",
+   "years": 3,
+   "dollarsM": 11,
+   "extension": false,
+   "extras": []
+  },
+  "661563": {
+   "name": "Luis Gil",
+   "pos": "RHP",
+   "teamId": 116,
+   "date": "2026-11-22",
+   "years": 1,
+   "dollarsM": 2.3,
+   "extension": false,
+   "extras": []
+  },
+  "662139": {
+   "name": "Daulton Varsho",
+   "pos": "CF",
+   "teamId": 143,
+   "date": "2026-11-30",
+   "years": 1,
+   "dollarsM": 12,
+   "extension": false,
+   "extras": []
+  },
+  "663460": {
+   "name": "Kris Bubic",
+   "pos": "LHP",
+   "teamId": 114,
+   "date": "2026-11-24",
+   "years": 1,
+   "dollarsM": 17.5,
+   "extension": false,
+   "extras": []
+  },
+  "663776": {
+   "name": "Patrick Sandoval",
+   "pos": "LHP",
+   "teamId": 115,
+   "date": "2026-11-25",
+   "years": 3,
+   "dollarsM": 42,
+   "extension": false,
+   "extras": []
+  },
+  "663886": {
+   "name": "Tyler Stephenson",
+   "pos": "C",
+   "teamId": 113,
+   "date": "2026-11-24",
+   "years": 3,
+   "dollarsM": 30,
+   "extension": false,
+   "extras": [
+    "Opt-out after year 2"
+   ]
+  },
+  "664761": {
+   "name": "Alec Bohm",
+   "pos": "3B",
+   "teamId": 118,
+   "date": "2026-11-25",
+   "years": 2,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "665862": {
+   "name": "Jazz Chisholm Jr",
+   "pos": "2B",
+   "teamId": 141,
+   "date": "2026-11-26",
+   "years": 1,
+   "dollarsM": 20,
+   "extension": false,
+   "extras": [
+    "Player option"
+   ]
+  },
+  "668941": {
+   "name": "JoJo Romero",
+   "pos": "LHP",
+   "teamId": 135,
+   "date": "2026-11-25",
+   "years": null,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "669160": {
+   "name": "Dustin May",
+   "pos": "RHP",
+   "teamId": 145,
+   "date": "2026-11-17",
+   "years": 3,
+   "dollarsM": 52.5,
+   "extension": false,
+   "extras": []
+  },
+  "669373": {
+   "name": "Tarik Skubal",
+   "pos": "LHP",
+   "teamId": 121,
+   "date": "2026-11-22",
+   "years": 9,
+   "dollarsM": 450,
+   "extension": false,
+   "extras": []
+  },
+  "669432": {
+   "name": "Trevor Rogers",
+   "pos": "LHP",
+   "teamId": 112,
+   "date": "2026-11-23",
+   "years": 5,
+   "dollarsM": 120,
+   "extension": false,
+   "extras": []
+  },
+  "673357": {
+   "name": "Luis Robert Jr",
+   "pos": "CF",
+   "teamId": 110,
+   "date": "2026-11-25",
+   "years": 1,
+   "dollarsM": 12,
+   "extension": false,
+   "extras": []
+  },
+  "673490": {
+   "name": "Ha-Seong Kim",
+   "pos": "SS",
+   "teamId": 116,
+   "date": "2026-11-24",
+   "years": 1,
+   "dollarsM": 5,
+   "extension": false,
+   "extras": []
+  },
+  "675512": {
+   "name": "Troy Melton",
+   "pos": "RHP",
+   "teamId": 116,
+   "date": "2026-11-20",
+   "years": 6,
+   "dollarsM": 46.5,
+   "extension": true,
+   "extras": []
+  },
+  "676477": {
+   "name": "Garrett Whitlock",
+   "pos": "RHP",
+   "teamId": 111,
+   "date": "2026-11-01",
+   "years": null,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "676664": {
+   "name": "JP Sears",
+   "pos": "LHP",
+   "teamId": 134,
+   "date": "2026-11-30",
+   "years": 1,
+   "dollarsM": 1.75,
+   "extension": false,
+   "extras": []
+  },
+  "677976": {
+   "name": "Randy Dobnak",
+   "pos": "RHP",
+   "teamId": 118,
+   "date": "2026-11-19",
+   "years": 1,
+   "dollarsM": 1.35,
+   "extension": false,
+   "extras": []
+  },
+  "680802": {
+   "name": "Ryan Weiss",
+   "pos": "RHP",
+   "teamId": 135,
+   "date": "2026-11-10",
+   "years": null,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  },
+  "684007": {
+   "name": "Shota Imanaga",
+   "pos": "LHP",
+   "teamId": 140,
+   "date": "2026-11-29",
+   "years": 3,
+   "dollarsM": 51,
+   "extension": false,
+   "extras": []
+  },
+  "695243": {
+   "name": "Mason Miller",
+   "pos": "RHP",
+   "teamId": 135,
+   "date": "2026-12-01",
+   "years": 6,
+   "dollarsM": 83,
+   "extension": true,
+   "extras": []
+  },
+  "696285": {
+   "name": "Jacob Young",
+   "pos": "CF",
+   "teamId": 120,
+   "date": "2026-11-11",
+   "years": null,
+   "dollarsM": null,
+   "extension": false,
+   "extras": []
+  }
+ }
+}

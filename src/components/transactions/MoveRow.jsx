@@ -358,6 +358,12 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
         ) : (
           <Cutline segments={story.cutline} />
         )}
+        {story.deal && (
+          <p className="wire__deal">
+            <span className="wire__terms">{story.deal.terms}</span>
+            {story.deal.extras && <span className="wire__extras"> · {story.deal.extras}</span>}
+          </p>
+        )}
       </div>
     </li>
   )

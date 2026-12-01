@@ -42,6 +42,7 @@ import { fetchTeams } from '../schedule/fetch.js'
 import { SPORT_IDS } from '../../lib/teams.js'
 import { chunk } from '../../lib/math/number.js'
 import { groupLeagueWide, leagueCandidateIds } from './league.js'
+import { fetchEspnDeals, mergeEspnDeals } from './espn/deals.js'
 // The thirty club ids, bundled rather than fetched — this is the same table
 // every logo and colour in the app already reads, and its `identity/overlay.js`
 // registration restyles a club, never adds or removes one. Reading the keys
@@ -225,17 +226,21 @@ export const TRANSACTION_FIELDS =
 // suppressing him would silence nearly every SFA/SGN/IFA row.
 export async function fetchLeagueMoves(endDate, sportId = SPORT_IDS.MLB, { signal, singleDay = false } = {}) {
   const window = feedWindow(endDate, sportId, { singleDay })
-  const [rows, scope] = await Promise.all([
+  const mlb = sportId === SPORT_IDS.MLB
+  const [rows, scope, deals] = await Promise.all([
     getJson(
       `/api/v1/transactions?startDate=${window.fetchStart}&endDate=${window.endDate}&fields=${TRANSACTION_FIELDS}`,
       { signal },
     ).then((data) => data.transactions ?? []),
     scopeFor(sportId),
+    // ESPN's reported terms (espn/deals.js): MLB clubs only, and {} on any failure.
+    mlb ? fetchEspnDeals() : {},
   ])
 
   const people = await fetchPeople([...leagueCandidateIds(rows, scope)], signal)
-  const ctx = sportId === SPORT_IDS.MLB
+  const ctx = mlb
     ? { ...scope, ...people }
     : { ...scope, positions: people.positions }
-  return shapeLeagueFeed(rows, ctx, window)
+  const days = shapeLeagueFeed(rows, ctx, window)
+  return mlb ? mergeEspnDeals(days, rows, deals, window, scope.mlbTeamIds) : days
 }

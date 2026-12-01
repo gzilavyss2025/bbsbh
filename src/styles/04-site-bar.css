@@ -453,6 +453,21 @@
   color: var(--text-body);
   text-wrap: pretty;
 }
+/* A signing's contract terms (api/transactions/espn/deals.js): the deal in
+   scorebook shorthand, then its mechanics, under the sentence. */
+.wire__deal {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-body);
+}
+.wire__terms {
+  font-weight: var(--w-bold);
+  color: var(--text-heading);
+  white-space: nowrap;
+}
+.wire__extras { color: var(--text-muted); }
 /* A trade's grade, run on at the end of its notes before More, in the same
    serif voice. "Grades" opens the Trade Simulator: an underlined link in the
    heading ink, not bold, since bold in this paragraph means a player's name
