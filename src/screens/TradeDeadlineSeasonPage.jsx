@@ -4,6 +4,7 @@ import { loadTradeDeadlineSeason, SEASONS } from '../api/tradeDeadline.js'
 import { useAsync } from '../hooks/useAsync.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useNav } from '../lib/nav.js'
+import { teamFullName } from '../lib/teams.js'
 import { tradeDeadlinePath, tradeDeadlineSeasonPath } from '../lib/route.js'
 import { SiteHeader } from '../components/chrome/SiteHeader.jsx'
 import { BackBtn } from '../components/chrome/BackBtn.jsx'
@@ -99,7 +100,11 @@ export function TradeDeadlineSeasonPage({ season }) {
 
       {allTrades.length > 0 && (
         <>
-          <p className="tradedl__filterlabel">Filter by team</p>
+          <p className="tradedl__filterlabel" aria-live="polite">
+            {filterTeamId
+              ? `${teamFullName(filterTeamId)}: ${trades.length} ${trades.length === 1 ? 'trade' : 'trades'}`
+              : `Filter by team · ${allTrades.length} trades`}
+          </p>
           <TeamFilterStrip
             selectedTeamId={filterTeamId}
             onSelect={setFilterTeamId}

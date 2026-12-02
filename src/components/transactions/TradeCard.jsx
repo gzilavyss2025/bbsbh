@@ -12,20 +12,22 @@ import { Stack } from '../ui/layout/Stack.jsx'
 import { Cluster } from '../ui/layout/Cluster.jsx'
 import { money } from '../../lib/trade/deal.js'
 
-// The club's payroll and WAR change for the trade's season (lib/trade/
-// deadlineImpact.js, built by gen-trade-deadline.mjs). A player with no
-// salary or WAR on record is left out of the sum, and the strip says how many.
+// The club's season pay and season WAR change (lib/trade/deadlineImpact.js,
+// built by gen-trade-deadline.mjs): whole-season figures, so the labels say
+// "Season". A major leaguer with no salary on record counts at the league
+// minimum and marks the pay "est."; a missing WAR is left out and counted.
 const signed = (n, fmt) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${fmt(Math.abs(n))}`
 function ImpactStrip({ impact }) {
   if (!impact) return null
-  const missing = []
-  if (impact.payrollUnknown) missing.push(`${impact.payrollUnknown} ${impact.payrollUnknown === 1 ? 'salary' : 'salaries'}`)
-  if (impact.warUnknown) missing.push(`${impact.warUnknown} WAR`)
+  const est = impact.payrollEstimated > 0
+  const notes = []
+  if (est) notes.push(`est.: ${impact.payrollEstimated} at the league minimum`)
+  if (impact.warUnknown) notes.push(`${impact.warUnknown} WAR not on record`)
   return (
     <Cluster gap="base" rowGap="tight" className="trade__impact">
-      <span>{`Payroll ${signed(impact.payrollUsd, money)}`}</span>
-      <span>{`WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
-      {missing.length > 0 && <span className="trade__impactnote">{`${missing.join(', ')} not on record`}</span>}
+      <span>{`Season pay ${signed(impact.payrollUsd, money)}${est ? ' est.' : ''}`}</span>
+      <span>{`Season WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
+      {notes.length > 0 && <span className="trade__impactnote">{notes.join(' · ')}</span>}
     </Cluster>
   )
 }
@@ -80,7 +82,8 @@ function PlayerRow({ player, teamId }) {
           name={player.name}
           teamId={teamId}
           isMlb={player.isMlb}
-          className="trade__shot"
+          className="trade__shot theme-paper"
+          onDark
         />
         <span className="trade__playerinfo">
           {(player.prospect?.rank || player.prospect?.orgRank) && (
@@ -199,6 +202,19 @@ function badgeLabel(trade) {
 // column per club, which this used to do, spends the exchange to buy
 // width the rows don't need. See the @media block by .trade__swap in
 // index.css.
+// The clubs in the order the sentence above them names them, so the eye
+// meets them left to right as it read them. A club the sentence never names
+// keeps its place after the named ones.
+function inSentenceOrder(trade) {
+  const text = trade.cutline?.[0] ?? ''
+  const at = (side) => {
+    const name = teamFullName(side.teamId)
+    const i = name ? text.indexOf(name) : -1
+    return i < 0 ? Infinity : i
+  }
+  return [...trade.teams].sort((x, y) => at(x) - at(y))
+}
+
 // The trade simulator rebuilds a deal from its address (screens/trade/
 // TradePage.jsx): team/with name the clubs, a=/b= place the players each one
 // sends. Two-club trades only; the simulator has two sides.
@@ -216,6 +232,7 @@ function simulatorPath(trade) {
 export function TradeCard({ trade }) {
   const badge = badgeLabel(trade)
   const isSwap = trade.teams.length === 2
+  const teams = inSentenceOrder(trade)
   const linkProps = useRouteLink()
 
   return (
@@ -228,12 +245,12 @@ export function TradeCard({ trade }) {
       ))}
       {isSwap ? (
         <div className="trade__swap">
-          <TeamSide side={trade.teams[0]} />
-          <TeamSide side={trade.teams[1]} />
+          <TeamSide side={teams[0]} />
+          <TeamSide side={teams[1]} />
         </div>
       ) : (
         <Stack className="trade__stack">
-          {trade.teams.map((side) => (
+          {teams.map((side) => (
             <TeamSide key={side.teamId} side={side} />
           ))}
         </Stack>

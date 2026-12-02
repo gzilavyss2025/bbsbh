@@ -355,6 +355,13 @@
   .trade__swap .trade__pos {
     margin-left: 0;
   }
+  /* The narrow column: the stamp's label goes under the seal, not beside it,
+     where its club badge ran into the words. */
+  /* layout-exempt: re-flows ProspectStamp's own row in the narrow column */
+  .trade__swap .prospectstamp {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .trade__swap .trade__statline {
     font-size: var(--fs-small);
   }
@@ -396,4 +403,25 @@
   font-weight: var(--w-bold);
   letter-spacing: var(--ls-caps);
   color: var(--text-heading);
+}
+
+/* The prospect stamp (screens/trade/ProspectStamp.jsx) inside a club column:
+   it sits at the left of the player's lines, not across the simulator's
+   figure columns. */
+.trade .prospectstamp {
+  grid-column: auto;
+  justify-content: flex-start;
+}
+.trade .prospectstamp__text {
+  align-items: flex-start;
+}
+/* Night mode: a club's dark ink (Yankees navy) vanishes on the dark card, so
+   the stamp prints in the page's heading ink there. */
+:root[data-theme='dark'] .trade .prospectstamp__seal {
+  --ink: var(--text-heading);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .trade .prospectstamp__seal {
+    --ink: var(--text-heading);
+  }
 }

@@ -38,7 +38,7 @@ import { sumHitting, sumPitching } from '../src/api/statsLevels.js'
 import { MILB_LEVELS } from '../src/lib/teams.js'
 import { prospectBadge } from '../src/api/prospects/top100.js'
 import { shardKey100 } from '../src/lib/shardKey.js'
-import { sideImpact } from '../src/lib/trade/deadlineImpact.js'
+import { sideImpact, leagueMinimum } from '../src/lib/trade/deadlineImpact.js'
 
 // The browser client this file used to import capped every call at 15 s; keep
 // that cap on the shared client, whose own default is none.
@@ -304,7 +304,7 @@ export async function decorateImpact(trades, year) {
       }
     }
   }
-  const lookups = { salaryOf: (id) => salary.get(id) ?? null, warOf: (id) => war.get(id) ?? null }
+  const lookups = { salaryOf: (id) => salary.get(id) ?? null, warOf: (id) => war.get(id) ?? null, minSalary: leagueMinimum(year) }
   for (const t of trades) for (const side of t.teams) side.impact = sideImpact(side, lookups)
 }
 
