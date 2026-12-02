@@ -1,10 +1,10 @@
-import { monthDayNameYear } from '../lib/dates.js'
 import '../styles/47-trade-deadline.css'
 import { useState } from 'react'
 import { loadTradeDeadlineSeason, SEASONS } from '../api/tradeDeadline.js'
 import { useAsync } from '../hooks/useAsync.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useNav } from '../lib/nav.js'
+import { teamFullName } from '../lib/teams.js'
 import { tradeDeadlinePath, tradeDeadlineSeasonPath } from '../lib/route.js'
 import { SiteHeader } from '../components/chrome/SiteHeader.jsx'
 import { BackBtn } from '../components/chrome/BackBtn.jsx'
@@ -12,6 +12,7 @@ import { AsyncStatus } from '../components/ui/AsyncGate.jsx'
 import { EmptyState } from '../components/ui/state/EmptyState.jsx'
 import { ReportFooter } from '../components/chrome/ReportFooter.jsx'
 import { TeamFilterStrip } from '../components/team/TeamFilterStrip.jsx'
+import { dateline } from '../components/transactions/MoveRow.jsx'
 import { TradeCard } from '../components/transactions/TradeCard.jsx'
 import { Stack } from '../components/ui/layout/Stack.jsx'
 
@@ -36,10 +37,6 @@ function SeasonNav({ year, navigate }) {
       ))}
     </div>
   )
-}
-
-function monthDayYear(iso) {
-  return monthDayNameYear(iso)
 }
 
 // Unlike lib/teamFilter.js's filterByTeam (one team id per row), a trade
@@ -84,7 +81,7 @@ export function TradeDeadlineSeasonPage({ season }) {
   const groups = groupByDate(trades)
 
   return (
-    <div className="screen">
+    <div className="screen tradedl">
       <SiteHeader />
       <BackBtn onClick={() => navigate(tradeDeadlinePath())} />
       <header className="topbar">
@@ -102,7 +99,11 @@ export function TradeDeadlineSeasonPage({ season }) {
 
       {allTrades.length > 0 && (
         <>
-          <p className="tradedl__filterlabel">Filter by team</p>
+          <p className="tradedl__filterlabel" aria-live="polite">
+            {filterTeamId
+              ? `${teamFullName(filterTeamId)}: ${trades.length} ${trades.length === 1 ? 'trade' : 'trades'}`
+              : `Filter by team · ${allTrades.length} ${allTrades.length === 1 ? 'trade' : 'trades'}`}
+          </p>
           <TeamFilterStrip
             selectedTeamId={filterTeamId}
             onSelect={setFilterTeamId}
@@ -119,7 +120,7 @@ export function TradeDeadlineSeasonPage({ season }) {
         <Stack className="tradedl__list">
           {groups.map((group) => (
             <section key={group.date}>
-              <h2 className="tradedl__daterail">{monthDayYear(group.date)}</h2>
+              <h2 className="tradedl__daterail">{dateline(group.date)}</h2>
               <Stack className="tradedl__list">
                 {group.trades.map((trade) => (
                   <TradeCard key={trade.id} trade={trade} />

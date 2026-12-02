@@ -18,7 +18,7 @@
 // than re-deriving (the gen-callouts.mjs "import the app's own shaper so the
 // two can't drift" convention).
 //
-// Run by hand: node scripts/gen-trade-deadline.mjs [year] [--force]
+// Run by hand: node scripts/gen-trade-deadline.mjs [year] [--force] [--impact-only]
 import { writeFile, mkdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { getJson as statsapiJson, getPeople } from './lib/statsapi.mjs'
@@ -37,6 +37,8 @@ import { draftInfo, pitcherRole, signedFallback } from '../src/api/person.js'
 import { sumHitting, sumPitching } from '../src/api/statsLevels.js'
 import { MILB_LEVELS } from '../src/lib/teams.js'
 import { prospectBadge } from '../src/api/prospects/top100.js'
+import { shardKey100 } from '../src/lib/shardKey.js'
+import { sideImpact, leagueMinimum, seasonShareLeft } from '../src/lib/trade/deadlineImpact.js'
 
 // The browser client this file used to import capped every call at 15 s; keep
 // that cap on the shared client, whose own default is none.
@@ -251,6 +253,66 @@ async function decoratePlayerStats(trades, year, bio, prospectSnapshot) {
   }
 }
 
+// Each club's payroll and WAR change for the trade's season (lib/trade/
+// deadlineImpact.js), read from the repo's own stores on disk: the season
+// salary from contracts-history, the season WAR (batting + pitching, so a
+// two-way player counts both) from war-history, or from the nightly war.json
+// for a season war-history does not hold yet (it takes a season only after its
+// year ends). No network.
+const dataDir = join(here, '..', 'public', 'data')
+async function readShard(dir, key) {
+  try {
+    return JSON.parse(await readFile(join(dataDir, dir, `${key}.json`), 'utf8'))
+  } catch {
+    return null
+  }
+}
+export async function decorateImpact(trades, year) {
+  const ids = new Set()
+  for (const t of trades) for (const side of t.teams) for (const p of [...side.receives, ...side.sends]) ids.add(p.playerId)
+  const keys = new Set([...ids].map(shardKey100))
+  const salary = new Map()
+  const war = new Map()
+  let live = null
+  try {
+    live = JSON.parse(await readFile(join(dataDir, 'war.json'), 'utf8'))
+  } catch {
+    live = null
+  }
+  const useLive = live?.season === year
+  for (const key of keys) {
+    const pay = await readShard('contracts-history/player', key)
+    for (const [id, rows] of Object.entries(pay?.players ?? {})) {
+      for (const r of rows) {
+        const usd = r.sourceFile === 'salaries' && r.season === year ? r.terms?.salary : null
+        if (usd != null) salary.set(Number(id), Math.max(salary.get(Number(id)) ?? 0, usd))
+      }
+    }
+    if (useLive) continue
+    const w = await readShard('war-history', key)
+    for (const group of ['bat', 'pit']) {
+      for (const [id, bySeason] of Object.entries(w?.[group] ?? {})) {
+        const v = bySeason[year]
+        if (v != null) war.set(Number(id), (war.get(Number(id)) ?? 0) + v)
+      }
+    }
+  }
+  if (useLive) {
+    for (const group of ['bat', 'pit']) {
+      for (const [id, v] of Object.entries(live[group] ?? {})) {
+        if (v != null) war.set(Number(id), (war.get(Number(id)) ?? 0) + v)
+      }
+    }
+  }
+  const lookups = { salaryOf: (id) => salary.get(id) ?? null, warOf: (id) => war.get(id) ?? null, minSalary: leagueMinimum(year) }
+  for (const t of trades) {
+    const payShare = seasonShareLeft(year, t.date)
+    for (const side of t.teams) {
+      side.impact = { ...sideImpact(side, { ...lookups, payShare }), minSalaryUsd: lookups.minSalary }
+    }
+  }
+}
+
 async function readExisting(outFile) {
   try {
     return JSON.parse(await readFile(outFile, 'utf8'))
@@ -281,6 +343,7 @@ async function buildSeason(season, force) {
 
   const prospectSnapshot = await loadTopProspectsSnapshot(season)
   await decoratePlayerStats(trades, season.year, bio, prospectSnapshot)
+  await decorateImpact(trades, season.year)
 
   const final = isoToday() >= season.windowEnd
   const out = {
@@ -331,8 +394,21 @@ if (import.meta.main) {
     process.exit(1)
   }
 
-  for (const season of targets) {
-    await buildSeason(season, force)
+  // --impact-only adds the payroll/WAR strip to the season files already on
+  // disk, final ones included, without refetching anything.
+  if (process.argv.includes('--impact-only')) {
+    for (const season of targets) {
+      const outFile = join(outDir, `${season.year}.json`)
+      const existing = await readExisting(outFile)
+      if (!existing) continue
+      await decorateImpact(existing.trades, season.year)
+      await writeFile(outFile, JSON.stringify(existing))
+      console.log(`added impact to ${outFile}`)
+    }
+  } else {
+    for (const season of targets) {
+      await buildSeason(season, force)
+    }
+    await rebuildIndex()
   }
-  await rebuildIndex()
 }

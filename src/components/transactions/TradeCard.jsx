@@ -1,12 +1,44 @@
 import '../../styles/47-trade-deadline.css'
+import '../../styles/trade/stamp.css'
 import { PlayerLink } from '../player/PlayerLink.jsx'
 import { TeamLink } from '../team/TeamLink.jsx'
 import { TeamLogo } from '../logo/TeamLogo.jsx'
 import { Headshot } from '../player/Headshot.jsx'
-import { ProspectPill } from '../badges/ProspectPill.jsx'
-import { teamFullName } from '../../lib/teams.js'
+import { ProspectStamp } from '../../screens/trade/ProspectStamp.jsx'
+import { useRouteLink } from '../../lib/nav.js'
+import { teamAbbr, teamFullName, teamClubName, teamChipColors } from '../../lib/teams.js'
 import { Card } from '../ui/frame/Card.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
+import { Cluster } from '../ui/layout/Cluster.jsx'
+import { money } from '../../lib/trade/deal.js'
+import { orderBySentence } from '../../api/tradeDeadline.js'
+
+// The club's pay change for the rest of the season after the trade, and its
+// full-season WAR change (lib/trade/deadlineImpact.js, built by
+// gen-trade-deadline.mjs). The labels say which is which. A major leaguer with no salary on record counts at the league
+// minimum and marks the pay "est."; a missing WAR is left out and counted.
+// The side that gained a figure prints it in full ink, the side that gave it
+// up in the caption grey, so who took on the money and the wins shows at a
+// glance. No grade.
+const signed = (n, fmt) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${fmt(Math.abs(n))}`
+function ImpactStrip({ impact }) {
+  if (!impact) return null
+  const est = impact.payrollEstimated > 0
+  const notes = []
+  if (est) {
+    const n = impact.payrollEstimated
+    const min = impact.minSalaryUsd ? ` ${money(impact.minSalaryUsd)}` : ''
+    notes.push(`Includes ${n} ${n === 1 ? 'player' : 'players'} with no salary on record, counted at the${min} minimum.`)
+  }
+  if (impact.warUnknown) notes.push(`${impact.warUnknown} WAR not on record.`)
+  return (
+    <Cluster gap="base" rowGap="tight" className="trade__impact">
+      <span className={impact.payrollUsd > 0 ? 'trade__gain' : 'trade__loss'}>{`Pay rest of season ${signed(impact.payrollUsd, money)}${est ? ' est.' : ''}`}</span>
+      <span className={impact.war > 0 ? 'trade__gain' : 'trade__loss'}>{`Full-season WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
+      {notes.length > 0 && <span className="trade__impactnote">{notes.join(' ')}</span>}
+    </Cluster>
+  )
+}
 
 // The stats-to-date block under a traded player's name — one line for an MLB
 // player (role-gated hitting/SP/RP/CL line), or a MiLB player's three lines
@@ -20,6 +52,7 @@ function PlayerStatLines({ stats }) {
   if (stats.kind === 'mlb') {
     return (
       <span className="trade__playerstats">
+        <span className="trade__statperiod">Season before the trade</span>
         <span className="trade__statline">{stats.line}</span>
       </span>
     )
@@ -27,8 +60,9 @@ function PlayerStatLines({ stats }) {
   if (!stats.entry && !stats.levelGamesLine && !stats.line) return null
   return (
     <span className="trade__playerstats">
-      {stats.entry && <span className="trade__statline">{stats.entry}</span>}
-      {stats.levelGamesLine && <span className="trade__statline">{stats.levelGamesLine}</span>}
+      {stats.entry && <span className="trade__statline trade__statline--extra">{stats.entry}</span>}
+      {stats.levelGamesLine && <span className="trade__statline trade__statline--extra">{stats.levelGamesLine}</span>}
+      {stats.line && <span className="trade__statperiod">Season before the trade</span>}
       {stats.line && <span className="trade__statline">{stats.line}</span>}
     </span>
   )
@@ -58,10 +92,16 @@ function PlayerRow({ player, teamId }) {
           name={player.name}
           teamId={teamId}
           isMlb={player.isMlb}
-          className="trade__shot"
+          className="trade__shot theme-paper"
+          onDark
         />
         <span className="trade__playerinfo">
-          {player.prospect && <ProspectPill {...player.prospect} />}
+          {(player.prospect?.rank || player.prospect?.orgRank) && (
+            <ProspectStamp
+              p={{ topRank: player.prospect.rank, orgRank: player.prospect.orgRank }}
+              teamId={player.prospect.orgTeamId ?? teamId}
+            />
+          )}
           <span className="trade__nameline">
             <span className="trade__playername">{player.name}</span>
             {player.pos && <span className="trade__pos">{player.pos}</span>}
@@ -121,14 +161,20 @@ function ConsiderationRow({ consideration }) {
 // landed there, not who left.
 function TeamSide({ side }) {
   const name = teamFullName(side.teamId) || ''
+  const club = teamClubName(side.teamId) || name
+  const chip = teamChipColors(side.teamId)
   const hasGot = side.receives.length > 0 || side.considerationsIn.length > 0
+  const bandStyle = chip ? { background: chip.primary, color: chip.text } : undefined
 
   return (
     <div className="trade__side">
-      <TeamLink id={side.teamId} className="trade__teamhead" ariaLabel={name}>
-        <TeamLogo teamId={side.teamId} name={name} size={30} />
-        <span className="trade__teamname">{name}</span>
-      </TeamLink>
+      <div className="trade__band" style={bandStyle}>
+        <TeamLink id={side.teamId} className="trade__teamhead" ariaLabel={name}>
+          <TeamLogo teamId={side.teamId} name={name} size={24} variant="mono" />
+          <span className="trade__teamname">{`${club} get`}</span>
+        </TeamLink>
+      </div>
+      <ImpactStrip impact={side.impact} />
       {hasGot && (
         <ul className="trade__players">
           {side.receives.map((p) => (
@@ -151,10 +197,9 @@ function badgeLabel(trade) {
   return trade.shape !== '2-team' ? trade.shape : null
 }
 
-// One completed trade: a two-column "swap card" for the ordinary 2-team
-// case (Team A's ACQUISITIONS on the left, Team B's on the right, a
-// connector glyph between them — the pattern from Venmo/Cash App and
-// swap-UI research for showing an A ↔ B exchange at a glance), or a
+// One completed trade: its sentence, then a two-column "swap card" for the
+// ordinary 2-team case (each club's ACQUISITIONS under a band in its colours,
+// in the order the sentence names the clubs), or a
 // stacked one-row-per-team layout for a real 3+-team blockbuster, since
 // forcing extra teams into two columns reads worse than just listing each
 // side in turn.
@@ -165,34 +210,55 @@ function badgeLabel(trade) {
 // (headshot above the name instead of beside it). Collapsing to one
 // column per club, which this used to do, spends the exchange to buy
 // width the rows don't need. See the @media block by .trade__swap in
-// index.css.
+// 47-trade-deadline.css.
+// The trade simulator rebuilds a deal from its address (screens/trade/
+// TradePage.jsx): team/with name the clubs, a=/b= place the players each one
+// sends. Two-club trades only; the simulator has two sides.
+function simulatorPath(trade) {
+  const [a, b] = trade.teams
+  const q = new URLSearchParams({
+    team: teamAbbr({ id: a.teamId }),
+    with: teamAbbr({ id: b.teamId }),
+    a: a.sends.map((p) => p.playerId).join(','),
+    b: b.sends.map((p) => p.playerId).join(','),
+  })
+  return `/trade-simulator?${q}`
+}
+
 export function TradeCard({ trade }) {
   const badge = badgeLabel(trade)
   const isSwap = trade.teams.length === 2
+  const teams = orderBySentence(trade)
+  // The simulator replays players only: a side that sent cash or a promise
+  // alone would land on an empty side, so that trade gets no replay link.
+  const replayable = isSwap && trade.teams.every((side) => side.sends.length > 0)
+  const linkProps = useRouteLink()
 
   return (
-    <Card as="article" body="flush" className="trade">
+    <Card as="article" frame="stamped" body="flush" className="trade">
       {badge && <p className="trade__badge">{badge}</p>}
-      {isSwap ? (
-        <div className="trade__swap">
-          <TeamSide side={trade.teams[0]} />
-          <span className="trade__connector" aria-hidden="true">
-            ⇄
-          </span>
-          <TeamSide side={trade.teams[1]} />
-        </div>
-      ) : (
-        <Stack className="trade__stack">
-          {trade.teams.map((side) => (
-            <TeamSide key={side.teamId} side={side} />
-          ))}
-        </Stack>
-      )}
       {trade.cutline.map((line, i) => (
         <p className="trade__cutline" key={i}>
           {line}
         </p>
       ))}
+      {isSwap ? (
+        <div className="trade__swap">
+          <TeamSide side={teams[0]} />
+          <TeamSide side={teams[1]} />
+        </div>
+      ) : (
+        <Stack className="trade__stack">
+          {teams.map((side) => (
+            <TeamSide key={side.teamId} side={side} />
+          ))}
+        </Stack>
+      )}
+      {replayable && (
+        <a className="trade__replay" {...linkProps(simulatorPath(trade))}>
+          Replay in the trade simulator ›
+        </a>
+      )}
     </Card>
   )
 }

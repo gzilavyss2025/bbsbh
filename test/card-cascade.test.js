@@ -1564,7 +1564,7 @@ const C6B = [
   { css: '38-umpire-pages.css', sel: '.umpage__card', jsx: ['screens/UmpirePage.jsx'], ns: 'umpage__card' },
   { css: '38-umpire-pages.css', sel: '.umpage__list', jsx: ['screens/UmpirePage.jsx'], ns: 'umpage__list', mode: 'wrap', as: 'div' },
   { css: '39-manager-page.css', sel: '.mgrpage__card', jsx: ['screens/ManagerPage.jsx'], ns: 'mgrpage__card', frame: 'stamped' }, // stamped like the player page (2026-11-18)
-  { css: '47-trade-deadline.css', sel: '.trade', jsx: ['components/transactions/TradeCard.jsx'], ns: 'trade', as: 'article' },
+  { css: '47-trade-deadline.css', sel: '.trade', jsx: ['components/transactions/TradeCard.jsx'], ns: 'trade', as: 'article', frame: 'stamped' }, // stamped like the transaction feed (#3223)
   { css: '53-umpire-tendencies.css', sel: '.umptend', jsx: ['components/umpire/UmpireTendencies.jsx'], ns: 'umptend', gone: true },
   { css: '59-more-directory.css', sel: '.moredir__card', jsx: ['screens/MorePage.jsx'], ns: 'moredir__card', frame: 'ledger' },
   { css: '65-about-page.css', sel: '.aboutrule', jsx: ['screens/AboutPage.jsx'], ns: 'aboutrule', as: 'article', frame: 'ledger', gone: true },
@@ -1628,7 +1628,7 @@ test('C6b: each block keeps its own margin, inset and own edge', () => {
     ['38-umpire-pages.css', '.umpage__list', 'padding', '0'],
     ['39-manager-page.css', '.mgrpage__card', 'padding', 'var(--space-3)'],
     ['39-manager-page.css', '.mgrpage__card', 'margin-bottom', '0'], // the page's Stack spaces the stamped cards (ADR-0132)
-    ['47-trade-deadline.css', '.trade', 'padding', 'var(--space-3) var(--space-4)'],
+    ['47-trade-deadline.css', '.trade', 'padding', '0'], // each part insets itself (#3223)
     ['59-more-directory.css', '.moredir__card', 'padding', 'var(--space-3)'],
     ['66-situational-records.css', '.trrank__tile', 'display', 'flex'],
     ['66-situational-records.css', '.trrank__tile', 'min-width', '0'],
