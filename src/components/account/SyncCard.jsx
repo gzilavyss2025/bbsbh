@@ -1,3 +1,4 @@
+import '../../styles/account/sync-card.css'
 import { useEffect, useId, useRef, useState } from 'react'
 import { SignIn } from '@clerk/clerk-react'
 import { useStamps } from '../../hooks/useStamps.js'
@@ -61,6 +62,7 @@ function SyncCard({ onNotNow }) {
   // Back to the page the card opened on, so Google's round trip lands you where
   // you were.
   const here = window.location.href
+  const [wide] = useState(() => window.matchMedia?.('(min-width: 740px)').matches === true)
   return (
     <Grid ref={card} as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
       <Stack gap="snug">
@@ -68,11 +70,16 @@ function SyncCard({ onNotNow }) {
           {holds ? 'Take these to your other devices' : 'Keep your scorebook in step across devices'}
         </h2>
         {holds && <p className="synccard__holds">{holds} on this device.</p>}
-        <Stack as="ul" gap="tight" className="synccard__claims">
-          {SYNCED_ITEMS.map((claim) => (
-            <li key={claim.id}>{claim.label}</li>
-          ))}
-        </Stack>
+        {/* What syncs: open beside the form at the wide step (740px), folded on a
+            phone so the form is not pushed below five lines of claims. */}
+        <details className="synccard__what" open={wide}>
+          <summary className="synccard__whatlabel">What syncs</summary>
+          <Stack as="ul" gap="tight" className="synccard__claims">
+            {SYNCED_ITEMS.map((claim) => (
+              <li key={claim.id}>{claim.label}</li>
+            ))}
+          </Stack>
+        </details>
       </Stack>
       <Stack gap="snug">
         <div ref={form}>
