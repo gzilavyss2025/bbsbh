@@ -39,7 +39,6 @@ function SeasonNav({ year, navigate }) {
   )
 }
 
-
 // Unlike lib/teamFilter.js's filterByTeam (one team id per row), a trade
 // touches two or more clubs at once — kept whenever the selected club is
 // ANY side of the deal, not matched against a single field.
@@ -103,7 +102,7 @@ export function TradeDeadlineSeasonPage({ season }) {
           <p className="tradedl__filterlabel" aria-live="polite">
             {filterTeamId
               ? `${teamFullName(filterTeamId)}: ${trades.length} ${trades.length === 1 ? 'trade' : 'trades'}`
-              : `Filter by team · ${allTrades.length} trades`}
+              : `Filter by team · ${allTrades.length} ${allTrades.length === 1 ? 'trade' : 'trades'}`}
           </p>
           <TeamFilterStrip
             selectedTeamId={filterTeamId}

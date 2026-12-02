@@ -16,6 +16,7 @@
 import { txnDate } from './rehab/policy.js'
 import { rate3 } from './person/shared.js'
 import { ordinal } from '../lib/format.js'
+import { teamFullName, teamLocationName } from '../lib/teams.js'
 
 // ---------------------------------------------------------------------------
 // Season windows — trade deadline dates carry no API field (verified against
@@ -613,4 +614,23 @@ async function loadJson(path) {
 
 export function loadTradeDeadlineSeason(year) {
   return loadJson(`/data/trade-deadline/${year}.json`)
+}
+
+// The trade's clubs in the order its sentence names them, so the card's
+// columns meet the eye left to right as the sentence read. A club is found by
+// its full name, else by its place name: the feed writes a club as it was
+// named then ("Cleveland Indians" in 2021), which today's full name misses.
+// Never by nickname alone, which also matches an affiliate ("Fredericksburg
+// Nationals"). A club the sentence doesn't name keeps its feed place, after
+// the named ones.
+export function orderBySentence(trade) {
+  const text = trade.cutline?.[0] ?? ''
+  const at = (side) => {
+    for (const name of [teamFullName(side.teamId), teamLocationName(side.teamId)]) {
+      const i = name ? text.indexOf(name) : -1
+      if (i >= 0) return i
+    }
+    return Infinity
+  }
+  return [...trade.teams].sort((x, y) => at(x) - at(y))
 }

@@ -11,6 +11,7 @@ import { Card } from '../ui/frame/Card.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
 import { Cluster } from '../ui/layout/Cluster.jsx'
 import { money } from '../../lib/trade/deal.js'
+import { orderBySentence } from '../../api/tradeDeadline.js'
 
 // The club's pay change for the rest of the season after the trade, and its
 // full-season WAR change (lib/trade/deadlineImpact.js, built by
@@ -196,10 +197,9 @@ function badgeLabel(trade) {
   return trade.shape !== '2-team' ? trade.shape : null
 }
 
-// One completed trade: a two-column "swap card" for the ordinary 2-team
-// case (Team A's ACQUISITIONS on the left, Team B's on the right, a
-// connector glyph between them — the pattern from Venmo/Cash App and
-// swap-UI research for showing an A ↔ B exchange at a glance), or a
+// One completed trade: its sentence, then a two-column "swap card" for the
+// ordinary 2-team case (each club's ACQUISITIONS under a band in its colours,
+// in the order the sentence names the clubs), or a
 // stacked one-row-per-team layout for a real 3+-team blockbuster, since
 // forcing extra teams into two columns reads worse than just listing each
 // side in turn.
@@ -210,20 +210,7 @@ function badgeLabel(trade) {
 // (headshot above the name instead of beside it). Collapsing to one
 // column per club, which this used to do, spends the exchange to buy
 // width the rows don't need. See the @media block by .trade__swap in
-// index.css.
-// The clubs in the order the sentence above them names them, so the eye
-// meets them left to right as it read them. A club the sentence never names
-// keeps its place after the named ones.
-function inSentenceOrder(trade) {
-  const text = trade.cutline?.[0] ?? ''
-  const at = (side) => {
-    const name = teamFullName(side.teamId)
-    const i = name ? text.indexOf(name) : -1
-    return i < 0 ? Infinity : i
-  }
-  return [...trade.teams].sort((x, y) => at(x) - at(y))
-}
-
+// 47-trade-deadline.css.
 // The trade simulator rebuilds a deal from its address (screens/trade/
 // TradePage.jsx): team/with name the clubs, a=/b= place the players each one
 // sends. Two-club trades only; the simulator has two sides.
@@ -241,7 +228,7 @@ function simulatorPath(trade) {
 export function TradeCard({ trade }) {
   const badge = badgeLabel(trade)
   const isSwap = trade.teams.length === 2
-  const teams = inSentenceOrder(trade)
+  const teams = orderBySentence(trade)
   // The simulator replays players only: a side that sent cash or a promise
   // alone would land on an empty side, so that trade gets no replay link.
   const replayable = isSwap && trade.teams.every((side) => side.sends.length > 0)

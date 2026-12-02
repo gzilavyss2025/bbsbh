@@ -60,10 +60,9 @@
   color: var(--text-caption);
 }
 
-/* The ordinary 2-team case: a swap card, one column per club with a
-   connector glyph between them — the Venmo/Cash App and swap-UI pattern
-   for an A <-> B exchange, kept identical card to card so a reader can
-   pattern-match while scrolling instead of re-reading each one. */
+/* The ordinary 2-team case: a swap card, one column per club split by a
+   rule, kept identical card to card so a reader can pattern-match while
+   scrolling instead of re-reading each one. */
 .trade__swap {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -89,18 +88,6 @@
 .trade__players {
   padding: var(--space-2) var(--space-3) var(--space-3) !important;
 }
-.trade__connector {
-  align-self: center;
-  color: var(--text-caption);
-  font-family: var(--font-display);
-  font-size: var(--fs-num-lg);
-  font-weight: var(--w-bold);
-}
-/* Never rotate this glyph to serve a narrower layout: the connector is a
-   stretched grid item, so a transform: rotate(90deg) turns its
-   full-column-width box into a column-HEIGHT sliver that renders over the
-   first team's header. The phone rules below keep the columns — and so
-   this glyph's orientation — as they are. */
 /* 3+-team fallback (a real one is the 2024-07-29 Dodgers/White Sox/
    Cardinals blockbuster — see tradeDeadline.js's grouping header): one
    stacked row per club rather than forcing extra teams into two columns. */
@@ -204,9 +191,6 @@
   gap: 2px;
   min-width: 0;
   flex: 1 1 auto;
-}
-.trade__playerinfo .prospect__tag {
-  align-self: flex-start;
 }
 .trade__nameline {
   display: flex;
@@ -313,9 +297,6 @@
   }
   .trade__swap {
     gap: var(--space-1);
-  }
-  .trade__connector {
-    font-size: var(--fs-num-md);
   }
   .trade__swap .trade__player {
     padding: var(--space-1);
