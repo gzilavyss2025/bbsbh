@@ -600,3 +600,49 @@ test('the books owner tag adopts only for a different account', () => {
   assert.equal(mergeStrategyFor('user_a', 'user_b'), 'adopt', 'a different account adopts')
   assert.equal(mergeStrategyFor('user_a', null), 'none', 'signed out reconciles nothing')
 })
+
+// A signed-in merge can tombstone every book: the cloud copy marks the default
+// book removed (from another device) and the shelf holds no other. /logbook
+// then read books[0].id on an empty list and crashed (2026-12-02). The hook
+// keeps "at least one live book" after every change, not only on first load,
+// and it does so without resurrecting a removed default while another book
+// is still live.
+test('ensureLiveBook restores a live book only when none is left', async () => {
+  const { ensureLiveBook } = await import('../src/hooks/useBooks.js')
+  const off = { id: 'default', state: 'off', title: '', subtitle: '', coverTeamId: null, coverMark: 'team', coverColor: null, createdAt: 1, updatedAt: 5 }
+  const trip = { id: 'trip', state: 'on', title: 'Trip', subtitle: '', coverTeamId: null, coverMark: 'team', coverColor: null, createdAt: 2, updatedAt: 2 }
+  const merged = applyRemoteBooks({ default: { ...off, state: 'on', updatedAt: 1 } }, { default: off })
+  assert.equal(listBooks(merged).length, 0, 'the merge alone leaves no live book')
+  const fixed = ensureLiveBook(merged)
+  assert.equal(listBooks(fixed).length, 1, 'one live book is restored')
+  assert.equal(listBooks(fixed)[0].id, 'default')
+  const withTrip = { default: off, trip }
+  assert.equal(ensureLiveBook(withTrip), withTrip, 'a shelf with a live book is left exactly as it is')
+})
+
+test('readLiveBooks writes a revived book back, so storage and the next read agree', async () => {
+  const mem = new Map()
+  const prev = globalThis.window
+  globalThis.window = {
+    localStorage: {
+      getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+      setItem: (k, v) => mem.set(k, String(v)),
+      removeItem: (k) => mem.delete(k),
+    },
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent() {},
+  }
+  try {
+    const { readLiveBooks } = await import('../src/hooks/useBooks.js')
+    const off = { id: 'default', state: 'off', title: '', subtitle: '', coverTeamId: null, coverMark: 'team', coverColor: null, createdAt: 1, updatedAt: 5 }
+    mem.set('bbsbh:books', JSON.stringify({ default: off }))
+    const first = readLiveBooks()
+    assert.equal(listBooks(first).length, 1, 'the read answers one live book')
+    assert.equal(JSON.parse(mem.get('bbsbh:books')).default.state, 'on', 'storage now holds it live too')
+    const again = readLiveBooks()
+    assert.equal(again.default.updatedAt, first.default.updatedAt, 'a second event does not mint a new revival')
+  } finally {
+    globalThis.window = prev
+  }
+})

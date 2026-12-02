@@ -1,0 +1,126 @@
+/* Imported by components/account/SyncCard.jsx (split from 04-site-bar.css at its 600-line cap). */
+/* The inline sync card (components/account/SyncCard.jsx): Clerk's <SignIn/> in
+   place, never over the page. Two columns where the Grid finds room (the
+   headline and claims beside the form), one on a phone. Clerk's own header is
+   hidden here (the card's headline says it), and its card chrome, divider and
+   footer are flattened into Tally's card. The class names come from
+   lib/clerkAppearance.js; every rule is scoped to .synccard, so the profile's
+   and the account menu's use of the same classes is untouched. */
+/* The header's slot (AccountButton.jsx) is the one host that spaces the card
+   itself; the pitch's host is a Stack and the landing's a flex gap. */
+.synccard-slot {
+  padding-block: var(--space-3);
+}
+.synccard {
+  /* A form, not a banner: a reading width, centred in the host's column. */
+  width: 100%;
+  max-width: 46rem;
+  /* margin, not align-self: the header's slot is a plain block, not a flex host. */
+  margin-inline: auto;
+  padding: var(--space-4);
+  /* Both columns start at the headline's top line. */
+  align-items: start;
+  /* Opened at the top of a scrolled page, the card scrolls into view under the
+     sticky slate bar, not behind it. */
+  scroll-margin-top: var(--slate-bar-h);
+  background: var(--surface-card);
+  border: var(--bw-rule) solid var(--border-stamped);
+  border-radius: var(--radius-md);
+}
+.synccard__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-title);
+  line-height: var(--lh-title);
+  color: var(--text-heading);
+}
+.synccard__holds {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  color: var(--text-caption);
+}
+.synccard__claims {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  color: var(--text-body);
+}
+.synccard__what {
+  margin: 0;
+}
+.synccard__whatlabel {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-label);
+  color: var(--text-caption);
+}
+.synccard__whatlabel:focus-visible {
+  outline: var(--bw-heavy) solid var(--focus-ring);
+}
+/* One claim per line, on a hairline like a scorebook column: no separator glyph to
+   strand at the start of a wrapped line. */
+.synccard__claims li {
+  padding-block: var(--space-1);
+  border-bottom: var(--bw-hair) solid var(--border-hairline);
+}
+.synccard__notnow {
+  align-self: center;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.synccard .tally-cl-root,
+.synccard .tally-cl-cardbox,
+.synccard .tally-cl-card {
+  width: 100% !important;
+  max-width: none !important;
+}
+/* Clerk's card boxes clip their overflow; flattened to zero padding, that cut
+   the left edge of every field and the "Last used" tag on the Google button. */
+.synccard .tally-cl-cardbox,
+.synccard .tally-cl-card {
+  overflow: visible !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.synccard .tally-cl-header {
+  display: none !important;
+}
+/* Clerk's root and card carry their own top spacing; zero it so the form's
+   first row lines up with the card's headline. */
+.synccard .tally-cl-root,
+.synccard .tally-cl-cardbox,
+.synccard .tally-cl-card {
+  margin-top: 0 !important;
+}
+/* Flat fields inside the paper card: no raised shadow on the button or input. */
+.synccard .tally-cl-primary,
+.synccard .tally-cl-social,
+.synccard .tally-cl-input {
+  box-shadow: none !important;
+}
+.synccard .tally-cl-rule {
+  background: var(--border-hairline) !important;
+}
+.synccard .tally-cl-footer {
+  background: transparent !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+}
+.synccard .tally-cl-caption {
+  font-family: var(--font-body) !important;
+  font-size: var(--fs-ui) !important;
+  color: var(--text-caption) !important;
+}

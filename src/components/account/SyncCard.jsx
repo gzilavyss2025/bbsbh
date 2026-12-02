@@ -1,3 +1,4 @@
+import '../../styles/account/sync-card.css'
 import { useEffect, useId, useRef, useState } from 'react'
 import { SignIn } from '@clerk/clerk-react'
 import { useStamps } from '../../hooks/useStamps.js'
@@ -5,7 +6,6 @@ import { countGamesInProgress } from '../../lib/account/localData.js'
 import { browserStorage } from '../../lib/account/preferencesStorage.js'
 import { SYNCED_ITEMS, holdsLine } from '../../lib/account/syncClaims.js'
 import { Button } from '../ui/control/Button.jsx'
-import { Cluster } from '../ui/layout/Cluster.jsx'
 import { Grid } from '../ui/layout/Grid.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
 import { useSyncCardState } from './syncCardState.js'
@@ -43,7 +43,7 @@ function SyncCard({ onNotNow }) {
   const [games] = useState(() => countGamesInProgress(browserStorage()))
   const holds = holdsLine({ games, stamps: all.length })
   // Bring the card on screen (a header door opens it at the top of a page that
-  // may be scrolled; scroll-margin-top in 04-site-bar.css clears the sticky bar),
+  // may be scrolled; scroll-margin-top in styles/account/sync-card.css clears the sticky bar),
   // then focus its first field as soon as Clerk has drawn one. A Google-only
   // form has no text field: its first button takes focus instead.
   useEffect(() => {
@@ -62,6 +62,7 @@ function SyncCard({ onNotNow }) {
   // Back to the page the card opened on, so Google's round trip lands you where
   // you were.
   const here = window.location.href
+  const [wide] = useState(() => window.matchMedia?.('(min-width: 740px)').matches === true)
   return (
     <Grid ref={card} as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
       <Stack gap="snug">
@@ -69,11 +70,16 @@ function SyncCard({ onNotNow }) {
           {holds ? 'Take these to your other devices' : 'Keep your scorebook in step across devices'}
         </h2>
         {holds && <p className="synccard__holds">{holds} on this device.</p>}
-        <Cluster as="ul" gap="base" rowGap="tight" className="synccard__claims">
-          {SYNCED_ITEMS.map((claim) => (
-            <li key={claim.id}>{claim.label}</li>
-          ))}
-        </Cluster>
+        {/* What syncs: open beside the form at the wide step (740px), folded on a
+            phone so the form is not pushed below five lines of claims. */}
+        <details className="synccard__what" open={wide}>
+          <summary className="synccard__whatlabel">What syncs</summary>
+          <Stack as="ul" gap="tight" className="synccard__claims">
+            {SYNCED_ITEMS.map((claim) => (
+              <li key={claim.id}>{claim.label}</li>
+            ))}
+          </Stack>
+        </details>
       </Stack>
       <Stack gap="snug">
         <div ref={form}>

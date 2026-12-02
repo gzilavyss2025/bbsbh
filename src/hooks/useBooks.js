@@ -5,6 +5,7 @@ import {
   DEFAULT_BOOK_ID,
   adoptRemoteBooks,
   applyRemoteBooks,
+  bookCount,
   createBook as createBookRecord,
   genBookId,
   listBooks,
@@ -52,7 +53,9 @@ const store = localStore(BOOKS_KEY, parseBooks, serializeBooks)
 // localStorage write.
 // The invariant itself, as a pure transform: a map with a live `default` book
 // is returned unchanged (same reference, so `commit` can skip a write), and one
-// without gets it synthesized. Split out of readBooksMigrated so the adopt path
+// with no `default` at all gets it synthesized. A TOMBSTONED default comes back
+// unchanged (createBookRecord refuses an existing id); ensureLiveBook below is
+// what revives it. Split out of readBooksMigrated so the adopt path
 // below can reuse the SAME rule rather than restate it — an adopted empty shelf
 // must land on the same invariant a fresh install does.
 function ensureDefaultBook(map) {
@@ -66,9 +69,35 @@ function ensureDefaultBook(map) {
   })
 }
 
+// "At least one live book" after EVERY change, not only on first load: a
+// signed-in merge can tombstone the last live book (the cloud copy marks the
+// default book removed on another device), and /logbook has no zero-books
+// state to land on (it crashed reading books[0].id, 2026-12-02). Acts only when
+// nothing is live, so a removed default stays removed while another book lives.
+// A tombstoned default cannot be re-created (createBook refuses an id that
+// exists), so it is revived in place, with a fresh `updatedAt` so the revival
+// wins the next last-write-wins merge instead of being tombstoned again.
+export function ensureLiveBook(map, now = Date.now()) {
+  if (bookCount(map) > 0) return map
+  const old = map?.[DEFAULT_BOOK_ID]
+  if (!old) return ensureDefaultBook(map || {})
+  return { ...map, [DEFAULT_BOOK_ID]: { ...old, state: 'on', updatedAt: Math.max(now, (old.updatedAt || 0) + 1) } }
+}
+
+// The storage-event read. A map with nothing live (another tab's merge, a
+// cleared store) is revived AND written back, so storage, cloud sync and the
+// next mount all read the same book, not a fresh revival per event. The write
+// echoes to other tabs, which find a live book and write nothing.
+export function readLiveBooks() {
+  const read = store.read()
+  const next = ensureLiveBook(read)
+  if (next !== read) store.write(next)
+  return next
+}
+
 function readBooksMigrated() {
   const current = store.read()
-  const next = ensureDefaultBook(current)
+  const next = ensureLiveBook(ensureDefaultBook(current))
   if (next !== current) store.write(next)
   return next
 }
@@ -116,7 +145,7 @@ export function useBooks() {
   // worked this way for its own reason (it must return the new id
   // synchronously); this is the same shape for every other mutation.
   const commit = useCallback((transform) => {
-    const next = transform(latest.current)
+    const next = ensureLiveBook(transform(latest.current))
     if (next !== latest.current) {
       latest.current = next
       store.write(next)
@@ -190,8 +219,10 @@ export function useBooks() {
   // rather than merged. Nothing local survives to be published into the new
   // user's account.
   //
-  // `ensureDefaultBook` runs on the result because "there is always at least
-  // one live book" is this hook's own invariant (see readBooksMigrated) and
+  // `ensureDefaultBook` runs on the result, and `commit`'s `ensureLiveBook`
+  // after it (which also revives a tombstoned default, which this cannot),
+  // because "there is always at least one live book" is this hook's own
+  // invariant (see ensureLiveBook) and
   // adopting an empty remote — a user who has never opened the Game Log — must
   // not be the one path that breaks it. There is no zero-books empty state
   // downstream to land on.
@@ -217,7 +248,7 @@ export function useBooks() {
       // The ref moves with the state, here and in every other setter, so the
       // next commit transforms what this device actually holds — including a
       // change that arrived from another tab.
-      const next = store.read()
+      const next = readLiveBooks()
       latest.current = next
       setBooks(next)
     }
