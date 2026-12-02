@@ -54,8 +54,8 @@ function PlayerStatLines({ stats }) {
   if (!stats.entry && !stats.levelGamesLine && !stats.line) return null
   return (
     <span className="trade__playerstats">
-      {stats.entry && <span className="trade__statline">{stats.entry}</span>}
-      {stats.levelGamesLine && <span className="trade__statline">{stats.levelGamesLine}</span>}
+      {stats.entry && <span className="trade__statline trade__statline--extra">{stats.entry}</span>}
+      {stats.levelGamesLine && <span className="trade__statline trade__statline--extra">{stats.levelGamesLine}</span>}
       {stats.line && <span className="trade__statline">{stats.line}</span>}
     </span>
   )
@@ -167,6 +167,7 @@ function TeamSide({ side }) {
           <span className="trade__teamname">{`${club} get`}</span>
         </TeamLink>
       </div>
+      <ImpactStrip impact={side.impact} />
       {hasGot && (
         <ul className="trade__players">
           {side.receives.map((p) => (
@@ -177,7 +178,6 @@ function TeamSide({ side }) {
           ))}
         </ul>
       )}
-      <ImpactStrip impact={side.impact} />
     </div>
   )
 }

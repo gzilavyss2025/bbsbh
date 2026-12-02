@@ -360,17 +360,23 @@
   .trade__swap .trade__statline {
     font-size: var(--fs-small);
   }
+  /* The phone keeps one stat line per player: the signing and games-by-level
+     lines are a tap away on the player page, and dropping them keeps a
+     prospect-heavy side from running screens past the other. */
+  .trade__swap .trade__statline--extra {
+    display: none;
+  }
   .trade__swap .trade__teamname {
     font-size: var(--fs-compact);
   }
 }
 
 
-/* Each club's payroll and WAR change, pinned to the foot of its column. */
+/* Each club's payroll and WAR change, right under its band: the card's
+   headline numbers. */
 .trade__impact {
-  margin-top: auto;
   padding: var(--space-2) var(--space-3);
-  border-top: var(--bw-hair) solid var(--text-heading);
+  border-bottom: var(--bw-hair) solid var(--border-hairline);
   font-family: var(--font-display);
   font-size: var(--fs-small);
   font-weight: var(--w-bold);
@@ -426,8 +432,19 @@
 .trade__loss {
   color: var(--text-caption);
 }
-/* A wide screen: the list (date bars and cards together) stops near a
-   reading width rather than stretching two short columns across the page. */
-.tradedl__list {
+/* A wide screen: the page's own parts (title, season tabs, club filter, the
+   list) share one centred reading column rather than stretching two short
+   trade columns across the screen. */
+.tradedl > .topbar,
+.tradedl > .tradedl__seasonnav,
+.tradedl > .tradedl__filterlabel,
+.tradedl > .teamfilterstrip,
+.tradedl .tradedl__list {
   max-width: 760px;
+  margin-inline: auto;
+}
+/* A card brought into view (a link, a find) lands below the sticky date bar
+   instead of under it. */
+.trade {
+  scroll-margin-top: var(--space-10);
 }

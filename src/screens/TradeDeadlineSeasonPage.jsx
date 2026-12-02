@@ -82,7 +82,7 @@ export function TradeDeadlineSeasonPage({ season }) {
   const groups = groupByDate(trades)
 
   return (
-    <div className="screen">
+    <div className="screen tradedl">
       <SiteHeader />
       <BackBtn onClick={() => navigate(tradeDeadlinePath())} />
       <header className="topbar">
