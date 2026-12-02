@@ -39,6 +39,9 @@ import { useHeadshotStep, useImgReady } from '../../hooks/images/useHeadshotStep
 // `onDark` (optional) is for a photo slot on a dark card: a logo tile there keeps
 // its light chip, not the club's wash, which went navy on navy (teamLogoTileColor).
 //
+// `logoUrl` (optional) is the mark to show with no photo when no club fits: a
+// free agent belongs to no club, so his card shows MLB's mark (Gary, 2026-12-02).
+//
 // `tint` (optional, default true) turns that wash off for a card that wants the
 // bare cutout on its own paper (the stamped due-up card).
 //
@@ -68,6 +71,7 @@ export function Headshot({
   hideFallback = false,
   tint = true,
   onDark = false,
+  logoUrl: ownLogo = null,
 }) {
   // Ordered photo-source URLs for this person; each gets two tries, then the
   // chain falls through to logo/monogram below. The rung
@@ -104,7 +108,8 @@ export function Headshot({
   // is a transparent cutout, so the logo is dropped (not left underneath) when
   // the photo shows.
   // A caller with `hideFallback` draws its own logo, so it gets no underlay.
-  const logoCandidate = logoTeamId ? (teamTileLogoUrl(logoTeamId) ?? teamLogoUrl(logoTeamId)) : null
+  const logoCandidate =
+    ownLogo && logoStage === 'primary' ? ownLogo : logoTeamId ? (teamTileLogoUrl(logoTeamId) ?? teamLogoUrl(logoTeamId)) : null
   const underlayUrl = hideFallback ? null : logoCandidate
   // `logoUrl` keeps its old meaning for the callbacks and log below: the logo
   // is what's DRAWN because there is no photo.
