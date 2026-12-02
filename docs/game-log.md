@@ -192,7 +192,7 @@ soften it, do not bury it, and do not ship anything that makes it untrue.
 | Header entry point | `Game Log` (title-case in DOM, uppercased in CSS) |
 | Menu / footer label | `Game Log` |
 | Page title / `<h1>` | `Game Log` |
-| Signed-out pitch | *"A passport of the games you've scored."* → `Start your Game Log` / `I already have a book` |
+| Signed-out pitch | *"A passport of the games you've scored."* → `Open your book on every device` |
 | Book cover | `Game Log`, the club name, `Open` — or `Choose` while the shelf is picking a book for a stamp, because "open" is the wrong word for the moment you are being asked to choose. Its accessible name names the BOOK either way (`Open Road trip` / `Choose Road trip`): four covers all announcing "Open your Game Log" is four identical controls, which is the case a shelf exists for |
 | OG card | eyebrow `GAME LOG` · title `Game Log` · sub *"A passport of the games you've scored — every stamp your own."* |
 | Empty collection | *"No stamps yet. Reveal a game's box score and stamp it — it lands here, and you choose where on the page it goes."* |

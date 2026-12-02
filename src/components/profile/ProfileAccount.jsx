@@ -1,7 +1,8 @@
 import { useCallback, useState } from 'react'
-import { SignInButton, SignOutButton, UserProfile, useAuth, useUser } from '@clerk/clerk-react'
+import { SignOutButton, UserProfile, useAuth, useUser } from '@clerk/clerk-react'
 import { mergeReceiptLines } from '../../lib/account/mergeReceiptFlag.js'
 import { NEVER_SYNCED, SYNCED_ITEMS } from '../../lib/account/syncClaims.js'
+import { useSyncCard } from '../account/SyncCard.jsx'
 import { Card } from '../ui/frame/Card.jsx'
 import { DeviceHandoff } from './DeviceHandoff.jsx'
 import { EraseDataDialog } from './EraseDataDialog.jsx'
@@ -33,6 +34,7 @@ export function ProfileAccount({ status, counts, clubName }) {
   const { getToken } = useAuth()
   const [manageOpen, setManageOpen] = useState(false)
   const [erasing, setErasing] = useState(false)
+  const { doorProps, card } = useSyncCard()
 
   // The caller for `DELETE /api/account`, which phase 2 shipped without one.
   // Resolves true only on a real 200 — a 501 (no store on this deployment), a
@@ -72,7 +74,7 @@ export function ProfileAccount({ status, counts, clubName }) {
           <DeviceHandoff className="mytally__handoff" />
           <p className="mytally__pitchlede caps-exempt">
             Everything on this page already works, on this device. An account carries the
-            things below to your other screens — start a game on the phone at the
+            things below to your other devices — start a game on the phone at the
             park, pick it up on the iPad at home, right where you left off.
           </p>
           <ul className="mytally__claims">
@@ -83,11 +85,10 @@ export function ProfileAccount({ status, counts, clubName }) {
               </li>
             ))}
           </ul>
-          <SignInButton mode="modal">
-            <button type="button" className="mytally__cta">
-              Create account or sign in
-            </button>
-          </SignInButton>
+          <button type="button" className="btn btn--ink mytally__cta" {...doorProps}>
+            Sync this device
+          </button>
+          {card}
           <p className="mytally__fineprint caps-exempt">
             These never leave this device, by design:{' '}
             {NEVER_SYNCED.map((item) => item.label).join(', ')}. No public profile, no

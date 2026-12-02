@@ -1,6 +1,9 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { SignIn } from '@clerk/clerk-react'
-import { SYNCED_ITEMS } from '../../lib/account/syncClaims.js'
+import { useStamps } from '../../hooks/useStamps.js'
+import { countGamesInProgress } from '../../lib/account/localData.js'
+import { browserStorage } from '../../lib/account/preferencesStorage.js'
+import { SYNCED_ITEMS, holdsLine } from '../../lib/account/syncClaims.js'
 import { Button } from '../ui/control/Button.jsx'
 import { Cluster } from '../ui/layout/Cluster.jsx'
 import { Grid } from '../ui/layout/Grid.jsx'
@@ -9,7 +12,8 @@ import { useSyncCardState } from './syncCardState.js'
 
 // THE INLINE SYNC CARD (Direction A, build path (a)). Clerk's own <SignIn/>,
 // mounted in place inside a Tally card instead of Clerk's modal. Every sign-in
-// door (the header's "Sync", the Game Log pitch, the slate's third-game pitch)
+// door (the header's "Sync", the Game Log pitch, the slate's third-game pitch,
+// My Tally's panel)
 // opens THIS card where the door is; none of them overlays the page. Reached
 // only from Clerk-gated, lazily imported modules (AccountButton,
 // LogbookAccountGate, ContinueScoring), so @clerk/clerk-react stays out of the
@@ -34,6 +38,10 @@ function SyncCard({ onNotNow }) {
   const card = useRef(null)
   const form = useRef(null)
   const title = useId()
+  // The headline names what this device holds (counts only, read once at open).
+  const { all } = useStamps()
+  const [games] = useState(() => countGamesInProgress(browserStorage()))
+  const holds = holdsLine({ games, stamps: all.length })
   // Bring the card on screen (a header door opens it at the top of a page that
   // may be scrolled; scroll-margin-top in 04-site-bar.css clears the sticky bar),
   // then focus its first field as soon as Clerk has drawn one. A Google-only
@@ -58,8 +66,9 @@ function SyncCard({ onNotNow }) {
     <Grid ref={card} as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
       <Stack gap="snug">
         <h2 id={title} className="synccard__title">
-          Pick these up on any screen
+          {holds ? 'Take these to your other devices' : 'Keep your scorebook in step across devices'}
         </h2>
+        {holds && <p className="synccard__holds">{holds} on this device.</p>}
         <Cluster as="ul" gap="base" rowGap="tight" className="synccard__claims">
           {SYNCED_ITEMS.map((claim) => (
             <li key={claim.id}>{claim.label}</li>

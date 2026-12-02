@@ -49,15 +49,12 @@ function PreviewAction({ className, children }) {
   )
 }
 
-function LandingActions({ SignUpAction, SignInAction, compact = false }) {
+function LandingActions({ SignUpAction, compact = false }) {
   return (
     <div className={`logbooklanding__actions${compact ? ' logbooklanding__actions--compact' : ''}`}>
       <SignUpAction className="logbooklanding__cta logbooklanding__cta--primary">
-        Start your Game Log
+        Open your book on every device
       </SignUpAction>
-      <SignInAction className="logbooklanding__cta logbooklanding__cta--secondary">
-        I already have a book
-      </SignInAction>
     </div>
   )
 }
@@ -119,7 +116,7 @@ function DeviceScopeNote() {
   if (all.length === 0 || dismissed) return null
   return (
     <p className="logbooklanding__devicenote caps-exempt">
-      This book lives on this device. An account carries it to the others.
+      {all.length} {all.length === 1 ? 'stamp' : 'stamps'} in this book, on this device only.
       <IconButton onClick={dismiss} label="Dismiss this note">
         ✕
       </IconButton>
@@ -130,10 +127,7 @@ function DeviceScopeNote() {
 // Pure presentation on purpose. The Clerk-aware wrapper is dynamically
 // imported by LogbookPage, so an unconfigured deploy never downloads the
 // account SDK just to carry this page's markup and illustration.
-export function LogbookLanding({
-  SignUpAction = PreviewAction,
-  SignInAction = PreviewAction,
-}) {
+export function LogbookLanding({ SignUpAction = PreviewAction }) {
   return (
     <div className="screen logbooklanding">
       <SiteHeader />
@@ -147,7 +141,7 @@ export function LogbookLanding({
               baseball year one game at a time. Your Game Log comes with you.
             </p>
             <DeviceScopeNote />
-            <LandingActions SignUpAction={SignUpAction} SignInAction={SignInAction} />
+            <LandingActions SignUpAction={SignUpAction} />
             <p className="logbooklanding__fineprint caps-exempt">
               Free account. No public profile, leaderboard, or social feed — this
               book is yours.
@@ -210,11 +204,7 @@ export function LogbookLanding({
           <p className="caps-exempt">
             A stamp is minted once the game is final — the score on it never changes.
           </p>
-          <LandingActions
-            SignUpAction={SignUpAction}
-            SignInAction={SignInAction}
-            compact
-          />
+          <LandingActions SignUpAction={SignUpAction} compact />
         </section>
       </main>
       <ReportFooter />

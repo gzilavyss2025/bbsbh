@@ -422,6 +422,11 @@
   .mytally__fineprint {
     grid-column: 2;
   }
+
+  /* The inline Sync card opens under the button, across both columns. */
+  .mytally__pitch > .synccard {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

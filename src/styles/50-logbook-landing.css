@@ -85,8 +85,8 @@
   margin-top: var(--space-5);
 }
 
-/* The inline sync card (account/SyncCard.jsx) opens under both buttons, a full row. */
-/* layout-exempt: the landing's own button row; the card wraps under both buttons */
+/* The inline sync card (account/SyncCard.jsx) opens under the button, a full row. */
+/* layout-exempt: the landing's own button row; the card wraps under the button */
 .logbooklanding__actions {
   flex-wrap: wrap;
 }
@@ -113,11 +113,6 @@
   background: var(--accent-primary);
   color: var(--text-on-ink);
   box-shadow: var(--shadow-card);
-}
-
-.logbooklanding__cta--secondary {
-  background: transparent;
-  color: var(--accent-primary);
 }
 
 .logbooklanding__cta:active {

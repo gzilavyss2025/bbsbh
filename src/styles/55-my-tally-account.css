@@ -188,19 +188,9 @@
   color: var(--text-caption);
 }
 
+/* The Sync door: .btn supplies the skin, size and focus ring. */
 .mytally__cta {
   width: 100%;
-  min-height: var(--tap-min);
-  padding: var(--space-2) var(--space-5);
-  border: var(--bw-rule) solid var(--accent-primary);
-  border-radius: var(--radius-sm);
-  background: var(--accent-primary);
-  color: var(--text-on-ink);
-  font-family: var(--font-display);
-  font-size: var(--fs-body);
-  font-weight: var(--w-bold);
-  letter-spacing: var(--ls-caps);
-  cursor: pointer;
 }
 
 .mytally__fineprint {
