@@ -12,7 +12,7 @@ test('the signed-out Game Log explains the feature and its path into the book', 
   ).toBeVisible()
   await expect(page.locator('.logbooklanding__book')).toBeVisible()
   await expect(page.locator('.logbooklanding__steps li')).toHaveCount(3)
-  await expect(page.getByRole('button', { name: 'Sync your Game Log' })).toHaveCount(2)
+  await expect(page.getByRole('button', { name: 'Open your book on every device' })).toHaveCount(2)
 
   // A visitor is seeing an explanation, never a flash of their local stamps.
   await expect(page.locator('.logbook__grid')).toHaveCount(0)

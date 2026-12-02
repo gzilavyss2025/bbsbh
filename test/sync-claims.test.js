@@ -113,8 +113,8 @@ test('claims group by channel — one channel may back more than one claim', () 
 })
 
 test('holdsLine names what this device holds, in the ledger\'s own words, and nothing when empty', () => {
-  assert.equal(holdsLine({ games: 3, stamps: 0 }), '3 games in progress')
-  assert.equal(holdsLine({ games: 1, stamps: 2 }), '1 game in progress and 2 stamps')
+  assert.equal(holdsLine({ games: 3, stamps: 0 }), '3 games in your pencil')
+  assert.equal(holdsLine({ games: 1, stamps: 2 }), '1 game in your pencil and 2 stamps')
   assert.equal(holdsLine({ games: 0, stamps: 1 }), '1 stamp')
   assert.equal(holdsLine({ games: 0, stamps: 0 }), '')
 })

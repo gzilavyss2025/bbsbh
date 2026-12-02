@@ -12,7 +12,8 @@ import { useSyncCardState } from './syncCardState.js'
 
 // THE INLINE SYNC CARD (Direction A, build path (a)). Clerk's own <SignIn/>,
 // mounted in place inside a Tally card instead of Clerk's modal. Every sign-in
-// door (the header's "Sync", the Game Log pitch, the slate's third-game pitch)
+// door (the header's "Sync", the Game Log pitch, the slate's third-game pitch,
+// My Tally's panel)
 // opens THIS card where the door is; none of them overlays the page. Reached
 // only from Clerk-gated, lazily imported modules (AccountButton,
 // LogbookAccountGate, ContinueScoring), so @clerk/clerk-react stays out of the
@@ -65,7 +66,7 @@ function SyncCard({ onNotNow }) {
     <Grid ref={card} as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
       <Stack gap="snug">
         <h2 id={title} className="synccard__title">
-          {holds ? 'Take these to your other devices' : 'Keep your scorebook in step across devices.'}
+          {holds ? 'Take these to your other devices' : 'Keep your scorebook in step across devices'}
         </h2>
         {holds && <p className="synccard__holds">{holds} on this device.</p>}
         <Cluster as="ul" gap="base" rowGap="tight" className="synccard__claims">

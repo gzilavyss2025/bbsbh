@@ -2,7 +2,6 @@ import '../../styles/50-logbook-landing.css'
 import { SiteHeader } from '../chrome/SiteHeader.jsx'
 import { ReportFooter } from '../chrome/ReportFooter.jsx'
 import { usePromptDismiss } from '../../hooks/preferences/usePromptDismiss.js'
-import { holdsLine } from '../../lib/account/syncClaims.js'
 import { useStamps } from '../../hooks/useStamps.js'
 import { IconButton } from '../ui/control/IconButton.jsx'
 
@@ -54,7 +53,7 @@ function LandingActions({ SignUpAction, compact = false }) {
   return (
     <div className={`logbooklanding__actions${compact ? ' logbooklanding__actions--compact' : ''}`}>
       <SignUpAction className="logbooklanding__cta logbooklanding__cta--primary">
-        Sync your Game Log
+        Open your book on every device
       </SignUpAction>
     </div>
   )
@@ -117,7 +116,7 @@ function DeviceScopeNote() {
   if (all.length === 0 || dismissed) return null
   return (
     <p className="logbooklanding__devicenote caps-exempt">
-      {holdsLine({ stamps: all.length })} on this device. Sync to keep {all.length === 1 ? 'it' : 'them'} on your other devices.
+      {all.length} {all.length === 1 ? 'stamp' : 'stamps'} in this book, on this device only.
       <IconButton onClick={dismiss} label="Dismiss this note">
         ✕
       </IconButton>

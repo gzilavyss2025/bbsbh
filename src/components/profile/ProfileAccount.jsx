@@ -86,7 +86,7 @@ export function ProfileAccount({ status, counts, clubName }) {
             ))}
           </ul>
           <button type="button" className="btn btn--ink mytally__cta" {...doorProps}>
-            Sync
+            Sync this device
           </button>
           {card}
           <p className="mytally__fineprint caps-exempt">

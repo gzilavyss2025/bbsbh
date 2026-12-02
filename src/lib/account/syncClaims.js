@@ -82,13 +82,14 @@ export function claimsForChannel(channel) {
   return SYNCED_ITEMS.filter((item) => item.channel === channel)
 }
 
-// What THIS device holds, in the ledger's words ("games in progress" is the
-// `continuation` claim, "stamps" the `stamps` claim). Counts only, never a
+// What THIS device holds ("games in your pencil", as My Tally's ledger says it:
+// a reveal mark, finished or not, so never "in progress"; "stamps" is the
+// `stamps` claim). Counts only, never a
 // score. '' when the device holds nothing, so a pitch can fall back.
 export function holdsLine({ games = 0, stamps = 0 }) {
   const n = (count, one, many) => `${count} ${count === 1 ? one : many}`
   const parts = []
-  if (games > 0) parts.push(`${n(games, 'game', 'games')} in progress`)
+  if (games > 0) parts.push(`${n(games, 'game', 'games')} in your pencil`)
   if (stamps > 0) parts.push(n(stamps, 'stamp', 'stamps'))
   return parts.join(' and ')
 }

@@ -5,7 +5,7 @@ import { Loader } from '../ui/Loader.jsx'
 import { LogbookLanding } from './LogbookLanding.jsx'
 import { useSyncCard } from './SyncCard.jsx'
 
-// Both landing buttons open the same inline card under the actions (Clerk's
+// The landing button opens the inline card under the actions (Clerk's
 // <SignIn withSignUp/> makes the account on first sign-in, so there is one flow).
 // The landing has no one-shot prompt of its own to dismiss: its device note
 // keeps its own ✕, so "Not now" only closes the card.
