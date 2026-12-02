@@ -85,6 +85,16 @@
   margin-top: var(--space-5);
 }
 
+/* The inline sync card (account/SyncCard.jsx) opens under both buttons, a full row. */
+/* layout-exempt: the landing's own button row; the card wraps under both buttons */
+.logbooklanding__actions {
+  flex-wrap: wrap;
+}
+.logbooklanding__actions > .synccard {
+  flex: 1 1 100%;
+  order: 1;
+}
+
 .logbooklanding__cta {
   min-height: var(--tap-min);
   padding: var(--space-2) var(--space-5);

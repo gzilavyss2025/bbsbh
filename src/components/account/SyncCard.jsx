@@ -1,10 +1,11 @@
-import { useEffect, useId, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { SignIn } from '@clerk/clerk-react'
 import { SYNCED_ITEMS } from '../../lib/account/syncClaims.js'
 import { Button } from '../ui/control/Button.jsx'
 import { Cluster } from '../ui/layout/Cluster.jsx'
 import { Grid } from '../ui/layout/Grid.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
+import { useSyncCardState } from './syncCardState.js'
 
 // THE INLINE SYNC CARD (Direction A, build path (a)). Clerk's own <SignIn/>,
 // mounted in place inside a Tally card instead of Clerk's modal. Every sign-in
@@ -19,55 +20,29 @@ import { Stack } from '../ui/layout/Stack.jsx'
 // trip behaves as it did. `withSignUp` lets one flow create the account.
 // Everything Clerk draws is dressed by the ONE object in lib/clerkAppearance.js.
 //
-// One card is open at a time, page-wide: the store holds the id of the door
-// that opened it, and only that door's hook returns the card to render.
-let openId = null
-const listeners = new Set()
-const subscribe = (fn) => {
-  listeners.add(fn)
-  return () => listeners.delete(fn)
-}
-function setOpenId(id) {
-  openId = id
-  listeners.forEach((fn) => fn())
-}
-
-// `onNotNow` is the host's own one-shot dismissal (usePromptDismiss, so the
-// prompt it sits in stays gone). Every way to close the card runs it: the
-// "Not now" button and a second tap on the door. Closing returns focus to the
-// door.
+// The door's state (one card open at a time, collapse vs "Not now") lives in
+// syncCardState.js. `onNotNow` is the host's own one-shot dismissal
+// (usePromptDismiss, so the prompt it sits in stays gone). Only the "Not now"
+// button runs it. A second tap on the door only collapses the card and returns
+// focus to the door. Opening another door swaps the card without either.
 export function useSyncCard(onNotNow) {
-  const id = useId()
-  const door = useRef(null)
-  const open = useSyncExternalStore(subscribe, () => openId === id)
-  useEffect(() => () => {
-    if (openId === id) setOpenId(null)
-  }, [id])
-  const close = () => {
-    onNotNow?.()
-    setOpenId(null)
-    door.current?.focus()
-  }
-  return {
-    open,
-    doorProps: {
-      ref: door,
-      'aria-expanded': open,
-      onClick: open ? close : () => setOpenId(id),
-    },
-    card: open ? <SyncCard onNotNow={close} /> : null,
-  }
+  const { open, notNow, doorProps } = useSyncCardState(onNotNow)
+  return { open, doorProps, card: open ? <SyncCard onNotNow={notNow} /> : null }
 }
 
 function SyncCard({ onNotNow }) {
+  const card = useRef(null)
   const form = useRef(null)
   const title = useId()
-  // Clerk draws its form after this card mounts: focus the first field the
-  // moment it exists.
+  // Bring the card on screen (a header door opens it at the top of a page that
+  // may be scrolled; scroll-margin-top in 04-site-bar.css clears the sticky bar),
+  // then focus its first field as soon as Clerk has drawn one. A Google-only
+  // form has no text field: its first button takes focus instead.
   useEffect(() => {
+    card.current.scrollIntoView({ block: 'nearest' })
     const el = form.current
     const focusFirst = () => {
-      const field = el.querySelector('input:not([type="hidden"])')
+      const field = el.querySelector('input:not([type="hidden"])') ?? el.querySelector('button')
       field?.focus()
       return Boolean(field)
     }
@@ -80,7 +55,7 @@ function SyncCard({ onNotNow }) {
   // you were.
   const here = window.location.href
   return (
-    <Grid as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
+    <Grid ref={card} as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
       <Stack gap="snug">
         <h2 id={title} className="synccard__title">
           Pick these up on any screen

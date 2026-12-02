@@ -192,9 +192,16 @@
    footer are flattened into Tally's card. The class names come from
    lib/clerkAppearance.js; every rule is scoped to .synccard, so the profile's
    and the account menu's use of the same classes is untouched. */
+/* The header's slot (AccountButton.jsx) is the one host that spaces the card
+   itself; the pitch's host is a Stack and the landing's a flex gap. */
+.synccard-slot {
+  padding-block: var(--space-3);
+}
 .synccard {
-  margin-block: var(--space-3);
   padding: var(--space-4);
+  /* Opened at the top of a scrolled page, the card scrolls into view under the
+     sticky slate bar, not behind it. */
+  scroll-margin-top: var(--slate-bar-h);
   background: var(--surface-card);
   border: var(--bw-rule) solid var(--border-stamped);
   border-radius: var(--radius-md);
@@ -260,16 +267,6 @@
   font-size: var(--fs-ui) !important;
   color: var(--text-caption) !important;
 }
-/* On the Game Log landing the card drops under both buttons, full row. */
-/* layout-exempt: the landing's own button row (a Cluster cannot own it from here); the card wraps under both buttons */
-.logbooklanding__actions {
-  flex-wrap: wrap;
-}
-.logbooklanding__actions > .synccard {
-  flex: 1 1 100%;
-  order: 1;
-}
-
 /* "In progress" — the signed-in slate list of recently-scored games
    (ContinueScoring.jsx). This is a compact utility strip, not a feature card:
    a ruled band, one short heading and dense one-line resume targets. */

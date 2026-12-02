@@ -64,8 +64,10 @@
 }
 
 /* A SiteHeader's .sitebar already clears the notch, so a topbar right below
-   it shouldn't stack a second safe-area inset on top of it. */
-.sitebar + .topbar {
+   it shouldn't stack a second safe-area inset on top of it. An open sync card's
+   slot (AccountButton.jsx) sits between the two and must not undo that. */
+.sitebar + .topbar,
+.sitebar + .synccard-slot + .topbar {
   padding-top: var(--space-2h);
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react'
 import { isClerkEnabled } from '../../lib/clerkConfig.js'
@@ -53,8 +53,14 @@ function StampIcon() {
 // it; the slot is removed again when the card closes.
 function SyncDoor() {
   const { open, doorProps, card } = useSyncCard()
-  const [slot] = useState(() => document.createElement('div'))
-  useEffect(() => {
+  const [slot] = useState(() => {
+    const el = document.createElement('div')
+    el.className = 'synccard-slot'
+    return el
+  })
+  // A layout effect, so the slot is on the page before the card's own effects
+  // (scroll, focus) run.
+  useLayoutEffect(() => {
     const bar = open && doorProps.ref.current?.closest('.sitebar, .slatemast__bar')
     if (!bar) return undefined
     bar.after(slot)
@@ -62,7 +68,12 @@ function SyncDoor() {
   }, [open, doorProps.ref, slot])
   return (
     <>
-      <button type="button" className="btn btn--ghost account__signin" {...doorProps}>
+      <button
+        type="button"
+        className="btn btn--ghost account__signin"
+        aria-label="Sign in to sync across devices"
+        {...doorProps}
+      >
         Sync
       </button>
       {card && createPortal(card, slot)}

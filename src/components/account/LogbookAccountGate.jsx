@@ -2,16 +2,15 @@ import { useUser } from '@clerk/clerk-react'
 import { SiteHeader } from '../chrome/SiteHeader.jsx'
 import { ReportFooter } from '../chrome/ReportFooter.jsx'
 import { Loader } from '../ui/Loader.jsx'
-import { usePromptDismiss } from '../../hooks/preferences/usePromptDismiss.js'
 import { LogbookLanding } from './LogbookLanding.jsx'
 import { useSyncCard } from './SyncCard.jsx'
 
 // Both landing buttons open the same inline card under the actions (Clerk's
 // <SignIn withSignUp/> makes the account on first sign-in, so there is one flow).
-// "Not now" marks the landing's one-shot device note seen.
+// The landing has no one-shot prompt of its own to dismiss: its device note
+// keeps its own ✕, so "Not now" only closes the card.
 function SyncAction({ className, children }) {
-  const [, seen] = usePromptDismiss('first-stamp')
-  const { doorProps, card } = useSyncCard(seen)
+  const { doorProps, card } = useSyncCard()
   return (
     <>
       <button type="button" className={className} {...doorProps}>

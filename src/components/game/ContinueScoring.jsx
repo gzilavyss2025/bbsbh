@@ -8,6 +8,7 @@ import { humanDate } from '../../lib/dates.js'
 import { countGamesInProgress } from '../../lib/account/localData.js'
 import { browserStorage } from '../../lib/account/preferencesStorage.js'
 import { IconButton } from '../ui/control/IconButton.jsx'
+import { Stack } from '../ui/layout/Stack.jsx'
 import { useSyncCard } from '../account/SyncCard.jsx'
 
 // How many games in progress on THIS device earns the signed-out pitch below
@@ -97,7 +98,7 @@ export function ContinueScoring() {
 
   if (!isLoaded || pitchDismissed || gameCount < THIRD_GAME_THRESHOLD) return null
   return (
-    <>
+    <Stack>
       <section className="continuebar continuebar--pitch" aria-label="Sync your games">
         <p className="continuebar__pitchline caps-exempt">
           Keep games in progress on your other devices.
@@ -112,7 +113,7 @@ export function ContinueScoring() {
         </div>
       </section>
       {card}
-    </>
+    </Stack>
   )
 }
 
