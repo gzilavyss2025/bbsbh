@@ -41,3 +41,11 @@ export function tierLine(rows, key) {
   const r = key && rows.find((x) => x.key === key)
   return r ? `${r.label} ${r.value} is ${r.tier.name} level on its own.` : null
 }
+
+// The bio the page hands its hero and every section. MLB's `currentTeam` never
+// empties, so an unsigned free agent or a retired player still points at his last
+// club; when the roster status says he is on none (lib/person/rosterStatus.js), he
+// has no club and no number here (Gary, 2026-12-02: History said "Here now" on it).
+export function rosteredBio(bio, status) {
+  return status && bio ? { ...bio, team: null, number: '' } : bio
+}

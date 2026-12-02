@@ -1,3 +1,4 @@
+import { rosteredBio } from './heroData.js'
 import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { loadPlayerCore } from '../../../api/player/core.js'
@@ -141,7 +142,7 @@ function PlayerNextBody({ id, asOf, sportId, tab }) {
                     <Slot
                       key={i.key}
                       inst={i}
-                      bio={core.data.bio}
+                      bio={rosteredBio(core.data.bio, core.data.rosterStatus)}
                       asOf={asOf}
                       season={core.data.season}
                       onEmpty={markEmpty}
