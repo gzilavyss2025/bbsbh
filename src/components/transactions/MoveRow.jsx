@@ -232,8 +232,8 @@ function Face({ slot }) {
 // just seen landed at the top of a very long page with four sections between
 // them and it. Right tab, wrong place on it.
 //
-// `compact` is the WIRE RAIL's row (WireRail.jsx): the same story with the
-// photo rail dropped and the leading banner moved up beside the club. It is a
+// `compact` (no caller today; WireRail draws the full row) was the wire rail's row:
+// the same story with the photo rail dropped and the leading banner moved up beside the club. It is a
 // width decision, not a taste one — the rail is 288px, and a 33px face column
 // plus its gap leaves about 220px for a sentence that runs to 104 characters.
 // The photo is what gives way because it is the only part carrying nothing the

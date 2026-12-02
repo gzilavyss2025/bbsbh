@@ -2,6 +2,7 @@ import { fetchLeagueMoves, windowDaysFor } from '../../api/transactions/leagueFe
 import { shiftDays } from '../../lib/time/standingsDates.js'
 import { useAsync } from '../../hooks/useAsync.js'
 import { MoveItems, flattenDays, takeStories } from '../transactions/MoveRow.jsx'
+import { LedgerCard } from '../transactions/LedgerCard.jsx'
 import { LongAtBats } from './LongAtBats.jsx'
 import { RecordDoors, SeasonRecord } from './SeasonRecord.jsx'
 import { WinterCalendar } from './WinterCalendar.jsx'
@@ -179,28 +180,23 @@ export function OffseasonLead({ endDate, sportId, winter, children }) {
       {days?.some((d) => d.stories?.length) ? (
         <>
           {/* The ledger card: its moves, and the door as its footer bar. */}
-          <div className="oseason__ledger">
-            {clubs.length > 0 && <ClubStrip className="oseason__clubs" clubs={clubs} value={teamId} onPick={pickClub} />}
-            {/* One ledger line per move: faces, the sentence, the club. */}
-            <ul className="oseason__list" ref={listRef} style={cap ? { maxHeight: cap, overflowY: 'auto' } : undefined}>
-              {total > 0 ? (
-                <MoveItems items={shown} marks />
-              ) : (
-                // Still reaching back for this club's moves: say so, not "none".
-                !error && (loading || pages < reachCap)
-                  ? <li className="oseason__none" aria-busy="true">Looking further back…</li>
-                  : <li className="oseason__none">{`No moves for this club in the last ${span * pages} days.`}</li>
-              )}
-            </ul>
-            <button
-              type="button"
-              className="door door--boxed door--bar oseason__door"
-              onClick={showMore}
-              disabled={loading}
-            >
-              {loading ? 'Reading the wire…' : `${STEP} more`}
-            </button>
-          </div>
+          <LedgerCard
+            strip={clubs.length > 0 && <ClubStrip className="oseason__clubs" clubs={clubs} value={teamId} onPick={pickClub} />}
+            listRef={listRef}
+            listStyle={cap ? { maxHeight: cap, overflowY: 'auto' } : undefined}
+            more={loading ? 'Reading the wire…' : `${STEP} more`}
+            onMore={showMore}
+            busy={loading}
+          >
+            {total > 0 ? (
+              <MoveItems items={shown} marks />
+            ) : (
+              // Still reaching back for this club's moves: say so, not "none".
+              !error && (loading || pages < reachCap)
+                ? <li className="oseason__none" aria-busy="true">Looking further back…</li>
+                : <li className="oseason__none">{`No moves for this club in the last ${span * pages} days.`}</li>
+            )}
+          </LedgerCard>
         </>
       ) : loading ? (
         <p className="oseason__loading" role="status">Reading the wire…</p>

@@ -125,6 +125,7 @@ function PlayerHoverCardBody({ data, detail }) {
             name={data.fullName}
             teamId={data.team?.id ?? null}
             fallbackTeamId={data.team?.parentOrgId ?? null}
+            onDark
           />
         </span>
         <div className="phcard__id">

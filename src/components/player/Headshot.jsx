@@ -36,6 +36,9 @@ import { useHeadshotStep, useImgReady } from '../../hooks/images/useHeadshotStep
 // monogram fallback, whose graphite letter needs the light inset chip for
 // contrast.
 //
+// `onDark` (optional) is for a photo slot on a dark card: a logo tile there keeps
+// its light chip, not the club's wash, which went navy on navy (teamLogoTileColor).
+//
 // `tint` (optional, default true) turns that wash off for a card that wants the
 // bare cutout on its own paper (the stamped due-up card).
 //
@@ -64,6 +67,7 @@ export function Headshot({
   onFallback,
   hideFallback = false,
   tint = true,
+  onDark = false,
 }) {
   // Ordered photo-source URLs for this person; each gets two tries, then the
   // chain falls through to logo/monogram below. The rung
@@ -110,7 +114,7 @@ export function Headshot({
   const photoShown = Boolean(photoUrl) && photoReady.pending === undefined
   const showLogo = Boolean(underlayUrl) && !photoShown
   // The logo's own ground: the brand wash, or a club's dark where the wash hides its mark.
-  const logoBg = teamLogoTileColor(logoTeamId)
+  const logoBg = teamLogoTileColor(logoTeamId, { wash: !onDark })
 
   // Optional: lets a caller react to "no real photo" — e.g. moving a detail
   // normally anchored to the photo (a position tag) into plain text instead

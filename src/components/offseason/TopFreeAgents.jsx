@@ -50,7 +50,7 @@ export function TopFreeAgents({ season }) {
             <div className="phcard__band sectionhead--band">
               <ActionWash personId={r.id} />
               <span className="phcard__photo">
-                <Headshot personId={r.id} name={r.name} teamId={r.teamId} />
+                <Headshot personId={r.id} name={r.name} teamId={r.teamId} onDark />
               </span>
               <div className="phcard__id">
                 <PlayerLink id={r.id} className="ofa__name" ariaLabel={r.name}>

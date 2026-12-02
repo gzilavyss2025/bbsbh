@@ -13,9 +13,8 @@ split. `GameSelect` picks at `WIDE_QUERY`.
   detents (rail / half / full) that puts the wire under a thumb (ADR-0061).
 - Either way the games keep the fold: the in-flow card these replaced ran 658px of a 900px
   window and pushed every game card below it.
-- **`MoveRow` draws a move for both**, so the two can't drift. The rail asks for its
-  `compact` variant (no photo rail, banner up in the kicker — 288px will not hold a face
-  column and a readable sentence).
+- **`MoveRow` draws a move for both**, so the two can't drift. Both draw the full row
+  (`MoveItems … marks`); `MoveRow`'s `compact` variant has no caller now.
 - **The rail fits itself to the games column** and puts the rest behind one control, so the
   wire fills the page and never lengthens it. A three-day window runs 41-65 stories against
   a games column of ~1,900px.
@@ -40,10 +39,11 @@ split. `GameSelect` picks at `WIDE_QUERY`.
 ## The club surfaces reuse the primitives, never the layout
 
 `MoveRow` is where the tone maps, the dateline and the cutline renderer live for every
-surface, wire and club alike. A club's rows carry no dateline of their own,
-and the club ledger page (`screens/team/TeamTransactionsPage.jsx`) groups by day around it,
-which took 950 of 3,199 repeated datelines off the club surfaces — 29.7% of cards restated
-the date of the card before them. The wire's club chip goes to that page.
+surface, wire and club alike. **The home page's ledger card is the standard** (Gary, 2026-12-02): `LedgerCard.jsx` is its
+shell (optional club strip, the list, a footer-bar door). The home ledger (`OffseasonLead.jsx`)
+and the club ledger page (`screens/team/TeamTransactionsPage.jsx`) both draw it; each keeps its
+own paging (date windows vs the club's cursor). The club page draws no strip and trims the
+club from its rows (`MoveItems`' `teamId`). The wire's club chip goes to that page.
 
 ## The wire standard lives in `MoveItems`
 
