@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { rosteredBio } from '../src/screens/player/next/heroData.js'
+import { rosteredBio } from '../src/lib/person/rosterStatus.js'
 
 // MLB's currentTeam never empties: an unsigned free agent still points at his old
 // club (Arozarena -> Mariners, 2026-12-02), so History said "Here now" on it.

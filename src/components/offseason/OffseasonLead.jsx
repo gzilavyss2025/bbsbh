@@ -176,10 +176,9 @@ export function OffseasonLead({ endDate, sportId, winter, children }) {
       {/* The wire renders nothing at all while its fetch is in flight and on a
           failure — the same silence the rail keeps. On the offseason page that
           silence would leave the reader looking at a bare heading, so the lead
-          says which of the two it is rather than showing an empty ledger. */}
+          says which of the two it is rather than showing an empty ledger. The
+          ledger card holds its moves, and the door as its footer bar. */}
       {days?.some((d) => d.stories?.length) ? (
-        <>
-          {/* The ledger card: its moves, and the door as its footer bar. */}
           <LedgerCard
             strip={clubs.length > 0 && <ClubStrip className="oseason__clubs" clubs={clubs} value={teamId} onPick={pickClub} />}
             listRef={listRef}
@@ -197,7 +196,6 @@ export function OffseasonLead({ endDate, sportId, winter, children }) {
                 : <li className="oseason__none">{`No moves for this club in the last ${span * pages} days.`}</li>
             )}
           </LedgerCard>
-        </>
       ) : loading ? (
         <p className="oseason__loading" role="status">Reading the wire…</p>
       ) : (

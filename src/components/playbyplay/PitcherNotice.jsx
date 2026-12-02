@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { headshotSources, isMlbTeamId, teamClubName, teamLogoUrl, teamTileLogoUrl, teamLogoTileColor } from '../../lib/teams.js'
+import { headshotSources, isMlbTeamId, teamClubName, teamTileLogoUrl, teamLogoTileColor } from '../../lib/teams.js'
 import { HEADSHOT_CROSS_ORIGIN } from '../../lib/headshot/retry.js'
 import { logHeadshotEvent } from '../../lib/headshot/log.js'
 import { useHeadshotStep, useImgReady } from '../../hooks/images/useHeadshotStep.js'
@@ -90,7 +90,7 @@ export function PitcherPhoto({ personId, name, teamId = null, bare = false, larg
   const { url, onError: onPhotoError } = useHeadshotStep(identityKey, sources, stepInfo)
   // The logo is the base layer from the first paint; the photo replaces it once
   // loaded (same rule as Headshot.jsx).
-  const underlayUrl = teamId && !logoFailed && !bare ? (teamTileLogoUrl(teamId) ?? teamLogoUrl(teamId)) : null
+  const underlayUrl = teamId && !logoFailed && !bare ? teamTileLogoUrl(teamId) : null
   const logoUrl = !url ? underlayUrl : null
   const monogram = (name ?? '').trim().charAt(0).toUpperCase() || '?' // caps-js-exempt
   // Issue #1446's trace: note every time a real face is NOT what's drawn.

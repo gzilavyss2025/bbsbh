@@ -137,31 +137,6 @@ body:has(.wirelab) {
     margin-top: var(--space-2);
   }
 
-  /* The RAIL's row (MoveRow's `compact`). Same spine, same kicker, same cutline
-     voice — the photo rail is what goes, because at 288px a 33px face column plus
-     its gap leaves about 220px for a sentence that runs to 104 characters. The
-     grid above exists only to seat those faces, so with them gone the row is a
-     plain block and the body takes the full width.
-
-     Everything else here is one step down in size, which is what a column a third
-     the ledger's width asks for. The cutline stays Lora: a narrower measure is a
-     reason to set prose smaller, never a reason to stop setting it as prose. */
-  .wire__row--compact {
-    display: block;
-    padding: var(--space-2) 0 var(--space-2) var(--space-2h);
-  }
-  .wire__row--compact .wire__kicker {
-    gap: var(--space-1h);
-  }
-  .wire__row--compact .wire__cutline {
-    font-size: var(--fs-compact);
-  }
-  /* The banner rides in the kicker here rather than over a headshot, so it needs
-     the kicker's own baseline rather than the face column's centring. */
-  .wire__row--compact .banner {
-    flex: 0 0 auto;
-  }
-
   /* auto-fit, not a fixed 2: the games column is 928 with a rail beside it and
      the full width without one, and it narrows as the window does. Asking for
      "as many cards as fit, none under 360" lets the grid drop to a single

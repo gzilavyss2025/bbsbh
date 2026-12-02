@@ -14,7 +14,7 @@ split. `GameSelect` picks at `WIDE_QUERY`.
 - Either way the games keep the fold: the in-flow card these replaced ran 658px of a 900px
   window and pushed every game card below it.
 - **`MoveRow` draws a move for both**, so the two can't drift. Both draw the full row
-  (`MoveItems … marks`); `MoveRow`'s `compact` variant has no caller now.
+  (`MoveItems … marks`).
 - **The rail fits itself to the games column** and puts the rest behind one control, so the
   wire fills the page and never lengthens it. A three-day window runs 41-65 stories against
   a games column of ~1,900px.

@@ -11,6 +11,7 @@
 
 import { fetchAllStarRosterIds, isProbableStarterToday } from '../person-fetch.js'
 import { lastPlayedSeason, pitcherRole } from '../person.js'
+import { rosteredBio } from '../../lib/person/rosterStatus.js'
 import { fetchTopProspects, prospectRankById, orgProspectRankById } from '../prospects/top100.js'
 import { currentSeasonFor, playerContext, yearByYearFor } from './context.js'
 
@@ -69,7 +70,7 @@ export async function loadPlayerCore(id, asOf) {
     : null
 
   return {
-    bio,
+    bio: rosteredBio(bio, rosterStatus),
     season,
     currentYear,
     asOf,

@@ -94,3 +94,11 @@ export function ageOn(birthDate, throughDate) {
   if (`${through[2]}-${through[3]}` < `${birth[2]}-${birth[3]}`) age -= 1
   return age >= 0 ? age : null
 }
+
+// The bio the player page hands its hero and every section (api/player/core.js). MLB's `currentTeam` never
+// empties, so an unsigned free agent or a retired player still points at his last
+// club; when the roster status says he is on none (lib/person/rosterStatus.js), he
+// has no club and no number here (Gary, 2026-12-02: History said "Here now" on it).
+export function rosteredBio(bio, status) {
+  return status && bio ? { ...bio, team: null, number: '' } : bio
+}

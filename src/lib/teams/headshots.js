@@ -3,6 +3,7 @@
 
 import { playerPhotosOff } from '../headshot/lockout.js'
 import { isMlbTeamId } from './names.js'
+import { teamLogoUrl } from '../teams.js'
 
 // Player headshots
 //
@@ -100,8 +101,8 @@ export function headshotSources(personId, { coach = false, mlb = false } = {}) {
 
 // The club mark for a tile that stands in for a player photo (the lockout,
 // ADR-0126): the CDN mark with its TM/(R) glyphs dropped and trimmed square, so it
-// centres (scripts/logos/gen-clean-logos.mjs). MLB clubs only; null for others,
-// whose callers take the plain teamLogoUrl.
+// centres (scripts/logos/gen-clean-logos.mjs). MLB clubs only; any other club takes
+// its plain mark.
 export function teamTileLogoUrl(teamId) {
-  return isMlbTeamId(teamId) ? `/data/logos/clean/${teamId}.svg` : null
+  return isMlbTeamId(teamId) ? `/data/logos/clean/${teamId}.svg` : teamLogoUrl(teamId)
 }

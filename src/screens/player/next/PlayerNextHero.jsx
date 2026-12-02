@@ -113,7 +113,7 @@ export function PlayerNextHero({ core }) {
         />
         <div className="pnext__who">
           {/* Gameday's lineup tag: the number in clay, the position beside it. */}
-          <p className="pnext__role">{!status && bio.number && <b>{bio.number}</b>}{(pos || role) && <i>{pos || role}</i>}</p>
+          <p className="pnext__role">{bio.number && <b>{bio.number}</b>}{(pos || role) && <i>{pos || role}</i>}</p>
           <h1 className="pnext__name">{bio.fullName}</h1>
           {(club || x?.rank || x?.orgRank) && (
             <p className="pnext__club">
