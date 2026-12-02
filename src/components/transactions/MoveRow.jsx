@@ -8,6 +8,7 @@ import { fetchNotableLists, isMajorMove } from '../../api/transactions/major.js'
 import { monthName } from '../../lib/time/months.js'
 import { isMlbTeamId, teamAbbr, teamPrimaryColor } from '../../lib/teams.js'
 import { Headshot } from '../player/Headshot.jsx'
+import { playerPhotosOff } from '../../lib/headshot/lockout.js'
 import { PlayerLink } from '../player/PlayerLink.jsx'
 import { TeamLink } from '../team/TeamLink.jsx'
 import { TeamLogo } from '../logo/TeamLogo.jsx'
@@ -268,6 +269,9 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
   const protect = story.typeLabel === 'Rule 5 protection'
   const tone = TYPE_TONE[story.type] ?? (protect ? 'add' : undefined)
   const abbr = teamAbbr({ id: story.teamId })
+  // No face column during the lockout (Gary, 2026-12-02): MLB faces are logo tiles
+  // then, so the column goes for everyone, its in/out banners with it.
+  const noFaces = compact || playerPhotosOff()
   const lead = compact ? story.rail?.[0] : null
   const markSize = marks ? 28 : 18
   const partnerId =
@@ -292,7 +296,7 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
       // contrast floor applies to it, and none of the row's copy sits on it.
       style={{ '--wire-club': teamPrimaryColor(story.teamId) || 'var(--graphite)' }}
     >
-      {!compact && !line && (
+      {!noFaces && !line && (
         <div className="wire__faces">
           {story.rail.slice(0, marks ? story.rail.length : FACES_PER_ROW).map((slot, i) => (
             <Face key={slot.playerId ?? i} slot={slot} />

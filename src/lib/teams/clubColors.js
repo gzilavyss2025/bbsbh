@@ -67,6 +67,15 @@ export function teamTintColor(teamId, alpha = 0.22) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
+// The ground behind a club's LOGO when it stands in for a photo (the lockout
+// tiles, ADR-0126). The brand wash, except where the wash and the mark are the
+// same light family and the mark vanishes: the Pirates' wash is their white
+// accent under a gold P, so their tile is their own black (Gary, 2026-12-02).
+const LOGO_TILE_GROUND = { 134: TEAM_COLOR_PAIRS[134]?.[0] }
+export function teamLogoTileColor(teamId) {
+  return LOGO_TILE_GROUND[teamId] ?? teamTintColor(teamId)
+}
+
 // `teamId`'s [primary, secondary] brand-color pair — an MLB club's own, or a
 // MiLB affiliate's through brandColors.js's chain (its own researched pair,
 // then its parent org's) — or null for a team with no known pair (an

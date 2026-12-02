@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { headshotSources, isMlbTeamId, teamLogoUrl, teamTintColor } from '../../lib/teams.js'
+import { headshotSources, isMlbTeamId, teamLogoUrl, teamTileLogoUrl, teamTintColor, teamLogoTileColor } from '../../lib/teams.js'
 import { HEADSHOT_CROSS_ORIGIN } from '../../lib/headshot/retry.js'
 import { logHeadshotEvent } from '../../lib/headshot/log.js'
 import { useHeadshotStep, useImgReady } from '../../hooks/images/useHeadshotStep.js'
@@ -100,7 +100,7 @@ export function Headshot({
   // is a transparent cutout, so the logo is dropped (not left underneath) when
   // the photo shows.
   // A caller with `hideFallback` draws its own logo, so it gets no underlay.
-  const logoCandidate = logoTeamId ? teamLogoUrl(logoTeamId) : null
+  const logoCandidate = logoTeamId ? (teamTileLogoUrl(logoTeamId) ?? teamLogoUrl(logoTeamId)) : null
   const underlayUrl = hideFallback ? null : logoCandidate
   // `logoUrl` keeps its old meaning for the callbacks and log below: the logo
   // is what's DRAWN because there is no photo.
@@ -109,6 +109,8 @@ export function Headshot({
   const logoReady = useImgReady(underlayUrl)
   const photoShown = Boolean(photoUrl) && photoReady.pending === undefined
   const showLogo = Boolean(underlayUrl) && !photoShown
+  // The logo's own ground: the brand wash, or a club's dark where the wash hides its mark.
+  const logoBg = teamLogoTileColor(logoTeamId)
 
   // Optional: lets a caller react to "no real photo" — e.g. moving a detail
   // normally anchored to the photo (a position tag) into plain text instead
@@ -143,7 +145,7 @@ export function Headshot({
   return (
     <span
       className={`shot ${showLogo ? 'shot--logo ' : ''}${className}`}
-      style={bg && tint ? { backgroundColor: bg } : undefined}
+      style={tint && (showLogo ? logoBg : bg) ? { backgroundColor: showLogo ? logoBg : bg } : undefined}
       aria-hidden="true"
     >
       {photoUrl && (
