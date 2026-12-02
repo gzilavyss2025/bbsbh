@@ -5,6 +5,7 @@ import {
   DEFAULT_BOOK_ID,
   adoptRemoteBooks,
   applyRemoteBooks,
+  bookCount,
   createBook as createBookRecord,
   genBookId,
   listBooks,
@@ -66,9 +67,24 @@ function ensureDefaultBook(map) {
   })
 }
 
+// "At least one live book" after EVERY change, not only on first load: a
+// signed-in merge can tombstone the last live book (the cloud copy marks the
+// default book removed on another device), and /logbook has no zero-books
+// state to land on (it crashed reading books[0].id, 2026-12-02). Acts only when
+// nothing is live, so a removed default stays removed while another book lives.
+// A tombstoned default cannot be re-created (createBook refuses an id that
+// exists), so it is revived in place, with a fresh `updatedAt` so the revival
+// wins the next last-write-wins merge instead of being tombstoned again.
+export function ensureLiveBook(map, now = Date.now()) {
+  if (bookCount(map) > 0) return map
+  const old = map?.[DEFAULT_BOOK_ID]
+  if (!old) return ensureDefaultBook(map || {})
+  return { ...map, [DEFAULT_BOOK_ID]: { ...old, state: 'on', updatedAt: Math.max(now, (old.updatedAt || 0) + 1) } }
+}
+
 function readBooksMigrated() {
   const current = store.read()
-  const next = ensureDefaultBook(current)
+  const next = ensureLiveBook(ensureDefaultBook(current))
   if (next !== current) store.write(next)
   return next
 }
@@ -116,7 +132,7 @@ export function useBooks() {
   // worked this way for its own reason (it must return the new id
   // synchronously); this is the same shape for every other mutation.
   const commit = useCallback((transform) => {
-    const next = transform(latest.current)
+    const next = ensureLiveBook(transform(latest.current))
     if (next !== latest.current) {
       latest.current = next
       store.write(next)
@@ -217,7 +233,7 @@ export function useBooks() {
       // The ref moves with the state, here and in every other setter, so the
       // next commit transforms what this device actually holds — including a
       // change that arrived from another tab.
-      const next = store.read()
+      const next = ensureLiveBook(store.read())
       latest.current = next
       setBooks(next)
     }
