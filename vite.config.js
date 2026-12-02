@@ -544,6 +544,9 @@ export default defineConfig({
           // be pure cost; the CacheFirst rule below keeps the ones actually
           // seen available offline.
           '**/data/logos/mono/*.svg',
+          // The lockout's TM-free tile marks (30 files, ~180 KB,
+          // scripts/logos/gen-clean-logos.mjs): same reasoning as the mono marks.
+          '**/data/logos/clean/*.svg',
           // The 1200x630 link-preview card. It is referenced ONLY by absolute
           // URL from index.html's og:image/twitter:image tags, i.e. by social
           // crawlers, which never run a service worker — and no app surface
@@ -677,7 +680,7 @@ export default defineConfig({
             // URL including that query string, so a corrected mark's changed
             // hash is a cache MISS (fresh network fetch) rather than waiting
             // on this rule's own 30-day expiry.
-            urlPattern: ({ url }) => /^\/data\/logos\/mono\/\d+\.svg$/.test(url.pathname),
+            urlPattern: ({ url }) => /^\/data\/logos\/(mono|clean)\/\d+\.svg$/.test(url.pathname),
             handler: 'CacheFirst',
             method: 'GET',
             options: {

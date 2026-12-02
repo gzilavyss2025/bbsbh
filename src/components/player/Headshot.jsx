@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef } from 'react'
-import { headshotSources, isMlbTeamId, teamLogoUrl, teamTintColor } from '../../lib/teams.js'
+import { headshotSources, isMlbTeamId, teamTileLogoUrl, teamTintColor, teamLogoTileColor } from '../../lib/teams.js'
 import { HEADSHOT_CROSS_ORIGIN } from '../../lib/headshot/retry.js'
 import { logHeadshotEvent } from '../../lib/headshot/log.js'
 import { useHeadshotStep, useImgReady } from '../../hooks/images/useHeadshotStep.js'
@@ -36,6 +36,12 @@ import { useHeadshotStep, useImgReady } from '../../hooks/images/useHeadshotStep
 // monogram fallback, whose graphite letter needs the light inset chip for
 // contrast.
 //
+// `onDark` (optional) is for a photo slot on a dark card: a logo tile there keeps
+// its light chip, not the club's wash, which went navy on navy (teamLogoTileColor).
+//
+// `logoUrl` (optional) is the mark to show with no photo when no club fits: a
+// free agent belongs to no club, so his card shows MLB's mark (Gary, 2026-12-02).
+//
 // `tint` (optional, default true) turns that wash off for a card that wants the
 // bare cutout on its own paper (the stamped due-up card).
 //
@@ -64,6 +70,8 @@ export function Headshot({
   onFallback,
   hideFallback = false,
   tint = true,
+  onDark = false,
+  logoUrl: ownLogo = null,
 }) {
   // Ordered photo-source URLs for this person; each gets two tries, then the
   // chain falls through to logo/monogram below. The rung
@@ -100,7 +108,8 @@ export function Headshot({
   // is a transparent cutout, so the logo is dropped (not left underneath) when
   // the photo shows.
   // A caller with `hideFallback` draws its own logo, so it gets no underlay.
-  const logoCandidate = logoTeamId ? teamLogoUrl(logoTeamId) : null
+  const logoCandidate =
+    ownLogo && logoStage === 'primary' ? ownLogo : logoTeamId ? teamTileLogoUrl(logoTeamId) : null
   const underlayUrl = hideFallback ? null : logoCandidate
   // `logoUrl` keeps its old meaning for the callbacks and log below: the logo
   // is what's DRAWN because there is no photo.
@@ -109,6 +118,8 @@ export function Headshot({
   const logoReady = useImgReady(underlayUrl)
   const photoShown = Boolean(photoUrl) && photoReady.pending === undefined
   const showLogo = Boolean(underlayUrl) && !photoShown
+  // The logo's own ground: the brand wash, or a club's dark where the wash hides its mark.
+  const ground = showLogo ? teamLogoTileColor(logoTeamId, { wash: !onDark }) : bg
 
   // Optional: lets a caller react to "no real photo" — e.g. moving a detail
   // normally anchored to the photo (a position tag) into plain text instead
@@ -143,7 +154,7 @@ export function Headshot({
   return (
     <span
       className={`shot ${showLogo ? 'shot--logo ' : ''}${className}`}
-      style={bg && tint ? { backgroundColor: bg } : undefined}
+      style={tint && ground ? { backgroundColor: ground } : undefined}
       aria-hidden="true"
     >
       {photoUrl && (

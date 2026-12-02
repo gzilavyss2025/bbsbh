@@ -179,7 +179,8 @@ test('E1 pilot: the club transactions page renders its empty line on EmptyState'
   assert.match(code, /import \{ EmptyState \} from '\.\.\/\.\.\/components\/ui\/state\/EmptyState\.jsx'/)
   assert.match(code, /<EmptyState className="txpage__empty">No roster moves posted for this club yet\.<\/EmptyState>/)
   assert.doesNotMatch(code, /className="hint txpage__empty"/, 'the bare .hint is gone')
-  assert.match(code, /\{days\.length === 0 \? \(/, 'the empty test stays in the caller')
+  // A club with more to load is not empty yet: its card keeps the retry bar (2026-12-02).
+  assert.match(code, /\{days\.length === 0 && !canGrow \? \(/, 'the empty test stays in the caller')
 })
 
 test('E1 pilot: .txpage__empty keeps only its margin, never a second frame', () => {

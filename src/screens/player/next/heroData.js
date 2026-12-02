@@ -41,3 +41,4 @@ export function tierLine(rows, key) {
   const r = key && rows.find((x) => x.key === key)
   return r ? `${r.label} ${r.value} is ${r.tier.name} level on its own.` : null
 }
+

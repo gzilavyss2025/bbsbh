@@ -54,7 +54,8 @@ test('a door keeps only placement, never dress, beside the shared rule', () => {
   // already draws. A colour or a border here would be the collapse coming
   // undone one declaration at a time, which is how it looked before #1161.
   const DRESS = ['color', 'background', 'border', 'border-radius', 'font-size', 'font-weight']
-  const cases = [['72-club-transactions.css', '.txpage__door']]
+  // The club page's pager is the home ledger's footer bar now (LedgerCard.jsx).
+  const cases = [['offseason/winter-home.css', '.oseason__door']]
   for (const [file, selector] of cases) {
     const body = ruleBody(read(file), selector)
     assert.ok(body, `${selector} should have a base rule`)

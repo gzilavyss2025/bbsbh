@@ -47,3 +47,17 @@ a deal or a different start date.
   appears, so the check would be a guess.
 - **Host our own copies of the photos.** This is the likeness use the league says it cannot
   license during a lockout.
+
+## Addendum (2026-12-02, Gary): day one of the lockout
+
+- The CDN did answer 200 with a silhouette: two different players' headshots came back with
+  the same ETag and size on the morning of Dec 2, last modified 05:03 UTC. The date switch was
+  the right call.
+- **Logo tiles.** A tile draws a cleaned copy of the club's mark (TM/® dropped, trimmed
+  square, `scripts/logos/gen-clean-logos.mjs`), whole rather than cropped. A hub override
+  (ADR-0050) still wins. The Pirates take their own black ground, since their white wash hid the
+  gold P (`teamLogoTileColor`). On a dark card (the free-agent and hover cards, `onDark`) the
+  tile keeps its light chip. An unsigned free agent's card shows MLB's mark.
+- **The transaction feed** draws no face column, and so no in/out banners, while photos are
+  off (`MoveRow`). The trade deadline page still shows tiles (#3223).
+

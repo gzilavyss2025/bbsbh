@@ -6,6 +6,7 @@ import { SectionHead } from '../ui/frame/SectionHead.jsx'
 import { Door } from '../ui/control/Door.jsx'
 import { Chips } from '../ui/control/Chips.jsx'
 import { PlayerLink } from '../player/PlayerLink.jsx'
+import { leagueLogoUrl } from '../../lib/teams.js'
 import { Headshot } from '../player/Headshot.jsx'
 import { actionPhotoUrl } from '../../lib/headshot/actionPhoto.js'
 import { HEADSHOT_CROSS_ORIGIN } from '../../lib/headshot/retry.js'
@@ -50,7 +51,8 @@ export function TopFreeAgents({ season }) {
             <div className="phcard__band sectionhead--band">
               <ActionWash personId={r.id} />
               <span className="phcard__photo">
-                <Headshot personId={r.id} name={r.name} teamId={r.teamId} />
+                {/* An unsigned player has no club: MLB's mark, not his old team's (Gary, 2026-12-02). */}
+                <Headshot personId={r.id} name={r.name} isMlb logoUrl={leagueLogoUrl()} onDark />
               </span>
               <div className="phcard__id">
                 <PlayerLink id={r.id} className="ofa__name" ariaLabel={r.name}>

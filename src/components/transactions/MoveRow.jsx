@@ -8,6 +8,7 @@ import { fetchNotableLists, isMajorMove } from '../../api/transactions/major.js'
 import { monthName } from '../../lib/time/months.js'
 import { isMlbTeamId, teamAbbr, teamPrimaryColor } from '../../lib/teams.js'
 import { Headshot } from '../player/Headshot.jsx'
+import { playerPhotosOff } from '../../lib/headshot/lockout.js'
 import { PlayerLink } from '../player/PlayerLink.jsx'
 import { TeamLink } from '../team/TeamLink.jsx'
 import { TeamLogo } from '../logo/TeamLogo.jsx'
@@ -231,19 +232,6 @@ function Face({ slot }) {
 // just seen landed at the top of a very long page with four sections between
 // them and it. Right tab, wrong place on it.
 //
-// `compact` is the WIRE RAIL's row (WireRail.jsx): the same story with the
-// photo rail dropped and the leading banner moved up beside the club. It is a
-// width decision, not a taste one — the rail is 288px, and a 33px face column
-// plus its gap leaves about 220px for a sentence that runs to 104 characters.
-// The photo is what gives way because it is the only part carrying nothing the
-// cutline does not already say: the cutline still bolds every name. The banner
-// moves rather than goes, because "did he come up or go down?" is the one thing
-// a reader wants before reading the sentence, and it survives in one chip.
-//
-// Only the FIRST banner rides along. A shuffle's second slot loses its chip and
-// keeps its type label — "Roster shuffle" beside one In chip reads correctly,
-// and two chips plus a mark plus an abbreviation plus a label do not fit 288px
-// without wrapping the kicker onto a second line.
 // `TeamLink`'s `tab` for the club chip. `transactions` is the club's own
 // roster-move ledger — but that page reads only the MLB-org nightly file
 // (`screens/team/data/loadTransactions.js`) and resolves empty for a farm
@@ -262,13 +250,15 @@ function clubTabFor(teamId) {
 // the moves this one replies to (ReplyQuote.jsx), drawn above its kicker;
 // `day` is the row's own date, which a same-day quote leaves off.
 // `factsStory` is the story with its club filled in, for the notes (MoveItems).
-export function MoveRow({ story, compact = false, marks = false, line = false, date = null, quotes = null, day = null, factsStory = story }) {
+export function MoveRow({ story, marks = false, line = false, date = null, quotes = null, day = null, factsStory = story }) {
   // A November selection is Rule 5 protection (combineMoves.js): it keeps its
   // label even on the winter ledger, which hides the others.
   const protect = story.typeLabel === 'Rule 5 protection'
   const tone = TYPE_TONE[story.type] ?? (protect ? 'add' : undefined)
   const abbr = teamAbbr({ id: story.teamId })
-  const lead = compact ? story.rail?.[0] : null
+  // No face column during the lockout (Gary, 2026-12-02): MLB faces are logo tiles
+  // then, so the column goes for everyone, its in/out banners with it.
+  const noFaces = playerPhotosOff()
   const markSize = marks ? 28 : 18
   const partnerId =
     marks && story.type === 'trade'
@@ -285,14 +275,14 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
   ) : null
   return (
     <li
-      className={`wire__row${compact ? ' wire__row--compact' : ''}${line ? ' wire__row--line' : ''}`}
+      className={`wire__row${line ? ' wire__row--line' : ''}`}
       id={moveAnchor(story.id)}
       data-move-row=""
       // The spine is the club's own colour, decorative and text-free — no
       // contrast floor applies to it, and none of the row's copy sits on it.
       style={{ '--wire-club': teamPrimaryColor(story.teamId) || 'var(--graphite)' }}
     >
-      {!compact && !line && (
+      {!noFaces && !line && (
         <div className="wire__faces">
           {story.rail.slice(0, marks ? story.rail.length : FACES_PER_ROW).map((slot, i) => (
             <Face key={slot.playerId ?? i} slot={slot} />
@@ -302,11 +292,6 @@ export function MoveRow({ story, compact = false, marks = false, line = false, d
       <div className="wire__body">
         <ReplyQuotes quotes={quotes} date={day} />
         <div className="wire__kicker">
-          {lead && (
-            <span className={`banner ${BANNER_TONE[lead.role] ?? 'banner--move'}`}>
-              {lead.banner}
-            </span>
-          )}
           <TeamLink
             id={story.teamId}
             tab={clubTabFor(story.teamId)}
@@ -373,8 +358,7 @@ function useIsMajor() {
 
 // The ordered run of datelines and stories, drawn identically on every surface.
 // The caller owns the <ul> — its ref, its clamp, its scrolling; only what goes
-// INSIDE it is shared, which is the whole point of this module. `compact` is
-// passed straight through to MoveRow; a dateline is the same either way.
+// INSIDE it is shared, which is the whole point of this module.
 //
 // THE WIRE STANDARD lives here, so every surface that draws moves gets it
 // (the player page's moves module is the one exception; it draws its own):
@@ -382,7 +366,7 @@ function useIsMajor() {
 // each, and every row carries its player notes (WireFacts.jsx).
 // Replies are found among the items drawn here, so every quote's original is on
 // the page to scroll to.
-export function MoveItems({ items, compact = false, marks = false, teamId = null }) {
+export function MoveItems({ items, marks = false, teamId = null }) {
   const isMajor = useIsMajor()
   // A club ledger's stories carry no club (`teamId`); the replies and the notes
   // both need it, so it is filled in once, here. The row itself still draws the
@@ -399,7 +383,7 @@ export function MoveItems({ items, compact = false, marks = false, teamId = null
         <span className="wire__rule" aria-hidden="true" />
       </li>
     ) : (
-      <MoveRow key={item.key} story={items[n].story} factsStory={item.story} compact={compact} marks={marks} line={isMajor ? !isMajor(item.story) : false} date={item.date} quotes={replies[item.story.id]} day={item.date} />
+      <MoveRow key={item.key} story={items[n].story} factsStory={item.story} marks={marks} line={isMajor ? !isMajor(item.story) : false} date={item.date} quotes={replies[item.story.id]} day={item.date} />
     ),
   )
 }

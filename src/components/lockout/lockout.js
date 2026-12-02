@@ -6,11 +6,11 @@ import { daysBetween } from '../../lib/time/seasonPhase.js'
 export const LOCKOUT = {
   cbaExpires: '2026-12-01',
   // true once a lockout is announced; the headline then says "Lockout".
-  lockedOut: false,
-  // Gary's headline for the photo (2026-11-30); null falls back to the CBA countdown.
-  headline: 'Lockout looms',
+  lockedOut: true, // began 12:01 a.m. ET Dec 2, 2026
+  // Gary's headline for the photo; null counts the days (Gary, 2026-12-02: "Lockout · Day N").
+  headline: null,
   // One plain line Gary supplies; null shows no status line.
-  status: null,
+  status: 'Locked out since Dec. 2 over a salary cap. MLB signings and trades frozen; no talks set.',
   // The 2021-22 lockout, Dec 2, 2021 to Mar 10, 2022.
   lastLockoutDays: 99,
   lastLockoutEnded: '2022-03-10',

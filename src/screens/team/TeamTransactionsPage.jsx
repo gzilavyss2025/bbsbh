@@ -7,12 +7,12 @@ import { useAsync } from '../../hooks/useAsync.js'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 import { loadMoreTeamTransactions } from '../../api/transactions/team.js'
 import { MoveItems, flattenDays } from '../../components/transactions/MoveRow.jsx'
+import { LedgerCard } from '../../components/transactions/LedgerCard.jsx'
 import { SiteHeader } from '../../components/chrome/SiteHeader.jsx'
 import { BackBtn } from '../../components/chrome/BackBtn.jsx'
 import { AsyncGate } from '../../components/ui/AsyncGate.jsx'
 import { ReportFooter } from '../../components/chrome/ReportFooter.jsx'
 import { TeamLogo } from '../../components/logo/TeamLogo.jsx'
-import { Door } from '../../components/ui/control/Door.jsx'
 import { EmptyState } from '../../components/ui/state/EmptyState.jsx'
 import { loadTransactions } from './data/loadTransactions.js'
 
@@ -156,26 +156,22 @@ function ClubLedger({ team, asOf, first, onBack }) {
         </h1>
       </header>
 
-      {days.length === 0 ? (
+      {days.length === 0 && !canGrow ? (
         <EmptyState className="txpage__empty">No roster moves posted for this club yet.</EmptyState>
       ) : (
-        // The home page's ledger, the same rows and the same More cards: a
-        // major move is a full card, the rest one line each.
-        <div className="oseason__ledger txpage__ledger">
-          <ul className="oseason__list">
-            <MoveItems items={flattenDays(visible)} marks teamId={team.id} />
-          </ul>
-        </div>
+        // The home page's ledger card, filtered to this club (Gary, 2026-12-02): the
+        // same rows and footer bar, with no club strip and the club trimmed from each row.
+        // The sentinel still pages on scroll; the bar is the same step by hand.
+        <LedgerCard
+          className="txpage__ledger"
+          more={canGrow ? (loading ? 'Loading moves…' : failed ? 'Try loading again' : 'Earlier moves') : null}
+          onMore={grow}
+          busy={loading}
+        >
+          <MoveItems items={flattenDays(visible)} marks teamId={team.id} />
+        </LedgerCard>
       )}
-
-      {canGrow && (
-        <>
-          <div ref={sentinelRef} aria-hidden="true" />
-          <Door layout="block" className="txpage__door" onClick={grow} disabled={loading}>
-            {loading ? 'Loading moves…' : failed ? 'Try loading again' : 'Earlier moves'}
-          </Door>
-        </>
-      )}
+      {canGrow && <div ref={sentinelRef} aria-hidden="true" />}
 
       <ReportFooter />
     </div>

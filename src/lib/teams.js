@@ -29,7 +29,7 @@ export * from './teams/levels.js'
 export * from './teams/names.js'
 export * from './teams/headshots.js'
 // TEAM_COLORS stays private to teams.js and its tile resolvers.
-export { teamColorExtras, teamTintColor, teamPrimaryColor, teamChipColors, favoriteAccentColor } from './teams/clubColors.js'
+export { teamColorExtras, teamTintColor, teamLogoTileColor, teamPrimaryColor, teamChipColors, favoriteAccentColor } from './teams/clubColors.js'
 
 // Registered with the key their RUNTIME overrides are filed under, then read
 // only through tuningStore's readers — so a value retuned from a club's own page
