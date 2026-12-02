@@ -232,11 +232,11 @@
   font-size: var(--fs-ui);
   color: var(--text-body);
 }
-/* One claim per line, ruled like a scorebook column: no separator glyph to
+/* One claim per line, on a hairline like a scorebook column: no separator glyph to
    strand at the start of a wrapped line. */
 .synccard__claims li {
   padding-block: var(--space-1);
-  border-bottom: var(--bw-hair) dashed var(--border-hairline);
+  border-bottom: var(--bw-hair) solid var(--border-hairline);
 }
 .synccard__notnow {
   align-self: center;
