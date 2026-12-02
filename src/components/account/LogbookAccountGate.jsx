@@ -1,26 +1,23 @@
-import { SignInButton, SignUpButton, useUser } from '@clerk/clerk-react'
+import { useUser } from '@clerk/clerk-react'
 import { SiteHeader } from '../chrome/SiteHeader.jsx'
 import { ReportFooter } from '../chrome/ReportFooter.jsx'
 import { Loader } from '../ui/Loader.jsx'
 import { LogbookLanding } from './LogbookLanding.jsx'
+import { useSyncCard } from './SyncCard.jsx'
 
-function SignUpAction({ className, children }) {
+// Both landing buttons open the same inline card under the actions (Clerk's
+// <SignIn withSignUp/> makes the account on first sign-in, so there is one flow).
+// The landing has no one-shot prompt of its own to dismiss: its device note
+// keeps its own ✕, so "Not now" only closes the card.
+function SyncAction({ className, children }) {
+  const { doorProps, card } = useSyncCard()
   return (
-    <SignUpButton mode="modal">
-      <button type="button" className={className}>
+    <>
+      <button type="button" className={className} {...doorProps}>
         {children}
       </button>
-    </SignUpButton>
-  )
-}
-
-function SignInAction({ className, children }) {
-  return (
-    <SignInButton mode="modal">
-      <button type="button" className={className}>
-        {children}
-      </button>
-    </SignInButton>
+      {card}
+    </>
   )
 }
 
@@ -43,5 +40,5 @@ export function LogbookAccountGate({ Book, pageProps }) {
 
   if (isSignedIn) return <Book {...pageProps} />
 
-  return <LogbookLanding SignUpAction={SignUpAction} SignInAction={SignInAction} />
+  return <LogbookLanding SignUpAction={SyncAction} SignInAction={SyncAction} />
 }

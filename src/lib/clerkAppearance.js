@@ -1,5 +1,6 @@
-// Tally branding for every Clerk-rendered surface (the sign-in modal and the
-// UserButton account menu). Two layers, matching how Clerk theming works:
+// Tally branding for every Clerk-rendered surface (the inline sync card's
+// <SignIn/>, the UserButton account menu, and My Tally's profile). Two layers,
+// matching how Clerk theming works:
 //
 // - `variables` — Clerk derives hover/disabled shades from these, so they must
 //   be concrete colors, not CSS var() references. Each one mirrors a token in
@@ -24,7 +25,7 @@ export const clerkAppearance = {
     colorSuccess: '#2F6E4F', // --accent-positive
     colorWarning: '#B5824A', // --seal (kraft amber)
     colorNeutral: '#1B2A3A', // --ink-1 — Clerk mixes its grays from this
-    fontFamily: '"IBM Plex Sans", system-ui, sans-serif', // --font-body
+    fontFamily: '"JetBrains Mono", ui-monospace, "SFMono-Regular", monospace', // --font-body
     borderRadius: '6px',
   },
   elements: {
@@ -36,11 +37,21 @@ export const clerkAppearance = {
     socialButtonsBlockButton: 'tally-cl-social',
     dividerText: 'tally-cl-label',
     footerActionLink: 'tally-cl-link',
+    // The inline sync card (components/account/SyncCard.jsx). Clerk's header
+    // (title, subtitle) is hidden THERE, because the card's own headline says
+    // it; its divider rule, footer and the nested card chrome are restyled to
+    // sit flat in Tally's card. All scoped to `.synccard` in 04-site-bar.css,
+    // so the profile's own headers are untouched. The Clerk code field is left
+    // as Clerk draws it.
+    header: 'tally-cl-header',
+    dividerLine: 'tally-cl-rule',
+    footer: 'tally-cl-footer',
+    footerActionText: 'tally-cl-caption',
     userButtonPopoverCard: 'tally-cl-card',
     userButtonPopoverActionButton: 'tally-cl-menuitem',
     // <UserProfile routing="virtual" />, mounted inside My Tally's account
     // section (/profile). Extended HERE rather than passed as a second
-    // appearance object at that call site, so the sign-in modal, the
+    // appearance object at that call site, so the sign-in card, the
     // UserButton popover and the profile card stay ONE visual system — a
     // second object is how two Clerk surfaces drift apart.
     rootBox: 'tally-cl-root',

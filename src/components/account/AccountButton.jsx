@@ -1,8 +1,11 @@
-import { SignedIn, SignedOut, SignInButton, UserButton } from '@clerk/clerk-react'
+import { useLayoutEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react'
 import { isClerkEnabled } from '../../lib/clerkConfig.js'
 import { useFavoriteTeam } from '../../hooks/preferences/useFavoriteTeam.js'
 import { logbookPath, profilePath } from '../../lib/route.js'
 import { teamLogoUrl } from '../../lib/teams.js'
+import { useSyncCard } from './SyncCard.jsx'
 
 // Signed in, the trigger shows the user's favorite team's logo (the same
 // choice the welcome modal / slate pin uses) instead of Clerk's photo/initials
@@ -44,6 +47,40 @@ function StampIcon() {
   )
 }
 
+// Signed out: "Sync" opens the inline card at the top of the page you are on,
+// right under the header bar (the site bar, or the slate's masthead bar). The
+// bar is not ours to restructure, so the card gets its own slot inserted after
+// it; the slot is removed again when the card closes.
+function SyncDoor() {
+  const { open, doorProps, card } = useSyncCard()
+  const [slot] = useState(() => {
+    const el = document.createElement('div')
+    el.className = 'synccard-slot'
+    return el
+  })
+  // A layout effect, so the slot is on the page before the card's own effects
+  // (scroll, focus) run.
+  useLayoutEffect(() => {
+    const bar = open && doorProps.ref.current?.closest('.sitebar, .slatemast__bar')
+    if (!bar) return undefined
+    bar.after(slot)
+    return () => slot.remove()
+  }, [open, doorProps.ref, slot])
+  return (
+    <>
+      <button
+        type="button"
+        className="btn btn--ghost account__signin"
+        aria-label="Sign in to sync across devices"
+        {...doorProps}
+      >
+        Sync
+      </button>
+      {card && createPortal(card, slot)}
+    </>
+  )
+}
+
 // Only rendered when Clerk is configured (see clerkConfig.js) — otherwise
 // ClerkProvider isn't mounted at all and these components would have no
 // context to read. Signing in is what lets revealedThrough sync across a
@@ -80,11 +117,7 @@ export function AccountButton({ className = '' }) {
         </span>
       </SignedIn>
       <SignedOut>
-        <SignInButton mode="modal">
-          <button type="button" className="btn btn--ghost account__signin" aria-label="Sign in to sync reveal progress across devices">
-            Sign in
-          </button>
-        </SignInButton>
+        <SyncDoor />
       </SignedOut>
     </div>
   )
