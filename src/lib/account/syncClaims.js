@@ -81,3 +81,14 @@ export const NEVER_SYNCED = Object.freeze([
 export function claimsForChannel(channel) {
   return SYNCED_ITEMS.filter((item) => item.channel === channel)
 }
+
+// What THIS device holds, in the ledger's words ("games in progress" is the
+// `continuation` claim, "stamps" the `stamps` claim). Counts only, never a
+// score. '' when the device holds nothing, so a pitch can fall back.
+export function holdsLine({ games = 0, stamps = 0 }) {
+  const n = (count, one, many) => `${count} ${count === 1 ? one : many}`
+  const parts = []
+  if (games > 0) parts.push(`${n(games, 'game', 'games')} in progress`)
+  if (stamps > 0) parts.push(n(stamps, 'stamp', 'stamps'))
+  return parts.join(' and ')
+}

@@ -1,6 +1,9 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { SignIn } from '@clerk/clerk-react'
-import { SYNCED_ITEMS } from '../../lib/account/syncClaims.js'
+import { useStamps } from '../../hooks/useStamps.js'
+import { countGamesInProgress } from '../../lib/account/localData.js'
+import { browserStorage } from '../../lib/account/preferencesStorage.js'
+import { SYNCED_ITEMS, holdsLine } from '../../lib/account/syncClaims.js'
 import { Button } from '../ui/control/Button.jsx'
 import { Cluster } from '../ui/layout/Cluster.jsx'
 import { Grid } from '../ui/layout/Grid.jsx'
@@ -34,6 +37,10 @@ function SyncCard({ onNotNow }) {
   const card = useRef(null)
   const form = useRef(null)
   const title = useId()
+  // The headline names what this device holds (counts only, read once at open).
+  const { all } = useStamps()
+  const [games] = useState(() => countGamesInProgress(browserStorage()))
+  const holds = holdsLine({ games, stamps: all.length })
   // Bring the card on screen (a header door opens it at the top of a page that
   // may be scrolled; scroll-margin-top in 04-site-bar.css clears the sticky bar),
   // then focus its first field as soon as Clerk has drawn one. A Google-only
@@ -58,7 +65,7 @@ function SyncCard({ onNotNow }) {
     <Grid ref={card} as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
       <Stack gap="snug">
         <h2 id={title} className="synccard__title">
-          Pick these up on any screen
+          {holds ? `${holds} on this device. Sync to open them on any screen.` : 'Sync to use Tally on any screen.'}
         </h2>
         <Cluster as="ul" gap="base" rowGap="tight" className="synccard__claims">
           {SYNCED_ITEMS.map((claim) => (

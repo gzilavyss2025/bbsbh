@@ -6,6 +6,7 @@ import { useNav } from '../../lib/nav.js'
 import { gamePath } from '../../lib/route.js'
 import { humanDate } from '../../lib/dates.js'
 import { countGamesInProgress } from '../../lib/account/localData.js'
+import { holdsLine } from '../../lib/account/syncClaims.js'
 import { browserStorage } from '../../lib/account/preferencesStorage.js'
 import { IconButton } from '../ui/control/IconButton.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
@@ -101,7 +102,7 @@ export function ContinueScoring() {
     <Stack>
       <section className="continuebar continuebar--pitch" aria-label="Sync your games">
         <p className="continuebar__pitchline caps-exempt">
-          Keep games in progress on your other devices.
+          {holdsLine({ games: gameCount })} on this device. Sync to open them on your other devices.
         </p>
         <div className="continuebar__pitchactions">
           <button type="button" className="btn btn--ink continuebar__pitchcta" {...doorProps}>
