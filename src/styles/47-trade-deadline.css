@@ -135,15 +135,10 @@
 }
 .trade__player {
   display: block;
-  padding: var(--space-2);
-  border: var(--bw-hair) solid var(--border-rule);
-  border-radius: 0;
+  padding: var(--space-2) 0;
 }
-/* Zebra stripe every other player row so a long acquisition list is easier
-   to scan — same --surface-inset convention .awardhistory__list--zebra
-   uses, scoped per side so the stripe count restarts in each team column. */
-.trade__players > .trade__player:nth-child(even) {
-  background: var(--surface-inset);
+.trade__player + .trade__player {
+  border-top: var(--bw-hair) solid var(--border-hairline);
 }
 .trade__playerlink.trade__playerlink {
   display: flex;
@@ -424,4 +419,15 @@
   :root:not([data-theme='light']) .trade .prospectstamp__seal {
     --ink: var(--text-heading);
   }
+}
+
+/* Who gained: the side that took a figure on keeps full ink; the side that
+   gave it up steps down to the caption grey. */
+.trade__loss {
+  color: var(--text-caption);
+}
+/* A wide screen: the list (date bars and cards together) stops near a
+   reading width rather than stretching two short columns across the page. */
+.tradedl__list {
+  max-width: 760px;
 }

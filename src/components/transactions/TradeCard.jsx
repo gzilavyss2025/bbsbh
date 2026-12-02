@@ -16,6 +16,9 @@ import { money } from '../../lib/trade/deal.js'
 // built by gen-trade-deadline.mjs): whole-season figures, so the labels say
 // "Season". A major leaguer with no salary on record counts at the league
 // minimum and marks the pay "est."; a missing WAR is left out and counted.
+// The side that gained a figure prints it in full ink, the side that gave it
+// up in the caption grey, so who took on the money and the wins shows at a
+// glance. No grade.
 const signed = (n, fmt) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${fmt(Math.abs(n))}`
 function ImpactStrip({ impact }) {
   if (!impact) return null
@@ -25,8 +28,8 @@ function ImpactStrip({ impact }) {
   if (impact.warUnknown) notes.push(`${impact.warUnknown} WAR not on record`)
   return (
     <Cluster gap="base" rowGap="tight" className="trade__impact">
-      <span>{`Season pay ${signed(impact.payrollUsd, money)}${est ? ' est.' : ''}`}</span>
-      <span>{`Season WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
+      <span className={impact.payrollUsd > 0 ? 'trade__gain' : 'trade__loss'}>{`Season pay ${signed(impact.payrollUsd, money)}${est ? ' est.' : ''}`}</span>
+      <span className={impact.war > 0 ? 'trade__gain' : 'trade__loss'}>{`Season WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
       {notes.length > 0 && <span className="trade__impactnote">{notes.join(' · ')}</span>}
     </Cluster>
   )
