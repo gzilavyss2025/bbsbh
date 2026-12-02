@@ -619,3 +619,30 @@ test('ensureLiveBook restores a live book only when none is left', async () => {
   const withTrip = { default: off, trip }
   assert.equal(ensureLiveBook(withTrip), withTrip, 'a shelf with a live book is left exactly as it is')
 })
+
+test('readLiveBooks writes a revived book back, so storage and the next read agree', async () => {
+  const mem = new Map()
+  const prev = globalThis.window
+  globalThis.window = {
+    localStorage: {
+      getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+      setItem: (k, v) => mem.set(k, String(v)),
+      removeItem: (k) => mem.delete(k),
+    },
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent() {},
+  }
+  try {
+    const { readLiveBooks } = await import('../src/hooks/useBooks.js')
+    const off = { id: 'default', state: 'off', title: '', subtitle: '', coverTeamId: null, coverMark: 'team', coverColor: null, createdAt: 1, updatedAt: 5 }
+    mem.set('bbsbh:books', JSON.stringify({ default: off }))
+    const first = readLiveBooks()
+    assert.equal(listBooks(first).length, 1, 'the read answers one live book')
+    assert.equal(JSON.parse(mem.get('bbsbh:books')).default.state, 'on', 'storage now holds it live too')
+    const again = readLiveBooks()
+    assert.equal(again.default.updatedAt, first.default.updatedAt, 'a second event does not mint a new revival')
+  } finally {
+    globalThis.window = prev
+  }
+})

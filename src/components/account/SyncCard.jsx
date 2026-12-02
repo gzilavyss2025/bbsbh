@@ -43,7 +43,7 @@ function SyncCard({ onNotNow }) {
   const [games] = useState(() => countGamesInProgress(browserStorage()))
   const holds = holdsLine({ games, stamps: all.length })
   // Bring the card on screen (a header door opens it at the top of a page that
-  // may be scrolled; scroll-margin-top in 04-site-bar.css clears the sticky bar),
+  // may be scrolled; scroll-margin-top in styles/account/sync-card.css clears the sticky bar),
   // then focus its first field as soon as Clerk has drawn one. A Google-only
   // form has no text field: its first button takes focus instead.
   useEffect(() => {

@@ -15,7 +15,8 @@
   /* A form, not a banner: a reading width, centred in the host's column. */
   width: 100%;
   max-width: 46rem;
-  align-self: center;
+  /* margin, not align-self: the header's slot is a plain block, not a flex host. */
+  margin-inline: auto;
   padding: var(--space-4);
   /* Both columns start at the headline's top line. */
   align-items: start;
