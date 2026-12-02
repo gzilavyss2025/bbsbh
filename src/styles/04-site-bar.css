@@ -218,10 +218,10 @@
 .synccard__claims li {
   flex: 0 0 auto;
 }
-.synccard__claims li::before {
-  content: '✓';
-  margin-right: var(--space-1);
-  color: var(--accent-positive);
+.synccard__claims li + li::before {
+  content: '·';
+  margin-right: var(--space-2);
+  color: var(--text-caption);
 }
 .synccard__notnow {
   align-self: center;
