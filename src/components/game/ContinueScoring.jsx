@@ -102,7 +102,7 @@ export function ContinueScoring() {
     <Stack>
       <section className="continuebar continuebar--pitch" aria-label="Sync your games">
         <p className="continuebar__pitchline caps-exempt">
-          {holdsLine({ games: gameCount })} on this device. Sync to open them on your other devices.
+          {holdsLine({ games: gameCount })} here. Sync to finish {gameCount === 1 ? 'it' : 'them'} on another device.
         </p>
         <div className="continuebar__pitchactions">
           <button type="button" className="btn btn--ink continuebar__pitchcta" {...doorProps}>

@@ -214,6 +214,12 @@
   line-height: var(--lh-title);
   color: var(--text-heading);
 }
+.synccard__holds {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  color: var(--text-body);
+}
 .synccard__claims {
   margin: 0;
   padding: 0;

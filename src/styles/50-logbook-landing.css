@@ -115,11 +115,6 @@
   box-shadow: var(--shadow-card);
 }
 
-.logbooklanding__cta--secondary {
-  background: transparent;
-  color: var(--accent-primary);
-}
-
 .logbooklanding__cta:active {
   transform: scale(0.98);
   box-shadow: none;

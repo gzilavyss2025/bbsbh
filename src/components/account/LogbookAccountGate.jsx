@@ -40,5 +40,5 @@ export function LogbookAccountGate({ Book, pageProps }) {
 
   if (isSignedIn) return <Book {...pageProps} />
 
-  return <LogbookLanding SignUpAction={SyncAction} SignInAction={SyncAction} />
+  return <LogbookLanding SignUpAction={SyncAction} />
 }

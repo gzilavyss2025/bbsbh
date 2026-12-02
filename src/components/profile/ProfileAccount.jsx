@@ -74,7 +74,7 @@ export function ProfileAccount({ status, counts, clubName }) {
           <DeviceHandoff className="mytally__handoff" />
           <p className="mytally__pitchlede caps-exempt">
             Everything on this page already works, on this device. An account carries the
-            things below to your other screens — start a game on the phone at the
+            things below to your other devices — start a game on the phone at the
             park, pick it up on the iPad at home, right where you left off.
           </p>
           <ul className="mytally__claims">

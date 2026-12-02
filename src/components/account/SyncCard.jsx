@@ -65,8 +65,9 @@ function SyncCard({ onNotNow }) {
     <Grid ref={card} as="section" min="18rem" gap="loose" className="synccard" aria-labelledby={title}>
       <Stack gap="snug">
         <h2 id={title} className="synccard__title">
-          {holds ? `${holds} on this device. Sync to open them on any screen.` : 'Sync to use Tally on any screen.'}
+          {holds ? 'Take these to your other devices' : 'Keep your scorebook in step across devices.'}
         </h2>
+        {holds && <p className="synccard__holds">{holds} on this device.</p>}
         <Cluster as="ul" gap="base" rowGap="tight" className="synccard__claims">
           {SYNCED_ITEMS.map((claim) => (
             <li key={claim.id}>{claim.label}</li>
