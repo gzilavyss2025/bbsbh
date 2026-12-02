@@ -185,6 +185,91 @@
   color: var(--text-body) !important;
 }
 
+/* The inline sync card (components/account/SyncCard.jsx): Clerk's <SignIn/> in
+   place, never over the page. Two columns where the Grid finds room (the
+   headline and claims beside the form), one on a phone. Clerk's own header is
+   hidden here (the card's headline says it), and its card chrome, divider and
+   footer are flattened into Tally's card. The class names come from
+   lib/clerkAppearance.js; every rule is scoped to .synccard, so the profile's
+   and the account menu's use of the same classes is untouched. */
+.synccard {
+  margin-block: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface-card);
+  border: var(--bw-rule) solid var(--border-stamped);
+  border-radius: var(--radius-md);
+}
+.synccard__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h2);
+  letter-spacing: var(--ls-title);
+  line-height: var(--lh-title);
+  color: var(--text-heading);
+}
+.synccard__claims {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  color: var(--text-body);
+}
+.synccard__claims li {
+  flex: 0 0 auto;
+}
+.synccard__claims li::before {
+  content: '✓';
+  margin-right: var(--space-1);
+  color: var(--accent-positive);
+}
+.synccard__notnow {
+  align-self: center;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.synccard .tally-cl-root,
+.synccard .tally-cl-cardbox,
+.synccard .tally-cl-card {
+  width: 100% !important;
+  max-width: none !important;
+}
+.synccard .tally-cl-cardbox,
+.synccard .tally-cl-card {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.synccard .tally-cl-header {
+  display: none !important;
+}
+.synccard .tally-cl-rule {
+  background: var(--border-hairline) !important;
+}
+.synccard .tally-cl-footer {
+  background: transparent !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+}
+.synccard .tally-cl-caption {
+  font-family: var(--font-body) !important;
+  font-size: var(--fs-ui) !important;
+  color: var(--text-caption) !important;
+}
+/* On the Game Log landing the card drops under both buttons, full row. */
+/* layout-exempt: the landing's own button row (a Cluster cannot own it from here); the card wraps under both buttons */
+.logbooklanding__actions {
+  flex-wrap: wrap;
+}
+.logbooklanding__actions > .synccard {
+  flex: 1 1 100%;
+  order: 1;
+}
+
 /* "In progress" — the signed-in slate list of recently-scored games
    (ContinueScoring.jsx). This is a compact utility strip, not a feature card:
    a ruled band, one short heading and dense one-line resume targets. */

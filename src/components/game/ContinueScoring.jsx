@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { SignInButton, useAuth } from '@clerk/clerk-react'
+import { useAuth } from '@clerk/clerk-react'
 import { useAsync } from '../../hooks/useAsync.js'
 import { usePromptDismiss } from '../../hooks/preferences/usePromptDismiss.js'
 import { useNav } from '../../lib/nav.js'
@@ -8,6 +8,7 @@ import { humanDate } from '../../lib/dates.js'
 import { countGamesInProgress } from '../../lib/account/localData.js'
 import { browserStorage } from '../../lib/account/preferencesStorage.js'
 import { IconButton } from '../ui/control/IconButton.jsx'
+import { useSyncCard } from '../account/SyncCard.jsx'
 
 // How many games in progress on THIS device earns the signed-out pitch below
 // (PRD §6.2 row 3, `third-game`).
@@ -43,6 +44,7 @@ export function ContinueScoring() {
     [isSignedIn, getToken],
   )
   const [pitchDismissed, dismissPitch] = usePromptDismiss('third-game')
+  const { doorProps, card } = useSyncCard(dismissPitch)
   // Read once, at mount — matches ProfilePage's own "games in your pencil"
   // count; a live re-scan on every render would cost more than the number is
   // worth for a strip that already re-mounts on navigation.
@@ -95,21 +97,22 @@ export function ContinueScoring() {
 
   if (!isLoaded || pitchDismissed || gameCount < THIRD_GAME_THRESHOLD) return null
   return (
-    <section className="continuebar continuebar--pitch" aria-label="Sign in to carry your games">
-      <p className="continuebar__pitchline caps-exempt">
-        Keep games in progress on your other devices.
-      </p>
-      <div className="continuebar__pitchactions">
-        <SignInButton mode="modal">
-          <button type="button" className="btn btn--ink continuebar__pitchcta">
-            Sign in
+    <>
+      <section className="continuebar continuebar--pitch" aria-label="Sync your games">
+        <p className="continuebar__pitchline caps-exempt">
+          Keep games in progress on your other devices.
+        </p>
+        <div className="continuebar__pitchactions">
+          <button type="button" className="btn btn--ink continuebar__pitchcta" {...doorProps}>
+            Sync
           </button>
-        </SignInButton>
-        <IconButton onClick={dismissPitch} label="Dismiss this suggestion">
-          ✕
-        </IconButton>
-      </div>
-    </section>
+          <IconButton onClick={dismissPitch} label="Dismiss this suggestion">
+            ✕
+          </IconButton>
+        </div>
+      </section>
+      {card}
+    </>
   )
 }
 
