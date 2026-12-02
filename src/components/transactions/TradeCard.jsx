@@ -9,6 +9,7 @@ import { useRouteLink } from '../../lib/nav.js'
 import { teamAbbr, teamFullName, teamClubName, teamChipColors } from '../../lib/teams.js'
 import { Card } from '../ui/frame/Card.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
+import { Cluster } from '../ui/layout/Cluster.jsx'
 import { money } from '../../lib/trade/deal.js'
 
 // The club's payroll and WAR change for the trade's season (lib/trade/
@@ -21,11 +22,11 @@ function ImpactStrip({ impact }) {
   if (impact.payrollUnknown) missing.push(`${impact.payrollUnknown} ${impact.payrollUnknown === 1 ? 'salary' : 'salaries'}`)
   if (impact.warUnknown) missing.push(`${impact.warUnknown} WAR`)
   return (
-    <div className="trade__impact">
+    <Cluster gap="base" rowGap="tight" className="trade__impact">
       <span>{`Payroll ${signed(impact.payrollUsd, money)}`}</span>
       <span>{`WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
       {missing.length > 0 && <span className="trade__impactnote">{`${missing.join(', ')} not on record`}</span>}
-    </div>
+    </Cluster>
   )
 }
 
