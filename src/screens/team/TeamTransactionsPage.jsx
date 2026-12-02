@@ -156,7 +156,7 @@ function ClubLedger({ team, asOf, first, onBack }) {
         </h1>
       </header>
 
-      {days.length === 0 ? (
+      {days.length === 0 && !canGrow ? (
         <EmptyState className="txpage__empty">No roster moves posted for this club yet.</EmptyState>
       ) : (
         // The home page's ledger card, filtered to this club (Gary, 2026-12-02): the

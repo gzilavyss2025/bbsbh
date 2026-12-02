@@ -2318,6 +2318,15 @@ Re-run only to fold in a new season.
 
 ## Assets / off-app
 
+- `logos/gen-clean-logos.mjs` → `public/data/logos/clean/{teamId}.svg` — each MLB club's CDN
+  mark with its TM/® glyphs dropped and the viewBox trimmed square, for the logo tiles that
+  stand in for player photos (ADR-0126's 2026-12-02 addendum). **Hand-run, NOT on a cron**:
+  a mark changes only when a club rebrands. Drives Chromium to measure each glyph
+  (`CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` in a cloud session),
+  and the output is committed. Look at the tiles after a run. Read through
+  `teamTileLogoUrl` (`src/lib/teams/headshots.js`); kept out of the precache and cached on
+  first sight (`vite.config.js`). The URLs carry no version tag, so a regenerated mark can
+  stay cached up to 30 days on a device that saw the old one.
 - `perf/measure.mjs` — NOT a generator and NOT on any cron or in `npm test`: a hand-run
   throttled-phone measurement (#2906, plan #2905). Run `npm run build` first; it starts
   `vite preview` itself and drives Chromium at 390x844, CPU 4x, ~6 Mbps / 150 ms. It loads
