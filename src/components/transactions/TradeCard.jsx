@@ -1,12 +1,33 @@
 import '../../styles/47-trade-deadline.css'
+import '../../styles/trade/stamp.css'
 import { PlayerLink } from '../player/PlayerLink.jsx'
 import { TeamLink } from '../team/TeamLink.jsx'
 import { TeamLogo } from '../logo/TeamLogo.jsx'
 import { Headshot } from '../player/Headshot.jsx'
-import { ProspectPill } from '../badges/ProspectPill.jsx'
-import { teamFullName } from '../../lib/teams.js'
+import { ProspectStamp } from '../../screens/trade/ProspectStamp.jsx'
+import { useRouteLink } from '../../lib/nav.js'
+import { teamAbbr, teamFullName, teamClubName, teamChipColors } from '../../lib/teams.js'
 import { Card } from '../ui/frame/Card.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
+import { money } from '../../lib/trade/deal.js'
+
+// The club's payroll and WAR change for the trade's season (lib/trade/
+// deadlineImpact.js, built by gen-trade-deadline.mjs). A player with no
+// salary or WAR on record is left out of the sum, and the strip says how many.
+const signed = (n, fmt) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${fmt(Math.abs(n))}`
+function ImpactStrip({ impact }) {
+  if (!impact) return null
+  const missing = []
+  if (impact.payrollUnknown) missing.push(`${impact.payrollUnknown} ${impact.payrollUnknown === 1 ? 'salary' : 'salaries'}`)
+  if (impact.warUnknown) missing.push(`${impact.warUnknown} WAR`)
+  return (
+    <div className="trade__impact">
+      <span>{`Payroll ${signed(impact.payrollUsd, money)}`}</span>
+      <span>{`WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
+      {missing.length > 0 && <span className="trade__impactnote">{`${missing.join(', ')} not on record`}</span>}
+    </div>
+  )
+}
 
 // The stats-to-date block under a traded player's name — one line for an MLB
 // player (role-gated hitting/SP/RP/CL line), or a MiLB player's three lines
@@ -61,7 +82,12 @@ function PlayerRow({ player, teamId }) {
           className="trade__shot"
         />
         <span className="trade__playerinfo">
-          {player.prospect && <ProspectPill {...player.prospect} />}
+          {(player.prospect?.rank || player.prospect?.orgRank) && (
+            <ProspectStamp
+              p={{ topRank: player.prospect.rank, orgRank: player.prospect.orgRank }}
+              teamId={player.prospect.orgTeamId ?? teamId}
+            />
+          )}
           <span className="trade__nameline">
             <span className="trade__playername">{player.name}</span>
             {player.pos && <span className="trade__pos">{player.pos}</span>}
@@ -121,14 +147,19 @@ function ConsiderationRow({ consideration }) {
 // landed there, not who left.
 function TeamSide({ side }) {
   const name = teamFullName(side.teamId) || ''
+  const club = teamClubName(side.teamId) || name
+  const chip = teamChipColors(side.teamId)
   const hasGot = side.receives.length > 0 || side.considerationsIn.length > 0
+  const bandStyle = chip ? { background: chip.primary, color: chip.text } : undefined
 
   return (
     <div className="trade__side">
-      <TeamLink id={side.teamId} className="trade__teamhead" ariaLabel={name}>
-        <TeamLogo teamId={side.teamId} name={name} size={30} />
-        <span className="trade__teamname">{name}</span>
-      </TeamLink>
+      <div className="trade__band" style={bandStyle}>
+        <TeamLink id={side.teamId} className="trade__teamhead" ariaLabel={name}>
+          <TeamLogo teamId={side.teamId} name={name} size={24} variant="mono" />
+          <span className="trade__teamname">{`${club} get`}</span>
+        </TeamLink>
+      </div>
       {hasGot && (
         <ul className="trade__players">
           {side.receives.map((p) => (
@@ -139,6 +170,7 @@ function TeamSide({ side }) {
           ))}
         </ul>
       )}
+      <ImpactStrip impact={side.impact} />
     </div>
   )
 }
@@ -166,19 +198,36 @@ function badgeLabel(trade) {
 // column per club, which this used to do, spends the exchange to buy
 // width the rows don't need. See the @media block by .trade__swap in
 // index.css.
+// The trade simulator rebuilds a deal from its address (screens/trade/
+// TradePage.jsx): team/with name the clubs, a=/b= place the players each one
+// sends. Two-club trades only; the simulator has two sides.
+function simulatorPath(trade) {
+  const [a, b] = trade.teams
+  const q = new URLSearchParams({
+    team: teamAbbr({ id: a.teamId }),
+    with: teamAbbr({ id: b.teamId }),
+    a: a.sends.map((p) => p.playerId).join(','),
+    b: b.sends.map((p) => p.playerId).join(','),
+  })
+  return `/trade-simulator?${q}`
+}
+
 export function TradeCard({ trade }) {
   const badge = badgeLabel(trade)
   const isSwap = trade.teams.length === 2
+  const linkProps = useRouteLink()
 
   return (
-    <Card as="article" body="flush" className="trade">
+    <Card as="article" frame="stamped" body="flush" className="trade">
       {badge && <p className="trade__badge">{badge}</p>}
+      {trade.cutline.map((line, i) => (
+        <p className="trade__cutline" key={i}>
+          {line}
+        </p>
+      ))}
       {isSwap ? (
         <div className="trade__swap">
           <TeamSide side={trade.teams[0]} />
-          <span className="trade__connector" aria-hidden="true">
-            ⇄
-          </span>
           <TeamSide side={trade.teams[1]} />
         </div>
       ) : (
@@ -188,11 +237,11 @@ export function TradeCard({ trade }) {
           ))}
         </Stack>
       )}
-      {trade.cutline.map((line, i) => (
-        <p className="trade__cutline" key={i}>
-          {line}
-        </p>
-      ))}
+      {isSwap && (
+        <a className="trade__replay" {...linkProps(simulatorPath(trade))}>
+          Replay in the trade simulator ›
+        </a>
+      )}
     </Card>
   )
 }

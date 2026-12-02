@@ -1,4 +1,3 @@
-import { monthDayNameYear } from '../lib/dates.js'
 import '../styles/47-trade-deadline.css'
 import { useState } from 'react'
 import { loadTradeDeadlineSeason, SEASONS } from '../api/tradeDeadline.js'
@@ -12,6 +11,7 @@ import { AsyncStatus } from '../components/ui/AsyncGate.jsx'
 import { EmptyState } from '../components/ui/state/EmptyState.jsx'
 import { ReportFooter } from '../components/chrome/ReportFooter.jsx'
 import { TeamFilterStrip } from '../components/team/TeamFilterStrip.jsx'
+import { dateline } from '../components/transactions/MoveRow.jsx'
 import { TradeCard } from '../components/transactions/TradeCard.jsx'
 import { Stack } from '../components/ui/layout/Stack.jsx'
 
@@ -38,9 +38,6 @@ function SeasonNav({ year, navigate }) {
   )
 }
 
-function monthDayYear(iso) {
-  return monthDayNameYear(iso)
-}
 
 // Unlike lib/teamFilter.js's filterByTeam (one team id per row), a trade
 // touches two or more clubs at once — kept whenever the selected club is
@@ -119,7 +116,7 @@ export function TradeDeadlineSeasonPage({ season }) {
         <Stack className="tradedl__list">
           {groups.map((group) => (
             <section key={group.date}>
-              <h2 className="tradedl__daterail">{monthDayYear(group.date)}</h2>
+              <h2 className="tradedl__daterail">{dateline(group.date)}</h2>
               <Stack className="tradedl__list">
                 {group.trades.map((trade) => (
                   <TradeCard key={trade.id} trade={trade} />
