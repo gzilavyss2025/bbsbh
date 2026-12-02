@@ -5,7 +5,6 @@ import { countGamesInProgress } from '../../lib/account/localData.js'
 import { browserStorage } from '../../lib/account/preferencesStorage.js'
 import { SYNCED_ITEMS, holdsLine } from '../../lib/account/syncClaims.js'
 import { Button } from '../ui/control/Button.jsx'
-import { Cluster } from '../ui/layout/Cluster.jsx'
 import { Grid } from '../ui/layout/Grid.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
 import { useSyncCardState } from './syncCardState.js'
@@ -69,11 +68,11 @@ function SyncCard({ onNotNow }) {
           {holds ? 'Take these to your other devices' : 'Keep your scorebook in step across devices'}
         </h2>
         {holds && <p className="synccard__holds">{holds} on this device.</p>}
-        <Cluster as="ul" gap="base" rowGap="tight" className="synccard__claims">
+        <Stack as="ul" gap="tight" className="synccard__claims">
           {SYNCED_ITEMS.map((claim) => (
             <li key={claim.id}>{claim.label}</li>
           ))}
-        </Cluster>
+        </Stack>
       </Stack>
       <Stack gap="snug">
         <div ref={form}>

@@ -198,6 +198,10 @@
   padding-block: var(--space-3);
 }
 .synccard {
+  /* A form, not a banner: a reading width, centred in the host's column. */
+  width: 100%;
+  max-width: 46rem;
+  align-self: center;
   padding: var(--space-4);
   /* Opened at the top of a scrolled page, the card scrolls into view under the
      sticky slate bar, not behind it. */
@@ -218,7 +222,7 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--fs-ui);
-  color: var(--text-body);
+  color: var(--text-caption);
 }
 .synccard__claims {
   margin: 0;
@@ -228,13 +232,11 @@
   font-size: var(--fs-ui);
   color: var(--text-body);
 }
+/* One claim per line, ruled like a scorebook column: no separator glyph to
+   strand at the start of a wrapped line. */
 .synccard__claims li {
-  flex: 0 0 auto;
-}
-.synccard__claims li + li::before {
-  content: '·';
-  margin-right: var(--space-2);
-  color: var(--text-caption);
+  padding-block: var(--space-1);
+  border-bottom: var(--bw-hair) dashed var(--border-hairline);
 }
 .synccard__notnow {
   align-self: center;
@@ -248,8 +250,11 @@
   width: 100% !important;
   max-width: none !important;
 }
+/* Clerk's card boxes clip their overflow; flattened to zero padding, that cut
+   the left edge of every field and the "Last used" tag on the Google button. */
 .synccard .tally-cl-cardbox,
 .synccard .tally-cl-card {
+  overflow: visible !important;
   padding: 0 !important;
   background: transparent !important;
   border: 0 !important;
@@ -258,6 +263,12 @@
 }
 .synccard .tally-cl-header {
   display: none !important;
+}
+/* Flat fields inside the paper card: no raised shadow on the button or input. */
+.synccard .tally-cl-primary,
+.synccard .tally-cl-social,
+.synccard .tally-cl-input {
+  box-shadow: none !important;
 }
 .synccard .tally-cl-rule {
   background: var(--border-hairline) !important;

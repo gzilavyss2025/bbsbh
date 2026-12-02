@@ -34,6 +34,7 @@ export const clerkAppearance = {
     headerSubtitle: 'tally-cl-subtitle',
     formButtonPrimary: 'tally-cl-primary',
     formFieldLabel: 'tally-cl-label',
+    formFieldInput: 'tally-cl-input',
     socialButtonsBlockButton: 'tally-cl-social',
     dividerText: 'tally-cl-label',
     footerActionLink: 'tally-cl-link',
