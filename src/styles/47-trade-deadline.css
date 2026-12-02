@@ -448,3 +448,18 @@
 .trade {
   scroll-margin-top: var(--space-10);
 }
+
+/* Which stretch the stat line covers: the trade's season up to the trade. */
+.trade__statperiod {
+  font-family: var(--font-display);
+  font-size: var(--fs-label);
+  letter-spacing: var(--ls-caps);
+  color: var(--text-caption);
+}
+
+/* Tap targets on this page meet 44px: the season tabs (34px in the shared
+   .levelnav) and the back link. */
+.tradedl__seasonnav .levelnav__btn,
+.tradedl .player__back {
+  min-height: 44px;
+}

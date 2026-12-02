@@ -12,9 +12,9 @@ import { Stack } from '../ui/layout/Stack.jsx'
 import { Cluster } from '../ui/layout/Cluster.jsx'
 import { money } from '../../lib/trade/deal.js'
 
-// The club's season pay and season WAR change (lib/trade/deadlineImpact.js,
-// built by gen-trade-deadline.mjs): whole-season figures, so the labels say
-// "Season". A major leaguer with no salary on record counts at the league
+// The club's pay change for the rest of the season after the trade, and its
+// full-season WAR change (lib/trade/deadlineImpact.js, built by
+// gen-trade-deadline.mjs). The labels say which is which. A major leaguer with no salary on record counts at the league
 // minimum and marks the pay "est."; a missing WAR is left out and counted.
 // The side that gained a figure prints it in full ink, the side that gave it
 // up in the caption grey, so who took on the money and the wins shows at a
@@ -24,13 +24,17 @@ function ImpactStrip({ impact }) {
   if (!impact) return null
   const est = impact.payrollEstimated > 0
   const notes = []
-  if (est) notes.push(`est.: ${impact.payrollEstimated} at the league minimum`)
-  if (impact.warUnknown) notes.push(`${impact.warUnknown} WAR not on record`)
+  if (est) {
+    const n = impact.payrollEstimated
+    const min = impact.minSalaryUsd ? ` ${money(impact.minSalaryUsd)}` : ''
+    notes.push(`Includes ${n} ${n === 1 ? 'player' : 'players'} with no salary on record, counted at the${min} minimum.`)
+  }
+  if (impact.warUnknown) notes.push(`${impact.warUnknown} WAR not on record.`)
   return (
     <Cluster gap="base" rowGap="tight" className="trade__impact">
-      <span className={impact.payrollUsd > 0 ? 'trade__gain' : 'trade__loss'}>{`Season pay ${signed(impact.payrollUsd, money)}${est ? ' est.' : ''}`}</span>
-      <span className={impact.war > 0 ? 'trade__gain' : 'trade__loss'}>{`Season WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
-      {notes.length > 0 && <span className="trade__impactnote">{notes.join(' · ')}</span>}
+      <span className={impact.payrollUsd > 0 ? 'trade__gain' : 'trade__loss'}>{`Pay rest of season ${signed(impact.payrollUsd, money)}${est ? ' est.' : ''}`}</span>
+      <span className={impact.war > 0 ? 'trade__gain' : 'trade__loss'}>{`Full-season WAR ${signed(impact.war, (n) => n.toFixed(1))}`}</span>
+      {notes.length > 0 && <span className="trade__impactnote">{notes.join(' ')}</span>}
     </Cluster>
   )
 }
@@ -47,6 +51,7 @@ function PlayerStatLines({ stats }) {
   if (stats.kind === 'mlb') {
     return (
       <span className="trade__playerstats">
+        <span className="trade__statperiod">Season before the trade</span>
         <span className="trade__statline">{stats.line}</span>
       </span>
     )
@@ -56,6 +61,7 @@ function PlayerStatLines({ stats }) {
     <span className="trade__playerstats">
       {stats.entry && <span className="trade__statline trade__statline--extra">{stats.entry}</span>}
       {stats.levelGamesLine && <span className="trade__statline trade__statline--extra">{stats.levelGamesLine}</span>}
+      {stats.line && <span className="trade__statperiod">Season before the trade</span>}
       {stats.line && <span className="trade__statline">{stats.line}</span>}
     </span>
   )
@@ -236,6 +242,9 @@ export function TradeCard({ trade }) {
   const badge = badgeLabel(trade)
   const isSwap = trade.teams.length === 2
   const teams = inSentenceOrder(trade)
+  // The simulator replays players only: a side that sent cash or a promise
+  // alone would land on an empty side, so that trade gets no replay link.
+  const replayable = isSwap && trade.teams.every((side) => side.sends.length > 0)
   const linkProps = useRouteLink()
 
   return (
@@ -258,7 +267,7 @@ export function TradeCard({ trade }) {
           ))}
         </Stack>
       )}
-      {isSwap && (
+      {replayable && (
         <a className="trade__replay" {...linkProps(simulatorPath(trade))}>
           Replay in the trade simulator ›
         </a>
