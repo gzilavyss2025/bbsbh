@@ -256,7 +256,9 @@ async function decoratePlayerStats(trades, year, bio, prospectSnapshot) {
 // Each club's payroll and WAR change for the trade's season (lib/trade/
 // deadlineImpact.js), read from the repo's own stores on disk: the season
 // salary from contracts-history, the season WAR (batting + pitching, so a
-// two-way player counts both) from war-history. No network.
+// two-way player counts both) from war-history, or from the nightly war.json
+// for a season war-history does not hold yet (it takes a season only after its
+// year ends). No network.
 const dataDir = join(here, '..', 'public', 'data')
 async function readShard(dir, key) {
   try {
@@ -271,6 +273,13 @@ export async function decorateImpact(trades, year) {
   const keys = new Set([...ids].map(shardKey100))
   const salary = new Map()
   const war = new Map()
+  let live = null
+  try {
+    live = JSON.parse(await readFile(join(dataDir, 'war.json'), 'utf8'))
+  } catch {
+    live = null
+  }
+  const useLive = live?.season === year
   for (const key of keys) {
     const pay = await readShard('contracts-history/player', key)
     for (const [id, rows] of Object.entries(pay?.players ?? {})) {
@@ -279,10 +288,18 @@ export async function decorateImpact(trades, year) {
         if (usd != null) salary.set(Number(id), Math.max(salary.get(Number(id)) ?? 0, usd))
       }
     }
+    if (useLive) continue
     const w = await readShard('war-history', key)
     for (const group of ['bat', 'pit']) {
       for (const [id, bySeason] of Object.entries(w?.[group] ?? {})) {
         const v = bySeason[year]
+        if (v != null) war.set(Number(id), (war.get(Number(id)) ?? 0) + v)
+      }
+    }
+  }
+  if (useLive) {
+    for (const group of ['bat', 'pit']) {
+      for (const [id, v] of Object.entries(live[group] ?? {})) {
         if (v != null) war.set(Number(id), (war.get(Number(id)) ?? 0) + v)
       }
     }
