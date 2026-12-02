@@ -510,3 +510,19 @@ test('bothSidesMlb rejects when either side has no MLB org at all', () => {
   assert.equal(bothSidesMlb({ fromTeam: { id: 999 }, toTeam: { id: 158 } }, ORG_IDS, AFFIL_TO_ORG), false)
   assert.equal(bothSidesMlb({ fromTeam: { id: 121 }, toTeam: { id: 999 } }, ORG_IDS, AFFIL_TO_ORG), false)
 })
+
+test('orderBySentence: columns follow the sentence, even for a club named as it was then', async () => {
+  const { orderBySentence } = await import('../src/api/tradeDeadline.js')
+  // 2021: the feed says "Cleveland Indians"; teamFullName(114) is now "Cleveland Guardians".
+  const trade = {
+    cutline: ['Cleveland Indians traded RHP Phil Maton and C Yainer Diaz to Houston Astros for RF Myles Straw.'],
+    teams: [{ teamId: 117 }, { teamId: 114 }],
+  }
+  assert.deepEqual(orderBySentence(trade).map((s) => s.teamId), [114, 117])
+})
+
+test('orderBySentence: a sentence naming neither club keeps the feed order', async () => {
+  const { orderBySentence } = await import('../src/api/tradeDeadline.js')
+  const trade = { cutline: ['Lake Elsinore Storm traded SS Jordy Barley to Fredericksburg Nationals.'], teams: [{ teamId: 135 }, { teamId: 120 }] }
+  assert.deepEqual(orderBySentence(trade).map((s) => s.teamId), [135, 120])
+})
