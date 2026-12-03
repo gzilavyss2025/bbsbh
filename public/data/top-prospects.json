@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T05:48:15.651Z",
+  "generatedAt": "2026-12-03T08:18:19.074Z",
   "source": "https://www.mlb.com/prospects/stats/top-prospects",
   "orgSource": "https://www.mlb.com/prospects/stats/top-prospects?type=all&minPA=1",
   "count": 96,
@@ -553,7 +553,7 @@
       "position": "C",
       "levelRaw": "ALL (4)",
       "statLine": ".342, 17 HR, 99 RBI",
-      "age": 22,
+      "age": 23,
       "number": "18"
     },
     {
@@ -2007,7 +2007,7 @@
       "position": "CF",
       "levelRaw": "ALL (3)",
       "statLine": ".262, 5 HR, 38 RBI",
-      "age": 24,
+      "age": 25,
       "topRank": null
     },
     {
@@ -2275,7 +2275,7 @@
       "topRank": null
     },
     {
-      "orgRank": 14,
+      "orgRank": 15,
       "playerId": 806985,
       "name": "Yoeilin Cespedes",
       "teamId": 111,
@@ -2287,7 +2287,7 @@
       "topRank": null
     },
     {
-      "orgRank": 15,
+      "orgRank": 16,
       "playerId": 815071,
       "name": "Marcus Phillips",
       "teamId": 111,
@@ -2299,7 +2299,7 @@
       "topRank": null
     },
     {
-      "orgRank": 16,
+      "orgRank": 17,
       "playerId": 687762,
       "name": "Blake Wehunt",
       "teamId": 111,
@@ -2311,7 +2311,7 @@
       "topRank": null
     },
     {
-      "orgRank": 17,
+      "orgRank": 18,
       "playerId": 695721,
       "name": "Gage Ziehl",
       "teamId": 111,
@@ -2323,7 +2323,7 @@
       "topRank": null
     },
     {
-      "orgRank": 18,
+      "orgRank": 19,
       "playerId": 832562,
       "name": "Dylan Brown",
       "teamId": 111,
@@ -2335,7 +2335,31 @@
       "topRank": null
     },
     {
-      "orgRank": 19,
+      "orgRank": 20,
+      "playerId": 807748,
+      "name": "Kannon Kemp",
+      "teamId": 111,
+      "team": "bos",
+      "position": "RHP",
+      "levelRaw": "ALL (2)",
+      "statLine": "38.2 IP, 6.28 ERA, 33 SO",
+      "age": 22,
+      "topRank": null
+    },
+    {
+      "orgRank": 21,
+      "playerId": 824558,
+      "name": "Alex Conover",
+      "teamId": 111,
+      "team": "bos",
+      "position": "OF",
+      "levelRaw": "A",
+      "statLine": ".263, 2 HR, 17 RBI",
+      "age": 21,
+      "topRank": null
+    },
+    {
+      "orgRank": 22,
       "playerId": 702540,
       "name": "Mikey Romero",
       "teamId": 111,
@@ -2347,7 +2371,7 @@
       "topRank": null
     },
     {
-      "orgRank": 20,
+      "orgRank": 23,
       "playerId": 699151,
       "name": "Jedixson Paez",
       "teamId": 111,
@@ -2359,7 +2383,7 @@
       "topRank": null
     },
     {
-      "orgRank": 21,
+      "orgRank": 24,
       "playerId": 836605,
       "name": "Dawvris Brito",
       "teamId": 111,
@@ -2371,7 +2395,7 @@
       "topRank": null
     },
     {
-      "orgRank": 22,
+      "orgRank": 25,
       "playerId": 813400,
       "name": "Jack Winnay",
       "teamId": 111,
@@ -2383,7 +2407,7 @@
       "topRank": null
     },
     {
-      "orgRank": 23,
+      "orgRank": 26,
       "playerId": 808269,
       "name": "Gerardo Rodriguez",
       "teamId": 111,
@@ -2395,7 +2419,7 @@
       "topRank": null
     },
     {
-      "orgRank": 24,
+      "orgRank": 27,
       "playerId": 701326,
       "name": "Luke Heyman",
       "teamId": 111,
@@ -2407,7 +2431,7 @@
       "topRank": null
     },
     {
-      "orgRank": 25,
+      "orgRank": 28,
       "playerId": 702517,
       "name": "Mason White",
       "teamId": 111,
@@ -2419,7 +2443,7 @@
       "topRank": null
     },
     {
-      "orgRank": 26,
+      "orgRank": 29,
       "playerId": 683093,
       "name": "Hayden Mullins",
       "teamId": 111,
@@ -2431,7 +2455,7 @@
       "topRank": null
     },
     {
-      "orgRank": 27,
+      "orgRank": 30,
       "playerId": 694194,
       "name": "Miguel Bleis",
       "teamId": 111,
@@ -2440,42 +2464,6 @@
       "levelRaw": "AA",
       "statLine": ".235, 13 HR, 38 RBI",
       "age": 22,
-      "topRank": null
-    },
-    {
-      "orgRank": 28,
-      "playerId": 703190,
-      "name": "Johanfran Garcia",
-      "teamId": 111,
-      "team": "bos",
-      "position": "C",
-      "levelRaw": "AA",
-      "statLine": ".284, 18 HR, 55 RBI",
-      "age": 21,
-      "topRank": null
-    },
-    {
-      "orgRank": 29,
-      "playerId": 836613,
-      "name": "Garielvin Silverio",
-      "teamId": 111,
-      "team": "bos",
-      "position": "OF",
-      "levelRaw": "ROK",
-      "statLine": ".260, 5 HR, 33 RBI",
-      "age": 18,
-      "topRank": null
-    },
-    {
-      "orgRank": 30,
-      "playerId": 694057,
-      "name": "Yordanny Monegro",
-      "teamId": 111,
-      "team": "bos",
-      "position": "RHP",
-      "levelRaw": "ALL (2)",
-      "statLine": "6.2 IP, 4.05 ERA, 8 SO",
-      "age": 24,
       "topRank": null
     },
     {
@@ -4292,6 +4280,18 @@
     },
     {
       "orgRank": 18,
+      "playerId": 690972,
+      "name": "Joey Dixon",
+      "teamId": 117,
+      "team": "hou",
+      "position": "RHP",
+      "levelRaw": "A",
+      "statLine": "6.1 IP, 2.84 ERA, 14 SO",
+      "age": 24,
+      "topRank": null
+    },
+    {
+      "orgRank": 19,
       "playerId": 826315,
       "name": "Cole Hertzler",
       "teamId": 117,
@@ -4303,7 +4303,7 @@
       "topRank": null
     },
     {
-      "orgRank": 20,
+      "orgRank": 21,
       "playerId": 830004,
       "name": "Juan Fraide",
       "teamId": 117,
@@ -4315,7 +4315,7 @@
       "topRank": null
     },
     {
-      "orgRank": 21,
+      "orgRank": 22,
       "playerId": 801075,
       "name": "Walker Janek",
       "teamId": 117,
@@ -4327,7 +4327,7 @@
       "topRank": null
     },
     {
-      "orgRank": 22,
+      "orgRank": 23,
       "playerId": 830769,
       "name": "Nick Potter",
       "teamId": 117,
@@ -4339,7 +4339,7 @@
       "topRank": null
     },
     {
-      "orgRank": 23,
+      "orgRank": 24,
       "playerId": 813844,
       "name": "Will Bush",
       "teamId": 117,
@@ -4351,7 +4351,7 @@
       "topRank": null
     },
     {
-      "orgRank": 24,
+      "orgRank": 25,
       "playerId": 806494,
       "name": "Kam Durnin",
       "teamId": 117,
@@ -4360,18 +4360,6 @@
       "levelRaw": "A",
       "statLine": ".267, 2 HR, 10 RBI",
       "age": 22,
-      "topRank": null
-    },
-    {
-      "orgRank": 25,
-      "playerId": 825479,
-      "name": "Luis De Leon",
-      "teamId": 117,
-      "team": "hou",
-      "position": "C",
-      "levelRaw": "ALL (2)",
-      "statLine": ".342, 4 HR, 27 RBI",
-      "age": 19,
       "topRank": null
     },
     {
@@ -6427,7 +6415,7 @@
       "topRank": null
     },
     {
-      "orgRank": 9,
+      "orgRank": 8,
       "playerId": 837088,
       "name": "Lan-Hong Su",
       "teamId": 135,
@@ -6439,7 +6427,7 @@
       "topRank": null
     },
     {
-      "orgRank": 10,
+      "orgRank": 9,
       "playerId": 834240,
       "name": "Ryan Wideman",
       "teamId": 135,
@@ -6451,7 +6439,7 @@
       "topRank": null
     },
     {
-      "orgRank": 11,
+      "orgRank": 10,
       "playerId": 815894,
       "name": "Jorge Quintana",
       "teamId": 135,
@@ -6463,7 +6451,7 @@
       "topRank": null
     },
     {
-      "orgRank": 12,
+      "orgRank": 11,
       "playerId": 692294,
       "name": "Luis Gutierrez",
       "teamId": 135,
@@ -6475,19 +6463,7 @@
       "topRank": null
     },
     {
-      "orgRank": 13,
-      "playerId": 807748,
-      "name": "Kannon Kemp",
-      "teamId": 135,
-      "team": "sd",
-      "position": "RHP",
-      "levelRaw": "ALL (2)",
-      "statLine": "38.2 IP, 6.28 ERA, 33 SO",
-      "age": 22,
-      "topRank": null
-    },
-    {
-      "orgRank": 14,
+      "orgRank": 12,
       "playerId": 695247,
       "name": "Jagger Haynes",
       "teamId": 135,
@@ -6499,7 +6475,7 @@
       "topRank": null
     },
     {
-      "orgRank": 15,
+      "orgRank": 13,
       "playerId": 826466,
       "name": "Winyer Chourio",
       "teamId": 135,
@@ -6511,7 +6487,7 @@
       "topRank": null
     },
     {
-      "orgRank": 16,
+      "orgRank": 14,
       "playerId": 827463,
       "name": "Jesus A. Castro",
       "teamId": 135,
@@ -6523,7 +6499,7 @@
       "topRank": null
     },
     {
-      "orgRank": 17,
+      "orgRank": 15,
       "playerId": 806495,
       "name": "Kale Fountain",
       "teamId": 135,
@@ -6535,7 +6511,7 @@
       "topRank": null
     },
     {
-      "orgRank": 18,
+      "orgRank": 16,
       "playerId": 823745,
       "name": "Michael Salina",
       "teamId": 135,
@@ -6547,7 +6523,7 @@
       "topRank": null
     },
     {
-      "orgRank": 19,
+      "orgRank": 17,
       "playerId": 701682,
       "name": "Braedon Karpathios",
       "teamId": 135,
@@ -6559,7 +6535,7 @@
       "topRank": null
     },
     {
-      "orgRank": 20,
+      "orgRank": 18,
       "playerId": 835215,
       "name": "Robbie Lavey",
       "teamId": 135,
@@ -6571,19 +6547,7 @@
       "topRank": null
     },
     {
-      "orgRank": 21,
-      "playerId": 824558,
-      "name": "Alex Conover",
-      "teamId": 135,
-      "team": "sd",
-      "position": "OF",
-      "levelRaw": "A",
-      "statLine": ".263, 2 HR, 17 RBI",
-      "age": 21,
-      "topRank": null
-    },
-    {
-      "orgRank": 22,
+      "orgRank": 19,
       "playerId": 805225,
       "name": "Nu'u Contrades",
       "teamId": 135,
@@ -6595,7 +6559,7 @@
       "topRank": null
     },
     {
-      "orgRank": 23,
+      "orgRank": 20,
       "playerId": 835315,
       "name": "Diego Serna",
       "teamId": 135,
@@ -6607,7 +6571,7 @@
       "topRank": null
     },
     {
-      "orgRank": 24,
+      "orgRank": 21,
       "playerId": 833008,
       "name": "Truitt Madonna",
       "teamId": 135,
@@ -6619,7 +6583,7 @@
       "topRank": null
     },
     {
-      "orgRank": 25,
+      "orgRank": 22,
       "playerId": 801507,
       "name": "Jake Cunningham",
       "teamId": 135,
@@ -6631,7 +6595,7 @@
       "topRank": null
     },
     {
-      "orgRank": 26,
+      "orgRank": 23,
       "playerId": 801932,
       "name": "Alex McCoy",
       "teamId": 135,
@@ -6643,7 +6607,7 @@
       "topRank": null
     },
     {
-      "orgRank": 27,
+      "orgRank": 24,
       "playerId": 702601,
       "name": "Lamar King Jr.",
       "teamId": 135,
@@ -6655,7 +6619,7 @@
       "topRank": null
     },
     {
-      "orgRank": 28,
+      "orgRank": 25,
       "playerId": 701837,
       "name": "Kavares Tears",
       "teamId": 135,
@@ -6667,7 +6631,7 @@
       "topRank": null
     },
     {
-      "orgRank": 29,
+      "orgRank": 26,
       "playerId": 840332,
       "name": "Joe Tiroly",
       "teamId": 135,
@@ -6679,7 +6643,7 @@
       "topRank": null
     },
     {
-      "orgRank": 30,
+      "orgRank": 27,
       "playerId": 695256,
       "name": "Josh Mallitz",
       "teamId": 135,
@@ -6688,6 +6652,42 @@
       "levelRaw": "AA",
       "statLine": "61.2 IP, 4.09 ERA, 63 SO",
       "age": 25,
+      "topRank": null
+    },
+    {
+      "orgRank": 28,
+      "playerId": 813664,
+      "name": "Justin DeCriscio",
+      "teamId": 135,
+      "team": "sd",
+      "position": "SS",
+      "levelRaw": "ALL (3)",
+      "statLine": ".270, 13 HR, 59 RBI",
+      "age": 23,
+      "topRank": null
+    },
+    {
+      "orgRank": 29,
+      "playerId": 701617,
+      "name": "Ian Koenig",
+      "teamId": 135,
+      "team": "sd",
+      "position": "RHP",
+      "levelRaw": "ALL (2)",
+      "statLine": "148.1 IP, 4.19 ERA, 120 SO",
+      "age": 25,
+      "topRank": null
+    },
+    {
+      "orgRank": 30,
+      "playerId": 678184,
+      "name": "Garrett Hawkins",
+      "teamId": 135,
+      "team": "sd",
+      "position": "RHP",
+      "levelRaw": "ALL (2)",
+      "statLine": "54.1 IP, 5.47 ERA, 65 SO",
+      "age": 26,
       "topRank": null
     },
     {
@@ -6871,7 +6871,7 @@
       "topRank": null
     },
     {
-      "orgRank": 18,
+      "orgRank": 17,
       "playerId": 810897,
       "name": "Charlie Beilenson",
       "teamId": 136,
@@ -6883,7 +6883,7 @@
       "topRank": null
     },
     {
-      "orgRank": 19,
+      "orgRank": 18,
       "playerId": 801126,
       "name": "Brock Rodden",
       "teamId": 136,
@@ -6895,7 +6895,7 @@
       "topRank": null
     },
     {
-      "orgRank": 20,
+      "orgRank": 19,
       "playerId": 823764,
       "name": "Colton Shaw",
       "teamId": 136,
@@ -6907,7 +6907,7 @@
       "topRank": null
     },
     {
-      "orgRank": 21,
+      "orgRank": 20,
       "playerId": 805220,
       "name": "Lucas Kelly",
       "teamId": 136,
@@ -6919,7 +6919,7 @@
       "topRank": null
     },
     {
-      "orgRank": 22,
+      "orgRank": 21,
       "playerId": 805517,
       "name": "Jackson Steensma",
       "teamId": 136,
@@ -6931,7 +6931,7 @@
       "topRank": null
     },
     {
-      "orgRank": 23,
+      "orgRank": 22,
       "playerId": 836609,
       "name": "Gregory Pio",
       "teamId": 136,
@@ -6943,7 +6943,7 @@
       "topRank": null
     },
     {
-      "orgRank": 24,
+      "orgRank": 23,
       "playerId": 814822,
       "name": "Henry Ford",
       "teamId": 136,
@@ -6955,7 +6955,7 @@
       "topRank": null
     },
     {
-      "orgRank": 25,
+      "orgRank": 24,
       "playerId": 692039,
       "name": "Carlos Jimenez",
       "teamId": 136,
@@ -6967,7 +6967,7 @@
       "topRank": null
     },
     {
-      "orgRank": 26,
+      "orgRank": 25,
       "playerId": 702522,
       "name": "Aiden Taurek",
       "teamId": 136,
@@ -6979,7 +6979,7 @@
       "topRank": null
     },
     {
-      "orgRank": 27,
+      "orgRank": 26,
       "playerId": 692137,
       "name": "L.P. Langevin",
       "teamId": 136,
@@ -6991,7 +6991,7 @@
       "topRank": null
     },
     {
-      "orgRank": 28,
+      "orgRank": 27,
       "playerId": 808750,
       "name": "Casey Hintz",
       "teamId": 136,
@@ -7003,7 +7003,7 @@
       "topRank": null
     },
     {
-      "orgRank": 30,
+      "orgRank": 29,
       "playerId": 837869,
       "name": "Jarvis Gomez",
       "teamId": 136,
@@ -7012,6 +7012,18 @@
       "levelRaw": "ROK",
       "statLine": ".368, 6 HR, 46 RBI",
       "age": 17,
+      "topRank": null
+    },
+    {
+      "orgRank": 30,
+      "playerId": 803734,
+      "name": "Hayden Yost",
+      "teamId": 136,
+      "team": "sea",
+      "position": "OF",
+      "levelRaw": "A",
+      "statLine": ".298, 7 HR, 25 RBI",
+      "age": 21,
       "topRank": null
     },
     {
@@ -7707,7 +7719,7 @@
       "position": "C",
       "levelRaw": "ALL (4)",
       "statLine": ".342, 17 HR, 99 RBI",
-      "age": 22,
+      "age": 23,
       "topRank": 46
     },
     {
@@ -9800,14 +9812,14 @@
     },
     {
       "orgRank": 30,
-      "playerId": 807747,
-      "name": "Rikuu Nishida",
+      "playerId": 808696,
+      "name": "Stiven Flores",
       "teamId": 145,
       "team": "cws",
-      "position": "RF",
-      "levelRaw": "ALL (3)",
-      "statLine": ".282, 1 HR, 36 RBI",
-      "age": 25,
+      "position": "C",
+      "levelRaw": "A",
+      "statLine": ".277, 3 HR, 63 RBI",
+      "age": 20,
       "topRank": null
     },
     {
@@ -10327,7 +10339,7 @@
       "topRank": null
     },
     {
-      "orgRank": 20,
+      "orgRank": 21,
       "playerId": 806121,
       "name": "Mac Heuer",
       "teamId": 147,
@@ -10339,7 +10351,7 @@
       "topRank": null
     },
     {
-      "orgRank": 21,
+      "orgRank": 22,
       "playerId": 694696,
       "name": "Cade Smith",
       "teamId": 147,
@@ -10351,7 +10363,7 @@
       "topRank": null
     },
     {
-      "orgRank": 22,
+      "orgRank": 23,
       "playerId": 821043,
       "name": "Richard Matic",
       "teamId": 147,
@@ -10363,7 +10375,7 @@
       "topRank": null
     },
     {
-      "orgRank": 23,
+      "orgRank": 24,
       "playerId": 815147,
       "name": "Wilson Rodriguez",
       "teamId": 147,
@@ -10375,7 +10387,7 @@
       "topRank": null
     },
     {
-      "orgRank": 24,
+      "orgRank": 25,
       "playerId": 701778,
       "name": "Jace Avina",
       "teamId": 147,
@@ -10387,7 +10399,7 @@
       "topRank": null
     },
     {
-      "orgRank": 26,
+      "orgRank": 27,
       "playerId": 702036,
       "name": "Tony Rossi",
       "teamId": 147,
@@ -10399,7 +10411,7 @@
       "topRank": null
     },
     {
-      "orgRank": 27,
+      "orgRank": 28,
       "playerId": 694341,
       "name": "Brendan Beck",
       "teamId": 147,
@@ -10408,18 +10420,6 @@
       "levelRaw": "ALL (2)",
       "statLine": "148.0 IP, 3.53 ERA, 164 SO",
       "age": 28,
-      "topRank": null
-    },
-    {
-      "orgRank": 28,
-      "playerId": 692657,
-      "name": "Omar Alfonzo",
-      "teamId": 147,
-      "team": "nyy",
-      "position": "C",
-      "levelRaw": "ALL (4)",
-      "statLine": ".200, 10 HR, 45 RBI",
-      "age": 23,
       "topRank": null
     },
     {
