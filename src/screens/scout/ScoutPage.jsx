@@ -35,6 +35,7 @@ import { ZonesPanel } from './zones/ZonesPanel.jsx'
 import { SpotTiles } from './zones/MapParts.jsx'
 import { hottestRegion, spotShares } from './zones/callout.js'
 import { MeetingsPanel } from './meetings/MeetingsPanel.jsx'
+import { RollPanel } from './roll/RollPanel.jsx'
 
 // THE MATCHUP SCOUT (#1410, #1411, #1490; design docs/scout-design.md,
 // ADR-0093, ADR-0095, ADR-0099). Pick a pitcher and a hitter. Top to bottom:
@@ -43,7 +44,8 @@ import { MeetingsPanel } from './meetings/MeetingsPanel.jsx'
 // (ADR-0118): EDGE (who the matchup favors, by pitch type and by location),
 // PITCHES (the pills and the ledger), WHERE (where he throws and where the
 // hitter does damage) and MEETINGS (every past plate appearance, pitch by
-// pitch). The scene and every section share one selection (`?pitch=`).
+// pitch), then ROLL (one dice-style plate appearance from both season
+// lines, roll/RollPanel.jsx). The scene and every section share one selection (`?pitch=`).
 //
 // AN OPEN SURFACE (ADR-0034): no SealBox, and none may be added. Everything
 // here is a season aggregate over final games, except the meetings, which
@@ -207,6 +209,12 @@ export function ScoutPage({ pitcherId, hitterId, asOf, scope, pitch, hand: handP
               />
             </>
           ),
+        },
+        {
+          key: 'scout-roll',
+          label: 'Roll',
+          show: data.season != null,
+          node: <RollPanel hitter={data.hitter} pitcher={data.pitcher} season={data.season} />,
         },
         {
           key: 'scout-meet',

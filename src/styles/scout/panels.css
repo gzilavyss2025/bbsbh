@@ -165,3 +165,24 @@ body:has(.screen.scout) {
 .scout__section {
   scroll-margin-top: 68px; /* the jump bar's height, see BAR_H in ScoutPage.jsx */
 }
+
+/* The Roll section (screens/scout/roll/RollPanel.jsx); Cluster lays it out. */
+.scout-roll__result {
+  margin-top: var(--space-3);
+}
+.scout-roll__mark {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--fs-num-xl);
+  color: var(--text-body);
+}
+.scout-roll__label {
+  color: var(--text-muted);
+}
+.scout-roll__log {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+}
