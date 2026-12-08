@@ -1327,6 +1327,10 @@
       "class": "cutoff-gated",
       "why": "The Matchup Scout pitch modal's film lookup (#1490): the playId of each pitch in one PAST meeting, from the statsapi play-by-play pruned by `fields=` to atBatIndex, isPitch and playId, so no score, count, result or text reaches the browser. Safe only for the date asked: `fetchPlayIds` refuses a game dated on or after the cutoff (today, or `?d=`) or on or after the baseball today, so it never reads a live game. Its callers hand it only games the head-to-head already listed under the same cutoff. The clip it leads to carries a scorebug: on this open page (ADR-0034) that is a final, past game's score (ADR-0095)."
     },
+    "scout/rollLines.js": {
+      "class": "spoiler-free",
+      "why": "The Matchup Scout's Roll section: one hitter's and one pitcher's regular-season line and the league's (summed from the 30 clubs' season pitching), for a dice-style plate-appearance roller. Season aggregates, a stat line and not a score, on an open surface (ADR-0034), so no seal and no cutoff."
+    },
     "scout/hitterGrid.js": {
       "class": "spoiler-free",
       "why": "The Matchup Scout's hitter-grid reader: a hitter's season sums per pitch type, pitcher hand and 5x5 cell (pitches, swings, whiffs, PA-ending pitches, the xwOBA (est.) numerator), over games already final, built by the nightly sweep before the day's games. A cell count is not a line and not a running score; same footing as command/map.js. The Scout is an open surface (ADR-0034), so no SealBox and no cutoff."
