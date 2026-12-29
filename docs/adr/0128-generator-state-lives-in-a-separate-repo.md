@@ -57,12 +57,15 @@ raw `scripts/data/season-checkpoints/` files (4.5 MB) moved to `bbsbh-state` too
 scripts and one hand-run generator read them. The scripts, findings and notes beside the panels
 stay here.
 
-**One rule replaced the mirror** for every state file, the dumps included. `.state/` holds each
-file as this checkout last synced it. A local file equal to that is an old copy, so `pull` takes
+**One rule replaced the mirror** for every state file, the dumps included. A record in
+`.state/.git/` holds each file's hash as this checkout last synced it, written only when a pull or
+push has finished. A local file equal to that is an old copy, so `pull` takes
 the newer one, deletes included. A local file that differs was edited here, so `pull` keeps and
-names it, and `push` sends it. `push` never deletes: a file is removed for good in the state repo
-itself. No generator deletes a dump or an archive file, so nothing relied on the old deletes. A
-file changed both here and by another run stops the push. The mirror could not tell an old copy
+names it, and `push` sends it. `push` never deletes. No generator deletes a dump.
+`gen-callouts.mjs` replaces an archived date's folder when it re-runs that date, so a file the new
+folder lacks stays in the state repo. To remove one for good, run `git -C .state rm <file>`,
+commit and push there, then pull here. A dump of any size is sent, or the push fails; only
+research files over 50 MB stay local. A file changed both here and by another run stops the push. The mirror could not tell an old copy
 from an edit, so a push from a stale or partial checkout could drop or revert files.
 `test/state-repo.test.js` pins this against a throwaway repo.
 
