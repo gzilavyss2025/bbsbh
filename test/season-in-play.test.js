@@ -1,7 +1,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
-import { fetchSeasonInPlay, seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { fetchSeasonInPlay, fileIsNewer, seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
 
 // statsapi's 2027 row has regularSeasonStartDate in late March; this is the
 // shape the helper reads (fields=seasons,seasonId,regularSeasonStartDate).
@@ -76,5 +78,25 @@ test('the ungated nightly season boards never default to the calendar year', () 
   for (const f of ['gen-savant-matchup', 'gen-prospect-trend', 'gen-minors-leaders']) {
     const src = readFileSync(new URL(`../scripts/${f}.mjs`, import.meta.url), 'utf8')
     assert.match(src, /const season = await fetchSeasonInPlay\(/, f)
+  }
+})
+
+// Triple-A opens before April 1. A failed season-row read in between answers last season, and
+// the minors boards are complete for it, so they would overwrite the new season's live files.
+test('fileIsNewer is true only when the file on disk names a later season', async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'season-')), 'board.json')
+  assert.equal(await fileIsNewer(file, 2026), false, 'no file yet')
+  writeFileSync(file, JSON.stringify({ season: 2027 }))
+  assert.equal(await fileIsNewer(file, 2026), true)
+  assert.equal(await fileIsNewer(file, 2027), false)
+  assert.equal(await fileIsNewer(file, 2028), false)
+  writeFileSync(file, JSON.stringify({ dataThrough: '2027-03-27' }))
+  assert.equal(await fileIsNewer(file, 2026), false, 'a file from before the field')
+})
+
+test('both minors boards check the file on disk before they write', () => {
+  for (const f of ['gen-prospect-trend', 'gen-minors-leaders']) {
+    const src = readFileSync(new URL(`../scripts/${f}.mjs`, import.meta.url), 'utf8')
+    assert.match(src, /if \(await fileIsNewer\(out, season\)\)/, f)
   }
 })

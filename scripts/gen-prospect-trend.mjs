@@ -51,7 +51,7 @@ import { buildPopulations, snapshotRow, movementSince, historyRow, lastChangeDat
 import { fetchLevelAverageAges } from './lib/prospectAgeBenchmark.mjs'
 import { openDb, dumpGroup, repeatsPrevious } from './lib/db.js'
 import { writeJsonAtomic } from './lib/io.js'
-import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
+import { fetchSeasonInPlay, fileIsNewer } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const topProspectsFile = join(here, '..', 'public', 'data', 'top-prospects.json')
@@ -124,6 +124,10 @@ function exportJson(db, rows, levelAverageAge, asOf, today) {
 }
 
 async function main() {
+  if (await fileIsNewer(out, season)) {
+    console.log(`skipped ${out} — it holds a later season than ${season}`)
+    return
+  }
   const prospectIds = await loadProspectIds()
   if (!prospectIds.size) {
     console.log('gen-prospect-trend: no prospects in top-prospects.json yet, skipping')
