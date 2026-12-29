@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
+import { readFileSync } from 'node:fs'
+import { fetchSeasonInPlay, seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
 
 // statsapi's 2027 row has regularSeasonStartDate in late March; this is the
 // shape the helper reads (fields=seasons,seasonId,regularSeasonStartDate).
@@ -44,4 +45,36 @@ test('a row for another year, or with no start date, is not read', () => {
 test('a bad day is an error, not a guess', () => {
   assert.throws(() => seasonInPlay('2027-1-5', row2027), TypeError)
   assert.throws(() => seasonInPlay(undefined, row2027), TypeError)
+})
+
+// January 1, 2027: Savant and the minors answer a 2027 request with nothing. A generator that
+// asks for the calendar year then fails, or keeps a file whose stamp ages past the freshness check.
+test('fetchSeasonInPlay reads the season row of the sport it is given', async () => {
+  const real = globalThis.fetch
+  const urls = []
+  const starts = { 1: '2027-03-24', 11: '2027-03-26' }
+  globalThis.fetch = async (url) => {
+    urls.push(String(url))
+    const sportId = new URL(url).searchParams.get('sportId')
+    const body = { seasons: [{ seasonId: '2027', regularSeasonStartDate: starts[sportId] }] }
+    return { ok: true, status: 200, json: async () => body, text: async () => JSON.stringify(body) }
+  }
+  try {
+    const day = (d) => new Date(`${d}T08:17:00Z`)
+    assert.equal(await fetchSeasonInPlay(day('2027-01-01')), 2026)
+    assert.equal(await fetchSeasonInPlay(day('2027-01-01'), { sportId: 11 }), 2026)
+    assert.equal(await fetchSeasonInPlay(day('2027-03-25')), 2027)
+    assert.equal(await fetchSeasonInPlay(day('2027-03-25'), { sportId: 11 }), 2026, 'Triple-A opens on the 26th')
+    assert.equal(await fetchSeasonInPlay(day('2027-03-26'), { sportId: 11 }), 2027)
+    assert.ok(urls.some((u) => u.includes('sportId=11')))
+  } finally {
+    globalThis.fetch = real
+  }
+})
+
+test('the ungated nightly season boards never default to the calendar year', () => {
+  for (const f of ['gen-savant-matchup', 'gen-prospect-trend', 'gen-minors-leaders']) {
+    const src = readFileSync(new URL(`../scripts/${f}.mjs`, import.meta.url), 'utf8')
+    assert.match(src, /const season = await fetchSeasonInPlay\(/, f)
+  }
 })
