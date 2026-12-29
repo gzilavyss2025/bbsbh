@@ -8,13 +8,9 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import {
   EASE_OUT,
-  EASE_STAMP,
-  EASE_UNFOLD,
   cubicBezier,
   easeOut,
   easeOutQuart,
-  easeStamp,
-  easeUnfold,
 } from '../src/lib/motion/curves.js'
 import * as glide from '../src/lib/scorecard/glide.js'
 import { ruleBody, stripComments } from './helpers/css.js'
@@ -31,11 +27,6 @@ const decl = (body, property) =>
     ?.slice(property.length + 1)
     .trim()
 
-test('EASE_STAMP and EASE_UNFOLD are the --ease-stamp and --ease-unfold tokens', () => {
-  assert.deepEqual(points('ease-stamp'), EASE_STAMP)
-  assert.deepEqual(points('ease-unfold'), EASE_UNFOLD)
-})
-
 test('EASE_OUT is the --ease-out token', () => {
   assert.deepEqual(points('ease-out'), EASE_OUT)
   assert.equal(easeOut(0.5), cubicBezier(...EASE_OUT)(0.5))
@@ -45,23 +36,6 @@ test('cubicBezier moved: glide.js re-exports the one in lib/motion/curves.js', (
   assert.equal(glide.cubicBezier, cubicBezier)
   // The glide's own curve still reads --ease-out through it.
   assert.equal(glide.easeOut(0.5), cubicBezier(...glide.EASE_OUT)(0.5))
-})
-
-test('easeStamp and easeUnfold run from 0 to 1, never fall and never overshoot', () => {
-  for (const ease of [easeStamp, easeUnfold]) {
-    assert.equal(ease(0), 0)
-    assert.equal(ease(1), 1)
-    let was = 0
-    for (let i = 1; i <= 100; i += 1) {
-      const y = ease(i / 100)
-      assert.ok(y >= was && y <= 1, `at ${i / 100}`)
-      was = y
-    }
-  }
-})
-
-test('easeStamp is front-loaded: most of the move is done by the middle', () => {
-  assert.ok(easeStamp(0.5) > 0.85, `easeStamp(0.5) = ${easeStamp(0.5)}`)
 })
 
 test('easeOutQuart is the canvas eo: 1 - (1 - t)^4, clamped', () => {

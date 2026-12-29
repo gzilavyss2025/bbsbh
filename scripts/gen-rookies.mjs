@@ -36,7 +36,7 @@
 //
 // Runs on a cron via .github/workflows/update-nightly-data.yml. Also by hand:
 //   node scripts/gen-rookies.mjs
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { readJsonOr, writeJsonAtomic } from './lib/io.js'
 import { writeRookieShards } from './lib/rookie-shards.mjs'
 import { ALL_MLB_TEAM_IDS } from '../src/lib/teams.js'
@@ -46,6 +46,7 @@ import { findCrossingSeason, crossingDateFromGameLog } from './lib/rookie-crossi
 
 const here = import.meta.dirname
 const out = join(here, '..', 'scripts', 'data', 'build-only', 'rookies.json')
+const publicData = join(here, '..', 'public', 'data') // the shards are the app's; the master is not
 
 // Run an async mapper across items with a small concurrency cap (be polite to
 // statsapi). Mirrors gen-milestones.mjs's helper.
@@ -140,7 +141,7 @@ existing.generatedAt = new Date().toISOString()
 await writeJsonAtomic(out, existing)
 // The master file above is the append-only record; the app reads the derived
 // shards under public/data/rookies/ instead (see scripts/lib/rookie-shards.mjs).
-const shards = await writeRookieShards(dirname(out), existing)
+const shards = await writeRookieShards(publicData, existing)
 console.log(
   `wrote ${out} (${Object.keys(existing.players).length} players total, checked ${toCheck.length} open candidates, ${added} newly added, ${closed} newly closed)`,
 )

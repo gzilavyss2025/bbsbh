@@ -73,7 +73,6 @@ const ALLOWLIST = {
   'src/api/milb/history.js#historicalClubName': 'Deliberately staged ahead of its first caller — the function\'s own header comment says "Not yet wired into any screen (no historical logo art exists yet)"; it is exposed for a future pass, not forgotten.',
   'src/lib/colors/milbColors.js#MILB_COLORS': 'Re-exported on purpose ("so every existing MiLB caller ... still has one import for \'MiLB colors\'") even though every current caller happens to import it from brandColors.js instead. Kept open as the intended single entry point.',
   'src/lib/colors/milbColors.js#MILB_RESEARCHED_PAIRS': 'Same re-export as MILB_COLORS above, same file, same rationale.',
-  'src/lib/wpa/wpaBandColors.js#WPA_PLOT_SIZE': 'Declared "exported so Team Identity Lab\'s WPA preview can render its tile pattern at TRUE size" — the lab does not currently read it (comment may be ahead of the wiring), flagged for a maintainer to confirm rather than deleted blind.',
 }
 
 // Several exports of one file that share a reason: { 'path#name': reason }.
@@ -82,22 +81,14 @@ const staged = (file, names, why) => Object.fromEntries(names.map((n) => [`${fil
 Object.assign(
   ALLOWLIST,
   staged('src/api/gameday/moments/moments.js', ['levelFor', 'momentsForPlay'], '(#2574) staged: Gameday\'s moments dial waits for its screen. Only test/gameday-moments.test.js uses it today.'),
-  staged('src/api/savant/attackAngle.js', ['fetchAttackAngles'], 'Phase C data fetch of the contact replay (docs/contact-replay.md, row C), kept with the replay models listed below; the replay card is deleted, so nothing calls it. test/savant-attack-angle.test.js.'),
   staged('src/api/boxlines/careerSplits.js', ['DOOR_COLUMNS_WIDE', 'DOOR_EMPHASIS'], 'Card column vocabulary (ADR-0073) that names doorCells({ wide }) and the inked cell; no screen reads it today. Pinned against doorCells in test/splits-part-a.test.js and test/boxlines-card-facets.test.js.'),
   staged('src/api/game/fetch.js', ['resetPitcherReads'], 'test seam: clears the pitcher-read memos between cases, test/pitcher-card-data.test.js.'),
   staged('src/api/scout/rosterStats.js', ['resetRosterReads'], 'test seam: clears the roster-read memo between cases, test/world-series/roster-card.test.js.'),
   staged('src/lib/headshot/retry.js', ['resetSiloMisses'], 'test seam: clears the silo-miss set between cases, test/headshot.test.js.'),
   staged('src/lib/ballpark/layout/fenceShape.js', ['fenceProblems'], 'test seam: validates every live ballpark outline, test/ballpark-layouts.test.js.'),
   staged('src/lib/ballpark/layout/resolveLayout.js', ['allBallparkLayouts'], 'test seam: walks every live ballpark layout (coverage report and tests), test/ballpark-layouts.test.js and three more.'),
-  staged('src/lib/pitcherCard/replaySteps.js', ['replaySteps', 'countAt', 'basesAt'], 'Kept on purpose with their tests: the pure models behind the deleted at-bat replay (src/components/playbyplay/CLAUDE.md, docs/contact-replay.md).'),
-  staged('src/lib/pitcherCard/contactDraw.js', ['apexLabel', 'distanceLabel', 'sidePathFor'], 'Kept on purpose with their tests: the deleted at-bat replay\'s side view (src/components/playbyplay/CLAUDE.md, docs/contact-replay.md).'),
-  staged('src/lib/pitcherCard/atBat.js', ['markHomeRun'], 'Kept on purpose with its test: the deleted at-bat replay (src/components/playbyplay/CLAUDE.md, docs/contact-replay.md).'),
-  staged('src/lib/pitcherCard/quality.js', ['qualityFigures'], 'Kept on purpose with its test: the deleted at-bat replay (src/components/playbyplay/CLAUDE.md, docs/contact-replay.md).'),
-  staged('src/lib/pitcherCard/sideWall.js', ['wallAlong'], 'Kept on purpose with its test: the deleted at-bat replay (src/components/playbyplay/CLAUDE.md, docs/contact-replay.md).'),
-  staged('src/lib/motion/curves.js', ['easeStamp', 'easeUnfold'], 'Curves docs/contact-replay.md names for the kept replay models; pinned by test/motion-curves.test.js.'),
   staged('src/lib/contracts/parseMoney.js', ['parseMoneyCell'], 'Used by the .scratch contract build scripts (.scratch/contracts/, .scratch/team-success/), which sit outside this guard\'s roots; pinned by test/parse-money.test.js.'),
   staged('src/lib/contracts/positions.js', ['POSITIONS', 'resolveRole'], 'Used by the .scratch contract build scripts (.scratch/contracts-extensions/, .scratch/prospect-value/), which sit outside this guard\'s roots; pinned by test/contracts-positions.test.js.'),
-  staged('src/lib/runExpectancy.js', ['lookupEraRE'], 'Staged reader of the per-decade run-expectancy tables (docs/api/static-data.md); no screen reads per-count run expectancy yet. Pinned by test/run-expectancy-eras.test.js.'),
 )
 
 const allFiles = CORPUS_ROOTS.flatMap((root) => walk(join(ROOT, root), { skip: IGNORE_DIRS }))

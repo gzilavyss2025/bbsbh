@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { HIT_COORD_FT_PER_UNIT, HIT_COORD_ORIGIN } from '../src/lib/ballpark/hitProjection.js'
-import { battedPath, foulPath, isBunt, sideViewPath } from '../src/lib/pitcherCard/batted.js'
+import { battedPath, foulPath, isBunt } from '../src/lib/pitcherCard/batted.js'
 import { CENTRE_OFFSET, FOUL_OFFSET, WHIFF_OFFSET, YC, swingModel } from '../src/lib/pitcherCard/swing.js'
 
 const K = [0.3, YC, 2.6]
@@ -104,7 +104,6 @@ test('batted: no coordinates goes straight out, no distance and no coordinates s
 test('batted: no exit speed means no path; a hit under 40 mph is a bunt', () => {
   assert.equal(battedPath({ launchAngle: 20, distance: 200 }, K), null)
   assert.equal(battedPath(null, K), null)
-  assert.equal(sideViewPath(null), null)
   assert.equal(isBunt({ exitVelo: 39.9 }), true)
   assert.equal(isBunt({ exitVelo: 40 }), false)
   assert.equal(isBunt({ exitVelo: null }), false)
@@ -115,19 +114,4 @@ test('foul: the drawn foul starts at the contact point and runs back over the ca
   assert.equal(f.pos(0).join(), K.join())
   assert.ok(f.pos(0.1)[1] < K[1])
   assert.ok(f.pos(0.1)[2] > K[2])
-})
-
-test('sideView: the §7.1 scale (0 to 450 ft over 304 units, baseline at y = 80)', () => {
-  const s = sideViewPath(homer)
-  near(s.pos(0)[0], 16, 1e-9)
-  near(s.pos(0)[1], 80 - (3 * 304) / 450, 1e-9) // starts 3 ft up
-  near(s.pos(s.T)[0], 16 + (428 * 304) / 450, 1)
-  near(s.pos(s.T)[1], 80, 1e-6)
-  assert.ok(s.apex.ft > 60 && s.apex.y < s.pos(0)[1])
-  near(s.apex.y, 80 - (s.apex.ft * 304) / 450, 1e-9)
-})
-
-test('sideView: a grounder and a ball with no launch angle have no apex', () => {
-  assert.equal(sideViewPath({ exitVelo: 100, launchAngle: -5, distance: 150 }).apex, null)
-  assert.equal(sideViewPath({ exitVelo: 100, launchAngle: null, distance: 150 }).apex, null)
 })
