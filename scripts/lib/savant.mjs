@@ -36,14 +36,14 @@ export function num(v) {
 // `oz_swing_percent` is the chase rate here; `iz_swing_percent` and `obp` are
 // both accepted and both come back EMPTY (verified 2026-08-20). Verify any new
 // id against a live response before adding it.
-export async function fetchCustomBoard(type, { season, selections, min = 25, attempts = 4 }) {
+export async function fetchCustomBoard(type, { season, selections, min = 25, attempts = 4, allowEmpty = false }) {
   const url =
     `https://baseballsavant.mlb.com/leaderboard/custom` +
     `?year=${season}&type=${type}&filter=&min=${min}` +
     `&selections=${selections.join(',')}` +
     `&chart=false&x=k_percent&y=k_percent&r=no&chartType=beeswarm` +
     `&sort=k_percent&sortDir=desc&csv=true`
-  return fetchSavantCsv(`Savant custom ${type}`, url, { attempts })
+  return fetchSavantCsv(`Savant custom ${type}`, url, { attempts, allowEmpty, columns: ['player_id'] })
 }
 
 // Any Savant CSV leaderboard by full URL; the boards above and below are calls to it. The caller owns the URL, so it owns the trap
@@ -71,16 +71,22 @@ export async function fetchSavantCsv(label, url, { attempts = 4, columns = [], a
   return withRetry(read, { tries: attempts, delayMs: 2500, label })
 }
 
+// How many days into a season gen-savant-matchup.mjs's floors may still be out of reach. The last
+// one met is BATTER_PA_MIN below, 40 plate appearances against one pitch type. Against four-seamers
+// the first batter got there on day 18 in 2023, 21 in 2026, 30 in 2024 and 34 in 2025 at the latest
+// (read off Savant every 3-4 days). The last two seasons opened overseas, a week before the rest.
+export const MATCHUP_FLOOR_DAYS = 35
+
 // Savant's `pitch-arsenal-stats` leaderboard — a direct per-pitch-type join,
 // one row per (player_id, pitch_type), identical columns for both roles. Feeds
 // gen-savant-matchup.mjs's Family C (a hitter against one specific pitch).
 // `min` is Savant's own PA/pitches floor on the response; the generator
 // re-applies its own, stricter, per-role floors on top of what comes back.
-export async function fetchArsenalBoard(type, { season, min = 10, attempts = 4 }) {
+export async function fetchArsenalBoard(type, { season, min = 10, attempts = 4, allowEmpty = false }) {
   const url =
     `https://baseballsavant.mlb.com/leaderboard/pitch-arsenal-stats` +
     `?type=${type}&pitchType=&year=${season}&team=&min=${min}&csv=true`
-  return fetchSavantCsv(`Savant arsenal ${type}`, url, { attempts })
+  return fetchSavantCsv(`Savant arsenal ${type}`, url, { attempts, allowEmpty, columns: ['player_id'] })
 }
 
 // Mean and population SD of one numeric column, over the rows that have it.

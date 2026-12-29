@@ -4,7 +4,7 @@
 // calendar, so both switch back on by themselves the day games appear.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { GATES, decideGates, skippedDatasets } from '../scripts/nightly/inputs.mjs'
+import { GATES, decideGates, freshnessExempt, skippedDatasets } from '../scripts/nightly/inputs.mjs'
 import { existsSync } from 'node:fs'
 import { evaluate } from '../scripts/check-data-freshness.mjs'
 
@@ -67,4 +67,14 @@ test('an AAA-only Final opens only the AAA gate: MLB-only steps stay skipped', (
 test('a no-finals night skips both files the tensest step writes (#3001)', () => {
   const skipped = skippedDatasets({ upcoming: true, finals: false, finalsAaa: true })
   for (const d of ['tensest.json', 'tensest-cutoffs.json']) assert.ok(skipped.includes(d), d)
+})
+
+// The matchup step runs in the first weeks of a season but keeps last season's file until its
+// floors can be met, so its stamp stands still. Only that file, and only in that window.
+test('freshness exempts savant-matchup.json in the early window, and nothing else new', () => {
+  const open = { upcoming: true, finals: true, finalsAaa: true }
+  assert.deepEqual(freshnessExempt(open, { earlySeason: true }), ['savant-matchup.json'])
+  assert.deepEqual(freshnessExempt(open, { earlySeason: false }), [])
+  const winter = { upcoming: false, finals: false, finalsAaa: false }
+  assert.deepEqual(freshnessExempt(winter, { earlySeason: false }), skippedDatasets(winter))
 })

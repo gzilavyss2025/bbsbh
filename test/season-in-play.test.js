@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fetchSeasonInPlay, fileIsNewer, seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
+import { fetchSeasonInPlay, fileIsNewer, inFirstDays, seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
 
 // statsapi's 2027 row has regularSeasonStartDate in late March; this is the
 // shape the helper reads (fields=seasons,seasonId,regularSeasonStartDate).
@@ -99,4 +99,15 @@ test('both minors boards check the file on disk before they write', () => {
     const src = readFileSync(new URL(`../scripts/${f}.mjs`, import.meta.url), 'utf8')
     assert.match(src, /if \(await fileIsNewer\(out, season\)\)/, f)
   }
+})
+
+// The first weeks of a season, when a board with a playing-time floor can be empty or thin.
+test('inFirstDays runs from Opening Day for the days it is given, and is false without a row', () => {
+  assert.equal(inFirstDays('2027-03-24', row2027, 35), false, 'the day before')
+  assert.equal(inFirstDays('2027-03-25', row2027, 35), true, 'Opening Day')
+  assert.equal(inFirstDays('2027-04-28', row2027, 35), true, 'day 34')
+  assert.equal(inFirstDays('2027-04-29', row2027, 35), false, 'day 35')
+  assert.equal(inFirstDays('2027-01-02', row2027, 35), false)
+  assert.equal(inFirstDays('2027-04-01', null, 35), false, 'no row: a failure stays a failure')
+  assert.equal(inFirstDays('2027-04-01', row2026, 35), false, 'a row for another year')
 })

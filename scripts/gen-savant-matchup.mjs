@@ -32,13 +32,23 @@
 // Run by hand: node scripts/gen-savant-matchup.mjs
 import { join } from 'node:path'
 import { writeJsonAtomic } from './lib/io.js'
-import { fetchCustomBoard, fetchArsenalBoard, batterArsenalMap, pitcherArsenalMap, regress, meanSd, meanSdGrouped, num, round1 } from './lib/savant.mjs'
-import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
+import { MATCHUP_FLOOR_DAYS, fetchCustomBoard, fetchArsenalBoard, batterArsenalMap, pitcherArsenalMap, regress, meanSd, meanSdGrouped, num, round1 } from './lib/savant.mjs'
+import { fetchInFirstDays, fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'savant-matchup.json')
 // Not the calendar year (#1465): from January 1 Savant's board for it is empty, and this run fails.
 const season = await fetchSeasonInPlay()
+
+// In a season's first weeks nobody has the playing time this file asks for, so a board that is
+// empty or all under the floor is the expected answer: keep last season's file and exit clean.
+// After that, or on a failed request at any time, it is a failure.
+const early = await fetchInFirstDays(MATCHUP_FLOOR_DAYS)
+function keepFile(why) {
+  if (early) console.log(`skipped ${out} — ${why}, expected in the first ${MATCHUP_FLOOR_DAYS} days of a season`)
+  else console.error(`${why} — leaving the previous file alone`)
+  process.exit(early ? 0 : 1)
+}
 
 // Savant selection id -> the short key the app reads. Both roles use the SAME
 // map, which is the whole point (see the header).
@@ -87,8 +97,8 @@ function boardToMap(rows) {
 }
 
 const [batRows, pitRows] = [
-  await fetchCustomBoard('batter', { season, selections: SELECTIONS }),
-  await fetchCustomBoard('pitcher', { season, selections: SELECTIONS }),
+  await fetchCustomBoard('batter', { season, selections: SELECTIONS, allowEmpty: early }),
+  await fetchCustomBoard('pitcher', { season, selections: SELECTIONS, allowEmpty: early }),
 ]
 
 const bat = boardToMap(batRows)
@@ -137,10 +147,7 @@ for (const key of Object.values(METRICS)) {
   }
 }
 
-if (!Object.keys(bat).length || !Object.keys(pit).length) {
-  console.error('no qualified players on one or both boards — leaving the previous file alone')
-  process.exit(1)
-}
+if (!Object.keys(bat).length || !Object.keys(pit).length) keepFile('no qualified players on one or both boards')
 
 // ---------------------------------------------------------------------------
 // Family C — the arsenal matchup. A level deeper than the two axes above: the
@@ -155,8 +162,8 @@ if (!Object.keys(bat).length || !Object.keys(pit).length) {
 // not PA. `ba` is carried on the batter row for display color only, never
 // scored and never compared to a baseline.
 const [pitArsenalRows, batArsenalRows] = [
-  await fetchArsenalBoard('pitcher', { season }),
-  await fetchArsenalBoard('batter', { season }),
+  await fetchArsenalBoard('pitcher', { season, allowEmpty: early }),
+  await fetchArsenalBoard('batter', { season, allowEmpty: early }),
 ]
 
 // Per-pitch-type league whiff baseline, one board per role — computed from
@@ -187,10 +194,7 @@ for (const [group, rows, key] of [['bat', batArsenalRows, 'estWoba'], ['pit', pi
   }
 }
 
-if (!Object.keys(arsenal.pit).length || !Object.keys(arsenal.bat).length) {
-  console.error('no qualified arsenal rows on one or both boards — leaving the previous file alone')
-  process.exit(1)
-}
+if (!Object.keys(arsenal.pit).length || !Object.keys(arsenal.bat).length) keepFile('no qualified arsenal rows on one or both boards')
 
 league.arsenal = arsenalLeague
 

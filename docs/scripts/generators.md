@@ -1345,7 +1345,10 @@ don't run these by hand.
   roles come off the same `custom` leaderboard, which returns identical columns
   for `type=batter` and `type=pitcher` — the fact the whole family rests on. The
   run warns if the two boards' league means drift apart, since that would mean
-  the comparison itself has broken. Handedness splits are NOT available: those
+  the comparison itself has broken. For the first 35 days of a season
+  (`MATCHUP_FLOOR_DAYS`) an empty or under-the-floor board keeps last season's file and
+  exits clean, and `nightly/inputs.mjs` exempts the file from the freshness check; a failed
+  request is still a failure. Handedness splits are NOT available: those
   query params are accepted and silently ignored. MLB only. Also writes the
   file's `arsenal` block — a hitter against ONE PITCH TYPE, joined on Savant's
   `pitch-arsenal-stats` board (`player_id`, `pitch_type`, identical columns
