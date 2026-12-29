@@ -6,6 +6,7 @@
 // so it may run at render with no gating. A hit or a flight drawn ON it keeps
 // its own reveal gate.
 
+import { venueKey } from '../ballparkArt.js'
 import { BALLPARKS } from '../ballparkData.js'
 import { CONFIGURATIONS, SEED } from './configurations.js'
 import { fenceFor, measuredFor, softLayersFor, MILB_CONFIGURATIONS } from './fences.js'
@@ -15,20 +16,11 @@ import { fenceFor, measuredFor, softLayersFor, MILB_CONFIGURATIONS } from './fen
 const curated = new Set(CONFIGURATIONS.map((c) => c.venueId))
 const ALL = [...CONFIGURATIONS, ...MILB_CONFIGURATIONS.filter((c) => !curated.has(c.venueId))]
 
-// Same key rule as ballparkData.js and ballparks.js.
-function normalizeVenue(name) {
-  return (name ?? '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-}
-
 // The venue id behind a feed name: through a current park record (which carries
 // every sponsor alias), else through an old record's own `names`.
 const VENUE_BY_NAME = new Map()
 for (const c of ALL) {
-  for (const n of c.names ?? []) VENUE_BY_NAME.set(normalizeVenue(n), c.venueId)
+  for (const n of c.names ?? []) VENUE_BY_NAME.set(venueKey(n), c.venueId)
 }
 const CONFIG_BY_RECORD = new Map()
 for (const cfg of CONFIGURATIONS) {
@@ -110,7 +102,7 @@ function layoutOf(c) {
 // Returns null for a venue with no record (most MiLB parks, a spring park used
 // for a season), so callers fall back to their "not on file" state.
 export function resolveBallparkLayout({ venueId, venueName, gameDate } = {}) {
-  const id = venueId != null && venueId !== '' ? Number(venueId) : VENUE_BY_NAME.get(normalizeVenue(venueName))
+  const id = venueId != null && venueId !== '' ? Number(venueId) : VENUE_BY_NAME.get(venueKey(venueName))
   if (id == null) return null
   const day = dayOf(gameDate)
   if (day == null) return null

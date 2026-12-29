@@ -14,6 +14,7 @@
 // reveal-only.
 
 import { txnDate } from './rehab/policy.js'
+import { extractPosFromDescription, surnameOf } from './transactions/cutline.js'
 import { rate3 } from './person/shared.js'
 import { ordinal } from '../lib/format.js'
 import { teamFullName, teamLocationName } from '../lib/teams.js'
@@ -134,12 +135,6 @@ function mergeConsiderations(list, additions) {
   }
 }
 
-function surnameOf(fullName) {
-  const s = (fullName || '').trim()
-  const i = s.indexOf(' ')
-  return i === -1 ? s : s.slice(i + 1)
-}
-
 // Every statsapi trade description reads "{ActingClub} traded {sent} to
 // {OtherClub}[ for {returned}]." — but in a multi-player deal, ONE shared
 // description covers every player's row, and a given row's own
@@ -247,7 +242,7 @@ function buildTeamSide(teamId, rows, ctx) {
         playerId: row.person.id,
         name: row.person.fullName ?? '',
         surname: surnameOf(row.person.fullName),
-        pos: (row.description && extractPos(row.description, row.person.fullName)) || ctx?.positions?.[row.person.id] || '',
+        pos: (row.description && extractPosFromDescription(row.description, row.person.fullName)) || ctx?.positions?.[row.person.id] || '',
         // Every card's teamId is the MLB parent org (resolveOrgId), so a
         // prospect who's never appeared in the majors would otherwise read
         // as "confirmed MLB" and skip Headshot's milb rung entirely — see
@@ -273,15 +268,6 @@ function buildTeamSide(teamId, rows, ctx) {
     }
   }
   return { teamId, sends, receives, considerationsOut, considerationsIn }
-}
-
-function extractPos(description, fullName) {
-  if (!description || !fullName) return null
-  const idx = description.indexOf(fullName)
-  if (idx <= 0) return null
-  const before = description.slice(0, idx).trimEnd()
-  const m = before.match(/([A-Z0-9]{1,3}(?:\/[A-Z0-9]{1,3})?)$/)
-  return m ? m[1] : null
 }
 
 // Every row in one pairwise leg of a trade carries the identical statsapi

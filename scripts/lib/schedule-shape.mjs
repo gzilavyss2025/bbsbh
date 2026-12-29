@@ -26,6 +26,7 @@
 // never a re-fetch.
 
 import { regulationInnings } from '../../src/api/select.js'
+import { eachRun } from '../../src/api/schedule/shape.js'
 
 // ---------------------------------------------------------------------------
 // Where a club actually played
@@ -105,22 +106,6 @@ export function ledgerFor(games, teamId, homeVenues) {
 // ---------------------------------------------------------------------------
 // Segments
 // ---------------------------------------------------------------------------
-
-// Walks `rows` once and calls `onSegment(indices)` at every point where `keyOf`
-// changes — the spine under tagTrips. `keyOf` returning null drops a row out of
-// the segmentation entirely WITHOUT ending the run around it, which is the
-// whole of the neutral-site rule in tagTrips.
-function eachRun(rows, keyOf, onSegment) {
-  const live = rows.map((_, i) => i).filter((i) => keyOf(rows[i]) != null)
-  let start = 0
-  for (let p = 1; p <= live.length; p++) {
-    const prev = rows[live[p - 1]]
-    const cur = live[p] != null ? rows[live[p]] : null
-    if (cur && keyOf(cur) === keyOf(prev)) continue
-    onSegment(live.slice(start, p))
-    start = p
-  }
-}
 
 // SERIES: `tagSeries` and the rule under it, `seriesRuns`, live in
 // src/api/schedule/shape.js — the one definition the reader and
