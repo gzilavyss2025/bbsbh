@@ -63,6 +63,7 @@ import { shardKey100 } from '../src/lib/shardKey.js'
 import { parseArgs, dateRange } from './lib/args.mjs'
 import { POSTSEASON_GAME_TYPES, scopeOfGameType } from './lib/records/postseason.mjs'
 import { BATTER_KEYS, PITCHER_KEYS, countStatements, endPa, exportByCount, exportGameFouls, foldBatterTotals, foldPitcherTotals, gameShards, medianBestPa, newCells, newPitcherCells, tallyPitches } from './lib/fouls/byCount.mjs'
+import { cardLeague, pageFile } from './lib/fouls/leagueFiles.mjs'
 import { rebuildCommand } from './lib/fouls/rebuild.mjs'
 import { CHECKPOINT_EVERY, CONCURRENCY, pendingGames, sweepFouls } from './lib/fouls/sweep.mjs'
 
@@ -782,7 +783,7 @@ export function exportFouls(db, season, scope = 'R') {
     .sort((a, b) => b.pitches - a.pitches)
     .map((r) => ({ code: r.code, description: r.description, pitches: r.pitches, fouls: r.fouls, whiffs: r.whiffs }))
 
-  // Every game with a combined total, richest first — the reader trims this to
+  // Every game with a combined total, richest first — pageFile and the reader trim this to
   // a top N (see src/api/fouls.js's topFoulGames), same "export the full sorted
   // pool, let the page slice it" convention foulLeaders' callers use.
   const topFoulGames = rows('foul_game_totals', '', 'total_fouls DESC')
@@ -875,15 +876,16 @@ async function writeFouls(db, season) {
       }
     }
   }
-  await writeShards(join(storeDir, String(season)), [['fouls', data], ...buckets, ...gameShards(exportGameFouls(db, season), season)])
+  await writeShards(join(storeDir, String(season)), [['fouls', pageFile(data)], ['league', cardLeague(data)], ...buckets, ...gameShards(exportGameFouls(db, season), season)])
   await writeSeasons(storeDir, season)
 }
 
-// all/fouls.json: every season summed from the rows (exportFouls(db, null)).
-// League file only; the player buckets have no all/ copy (#1200).
+// all/fouls.json and all/league.json: every season summed from the rows (exportFouls(db, null)).
+// League files only; the player buckets have no all/ copy (#1200).
 async function writeAll(db) {
   const { asOf: _asOf, ...body } = exportFoulStore(db, null)
-  await writeJsonIfChanged(join(storeDir, 'all', 'fouls.json'), body)
+  await writeJsonIfChanged(join(storeDir, 'all', 'fouls.json'), pageFile(body))
+  await writeJsonIfChanged(join(storeDir, 'all', 'league.json'), cardLeague(body))
 }
 
 // The team pitch-type rebuild's first step: wipe ONE season's rows of the two

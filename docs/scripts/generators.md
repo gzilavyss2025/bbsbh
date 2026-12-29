@@ -504,9 +504,10 @@ don't run these by hand.
   `2025-11-02`). Then delete the new `callouts/` folders and any folder a run moved
   into the call-out archive (`callouts-archive/` in the bbsbh-state repo, ADR-0128),
   and never commit or push either one.
-- `gen-fouls.mjs` → `fouls/{season}/fouls.json` (league, for `/fouls`) +
+- `gen-fouls.mjs` → `fouls/{season}/fouls.json` (league, for `/fouls`) + `fouls/{season}/league.json`
+  (the league side of a player card; both cut by `scripts/lib/fouls/leagueFiles.mjs`) +
   `fouls/{season}/{NN}.json` (`personId % 100`, for the player card) + `fouls/seasons.json`
-  + `fouls/all/fouls.json` (every season, summed from rows). A season store (ADR-0086,
+  + `fouls/all/` (the same two league files, every season summed from rows). A season store (ADR-0086,
   #1200): `season` leads every foul table's key, the dump splits by season
   (`bySeason`, `fouls-<season>.sql` frozen), a run writes only the seasons it ingested
   a game for, and `--backfill-team-pitch-types [--season=]` wipes one season. Season foul-ball aggregates (per batter/pitcher/team,
