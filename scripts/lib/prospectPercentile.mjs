@@ -173,6 +173,13 @@ export function historyRow(date, payload) {
   }
 }
 
+// The exported file's `dataThrough`: the date of the newest stored snapshot, null with
+// none. Not the run's date: a repeat is never stored, so a night that changes no row
+// changes only the file's stamp, and the nightly commit drops it (nightly/stamp-only.mjs).
+export function lastChangeDate(players) {
+  return players.flatMap((p) => p.history.map((h) => h.date)).reduce((max, d) => (max && max > d ? max : d), null)
+}
+
 // A row's movement against an earlier snapshot (`prior`: { date, payload }).
 // Null unless both rows read one level: a row from before #1279 summed every
 // level, so the gap would be a change of method, not of play (Owen Ayers: 91,

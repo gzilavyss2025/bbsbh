@@ -115,6 +115,9 @@ export function buildRatings({ bat, pit, fld, pa, birthYear, season, minors = {}
   return { bat: rateGroup(bat, rateHitter, true, 'hitting'), pit: rateGroup(pit, ratePitcher, false, 'pitching'), ...tally }
 }
 
+// The season prospect-trend.json describes. A file written before it carried `season` has only the date.
+export const trendSeason = (trend) => trend.season ?? Number(trend.dataThrough.slice(0, 4))
+
 // Reads the committed files and shapes them for buildRatings. The current season is
 // savant-percentiles.json and war.json; the prior ones are savant-history/ and
 // war-history/. war.json has no plate appearances, so the current season's PA is the
@@ -160,7 +163,7 @@ export function loadInputs(dataDir, buildDir) {
     for (const [id, rows] of Object.entries(s.players)) minors[id] = rows.map(unpackRow)
   }
   const trend = read('prospect-trend.json')
-  if (!trend.dataThrough.startsWith(season)) throw new Error(`prospect-trend.json runs through ${trend.dataThrough}, savant-percentiles is ${season}`)
+  if (trendSeason(trend) !== Number(season)) throw new Error(`prospect-trend.json is ${trendSeason(trend)}, savant-percentiles is ${season}`)
   for (const p of trend.players) {
     if (p.percentile == null) continue
     ;(minors[p.playerId] ??= []).push({ season, sport: p.sportId, group: p.group, n: p.sampleSize, pct: p.percentile })

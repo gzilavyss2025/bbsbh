@@ -32,11 +32,13 @@ import { mapConcurrent } from './lib/concurrency.mjs'
 import { levelSpan, seasonWindows } from './lib/level-path.mjs'
 import { getJson } from './lib/statsapi.mjs'
 import { writeJsonAtomic } from './lib/io.js'
+import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'minors-leaders.json')
 const teamsFile = join(here, '..', 'public', 'data', 'teams.json')
-const season = new Date().getFullYear()
+// Not the calendar year (#1465), and Triple-A's Opening Day, not MLB's: it is the first level to play.
+const season = await fetchSeasonInPlay(new Date(), { sportId: 11 })
 
 // Same "leader shows its MLB parent affiliate's mark, not its own farm club's"
 // resolution TeamLeaders.jsx's live scopes get from api/statsLevels.js's
@@ -211,13 +213,11 @@ for (const entries of Object.values(leaders)) {
   }
 }
 
-// DO NOT REPLACE A SEASON WITH AN EMPTY ONE. `season` is the calendar year this
-// script runs in, so the first nightly run of January asks four levels for a
-// season nobody has played a game of and gets nothing back. Written out, that
-// board would replace a finished season's with an empty one and hold it there
-// until April — through the exact months the minor levels' offseason page reads
-// it (components/offseason/MovedUp.jsx, issue #1077), and through the leaders
-// page's whole winter too.
+// DO NOT REPLACE A SEASON WITH AN EMPTY ONE. On Triple-A's Opening Day morning
+// `season` names a season nobody has played a game of yet, and a bad night
+// upstream can answer with nothing at any time. Written out, that empty board
+// would replace a finished season's, which the minor levels' offseason page
+// (components/offseason/MovedUp.jsx, issue #1077) and the leaders page read.
 //
 // So an empty pool is treated as "nothing new to say", not as an answer. The
 // file keeps the last season it had, `season` keeps naming that season, and a

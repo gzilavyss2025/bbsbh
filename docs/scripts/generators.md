@@ -259,11 +259,9 @@ don't run these by hand.
   groups, ~47KB each with `fields=`), and only a player who changed level carries
   them. The minor levels' offseason page reads them for its promotions list, and
   leaves an entry off when they are absent rather than falling back to `levels`.
-  **It will not overwrite a season with an empty one**: it names
-  the calendar year it runs in, so the first nightly run of January asks four
-  levels for a season nobody has played and gets nothing — written out, that board
-  would sit there until April, through the whole winter the leaders page and the
-  minor levels' offseason page both read it (ADR-0079). An empty pool is treated
+  Its season turns on Triple-A's Opening
+  Day (`fetchSeasonInPlay` with `sportId: 11`), so it rebuilds the finished season all
+  winter (ADR-0079). **It will not overwrite a season with an empty one**: an empty pool is treated
   as "nothing new to say"; the file keeps the last season it had, and rolls over
   on its own once the new one has games in it.
 - `gen-milb-pool.mjs` → `public/data/milb-pool/{11,12,13,14}.json` — 120 CHECKED
@@ -1550,6 +1548,8 @@ don't run these by hand.
   population and the tenure benchmark each cover one level. A row carries
   `atLevel` so `movement` (`movementSince`) skips any earlier snapshot written
   before that rule; re-run the backfill once to bring old `history` onto it.
+  `season` turns on Triple-A's Opening Day; `dataThrough` is the date of the newest stored
+  row (`lastChangeDate`), not of the run, so a night with no change is stamp-only.
   Each exported `history` row carries `atLevel` too (`historyRow`), and the
   trend chart draws only the rows where it is true (#1358).
   Depends on
