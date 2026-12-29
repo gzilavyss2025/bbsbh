@@ -68,10 +68,10 @@ export function seasonOver(todayIso, row) {
 }
 
 // statsapi's season row for `year`, or null on a failed read. Never throws.
-async function fetchSeasonRow(year) {
+async function fetchSeasonRow(year, sportId = 1) {
   try {
     const data = await getJson(
-      `/api/v1/seasons?sportId=1&season=${year}&fields=seasons,seasonId,regularSeasonStartDate,offseasonStartDate`,
+      `/api/v1/seasons?sportId=${sportId}&season=${year}&fields=seasons,seasonId,regularSeasonStartDate,offseasonStartDate`,
     )
     return data?.seasons?.[0] ?? null
   } catch {
@@ -81,9 +81,11 @@ async function fetchSeasonRow(year) {
 
 // The season in play for `today` (a Date; now by default). One statsapi read;
 // a failed read falls back to the calendar rule above and never throws.
-export async function fetchSeasonInPlay(today = new Date()) {
+// `sportId` picks whose Opening Day turns it: a minors board passes 11, because
+// Triple-A opens a few days after MLB.
+export async function fetchSeasonInPlay(today = new Date(), { sportId = 1 } = {}) {
   const todayIso = today.toISOString().slice(0, 10)
-  return seasonInPlay(todayIso, await fetchSeasonRow(todayIso.slice(0, 4)))
+  return seasonInPlay(todayIso, await fetchSeasonRow(todayIso.slice(0, 4), sportId))
 }
 
 // Today's date in the US, YYYY-MM-DD. The offseason turns on a US calendar

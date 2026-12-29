@@ -3,7 +3,7 @@
 // guard. Inputs are literal season maps, no file reads.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { FLD_MIN_PA, buildRatings, percentileAmong } from '../../scripts/lib/ovr/build.mjs'
+import { FLD_MIN_PA, buildRatings, percentileAmong, trendSeason } from '../../scripts/lib/ovr/build.mjs'
 import { blendCareer } from '../../src/api/ovr/career.js'
 import { careerOvr, minorRating } from '../../src/api/ovr/minor.js'
 import { potRating } from '../../src/api/ovr/pot.js'
@@ -158,4 +158,9 @@ test('a hitter with 3 MLB seasons keeps his MLB rating whatever his minor-league
   const base = buildRatings(inputs(three)).bat[1]
   const out = buildRatings(inputs({ ...three, season: 2026, minors: { 1: [row({ season: 2025, pct: 0 })] } })).bat[1]
   assert.deepEqual(out, base)
+})
+
+test('trendSeason reads the season the file names, so a row stored in January still belongs to last season', () => {
+  assert.equal(trendSeason({ season: 2026, dataThrough: '2027-01-14' }), 2026)
+  assert.equal(trendSeason({ dataThrough: '2026-12-29' }), 2026, 'a file from before the field')
 })

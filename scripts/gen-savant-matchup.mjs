@@ -33,10 +33,12 @@
 import { join } from 'node:path'
 import { writeJsonAtomic } from './lib/io.js'
 import { fetchCustomBoard, fetchArsenalBoard, batterArsenalMap, pitcherArsenalMap, regress, meanSd, meanSdGrouped, num, round1 } from './lib/savant.mjs'
+import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'savant-matchup.json')
-const season = new Date().getFullYear()
+// Not the calendar year (#1465): from January 1 Savant's board for it is empty, and this run fails.
+const season = await fetchSeasonInPlay()
 
 // Savant selection id -> the short key the app reads. Both roles use the SAME
 // map, which is the whole point (see the header).
