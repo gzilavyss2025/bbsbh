@@ -1055,10 +1055,6 @@
       "class": "spoiler-free",
       "why": "Pure OVR career blend: per-season Savant percentiles in, one percentile per metric out, with a recency weight and an age shift for sprint speed and fastball velocity (docs/ovr-rating.md). Season quality-of-contact figures on an open surface (ADR-0034), never a game's result. It fetches nothing and reads no game."
     },
-    "ovr/history.js": {
-      "class": "spoiler-free",
-      "why": "Pure readers of one player's OVR history (change since seven days ago, one season's series) from rows that ovr/ovrData.js reads out of ovr-history/NN.json. Season rating figures and prospect-trend percentiles, never a game's result (ADR-0034). It fetches nothing. No SealBox."
-    },
     "ovr/ovrData.js": {
       "class": "spoiler-free",
       "why": "Static ovr/NN.json shards: each MLB hitter's and pitcher's OVR rating and bars, built from season Statcast percentiles and fielding runs (docs/ovr-rating.md). A toy rating on open surfaces (ADR-0034), not a projection and not a score; it holds no game result. No SealBox."
