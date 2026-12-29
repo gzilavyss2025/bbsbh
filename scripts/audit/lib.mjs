@@ -7,7 +7,6 @@
 // at 1.2:1 on a navy band. Run them by hand against `npm run preview`; not in CI.
 //
 // GOTCHAS, each from a real run:
-//   - `?nointro` goes on every URL, or the welcome modal covers the page.
 //   - Lazy bands mount only when scrolled near, so `settle` scrolls in 1000px steps.
 //   - Routes come from `e2e/visual/routes.js`, the same list the screenshot suite uses.
 //     Those are sealed pages with nothing revealed, so no score is ever read.

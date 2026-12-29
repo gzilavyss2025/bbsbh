@@ -5,13 +5,10 @@ description: Launch bbsbh's dev server to verify a change; run the Playwright su
 
 # Running and verifying bbsbh
 
-> **Always append `?nointro` when loading the app to test.** On a fresh/cleared
-> localStorage the first-visit welcome modal pops on the slate (`/`,
-> `/{MMDDYYYY}`), covers the screen, and steals focus — `?nointro` suppresses it
-> for that load (see `GameSelect.jsx` `welcomeSuppressed`, `docs/development.md`).
-> Playwright specs get it for free: import `test`/`expect` from `e2e/fixtures.js`
-> (never `@playwright/test` directly) and every `page.goto`/`reload` carries it
-> automatically. Harmless on non-slate routes, so use it everywhere.
+> **`?nointro` does nothing now.** The first-visit welcome modal it hid is gone
+> (`docs/development.md`). It is harmless on any route. Playwright specs still import
+> `test`/`expect` from `e2e/fixtures.js`, never `@playwright/test`: that wrapper also
+> waits for the route to be drawn.
 
 This is a phone-first PWA — every screen fetches live from
 `statsapi.mlb.com`. The repository has a CI-gated unit suite and permanent
@@ -128,9 +125,8 @@ npm run dev     # binds :5173 (strictPort — fails loudly instead of drifting t
 ```
 
 Ready when the terminal prints `ready in`. Navigate directly to
-`http://localhost:5173/{route}?nointro` — don't hit `/` and click through if you
-already know the route (see below), and keep the `?nointro` flag so the welcome
-modal never blocks the first-visit slate. For a user-visible change, keep the
+`http://localhost:5173/{route}` — don't hit `/` and click through if you
+already know the route (see below). For a user-visible change, keep the
 server running for the maintainer's handoff (`docs/development.md`, "Local visual handoff"); stop it
 only when no handoff is needed or when you must release the port.
 
