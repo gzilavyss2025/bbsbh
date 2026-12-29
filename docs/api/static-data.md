@@ -43,12 +43,6 @@ for each generator; the reader modules:
   the session, and the table marks it "to date". The pure sum lives in
   `src/lib/math/leagueAverages.js`, imported by both sides so there is one copy. Open
   data: no SealBox. Feeds the career table's "vs lg" column (`CareerRegister.jsx`, MLB rows only).
-- `lookupEraRE(season, state, tables)` (`src/lib/runExpectancy.js`) — reads the per-decade
-  run-expectancy files in `public/data/run-expectancy-eras/` (`1960s.json` to `2020s.json`,
-  built by the hand-run era mode of `gen-run-expectancy.mjs`). Pure: the caller loads a
-  decade file and passes `{ '1980s': table }`. Gives `null` for a season outside 1960-2023
-  or a table not loaded. No screen calls it; the Gameday line reads the era files' `re24`
-  directly (below, #3115). The current table, `run-expectancy.json`, is unchanged.
 - `fetchRunExpectancy` / `runExpectancyLine` (`src/api/playbyplay/runExpectancyLine.js`, #2973) —
   reads the game's season's table's `re24` (base mask and outs; `runExpectancyUrl`: 2024 on
   `run-expectancy.json`, 1960-2023 the decade's era file, before 1960 or non-MLB none, #3115) for the Gameday hero's one muted line,

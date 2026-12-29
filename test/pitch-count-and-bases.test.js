@@ -1,5 +1,5 @@
-// The at-bat replay's count and bases (lib/pitcherCard/replaySteps.js, fed by
-// pitchInfo.js's per-pitch count and halfInningFeed.js's basesBefore/After).
+// Each pitch's own count (pitchInfo.js) and the bases before and after each
+// plate appearance (halfInningFeed.js's basesBefore/basesAfter).
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
@@ -7,7 +7,6 @@ import { pitchCardInfo } from '../src/api/playbyplay/pitchInfo.js'
 import { computeHalfInningFeed } from '../src/api/playbyplay.js'
 import { runnersOnBase } from '../src/api/expresslane/runners.js'
 import { battingSideOf } from '../src/api/gameday/stepCut.js'
-import { basesAt, countAt, replaySteps } from '../src/lib/pitcherCard/replaySteps.js'
 
 const FEED = JSON.parse(readFileSync(new URL('./fixtures/game-823035.trimmed.json', import.meta.url), 'utf8'))
 
@@ -31,32 +30,9 @@ test('each pitch carries the count from its own event, not from its index', () =
   assert.deepEqual(pitchDetails.map((p) => [p.no, p.balls, p.strikes]), [[1, 1, 0], [2, 1, 1], [3, 1, 2]])
 })
 
-test('a pitch the feed gave no count keeps null, and the model draws no strip', () => {
+test('a pitch the feed gave no count keeps null', () => {
   const { pitchDetails } = pitchCardInfo({}, { playEvents: [ev({ pitchNumber: 1 })] })
   assert.equal(pitchDetails[0].balls, null)
-  assert.equal(replaySteps(pitchDetails, [{ no: 1 }], null, null), null)
-})
-
-test('steps are keyed by pitch number, so a pitch with no tracking does not shift them', () => {
-  const { pitchDetails } = pitchCardInfo({}, { playEvents: pa })
-  const scene = [{ no: 1 }, { no: 3 }] // pitch 2 had no tracking
-  const model = replaySteps(pitchDetails, scene, [], [1])
-  assert.deepEqual(countAt(model, 3, true), { no: 3, balls: 1, strikes: 2 })
-  // Before pitch 3 lands the strip still reads what pitch 2 left, though pitch 2 is not in the scene.
-  assert.deepEqual(countAt(model, 3, false), { no: 2, balls: 1, strikes: 1 })
-  assert.deepEqual(countAt(model, 1, false), { balls: 0, strikes: 0 })
-})
-
-test('the runners change only when the last pitch of the scene lands', () => {
-  const model = replaySteps(pitchCardInfo({}, { playEvents: pa }).pitchDetails, [{ no: 1 }, { no: 3 }], [1], [1, 2])
-  assert.deepEqual(basesAt(model, 1, true), [1])
-  assert.deepEqual(basesAt(model, 3, false), [1])
-  assert.deepEqual(basesAt(model, 3, true), [1, 2])
-})
-
-test('a card with no bases snapshot draws no diamond', () => {
-  const model = replaySteps(pitchCardInfo({}, { playEvents: pa }).pitchDetails, [{ no: 1 }], undefined, undefined)
-  assert.equal(basesAt(model, 1, true), null)
 })
 
 test('basesBefore/basesAfter match runnersOnBase over a feed capped at the card', () => {

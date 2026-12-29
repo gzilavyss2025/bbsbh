@@ -238,12 +238,11 @@ don't run these by hand.
   sampled July 1960/70/80 and the 1985 sweep): the pre-pitch count is wrong there, so use `re24`
   for those decades and distrust the 288 `states`. Cost: about 140,600 games, one decade about 1 hour
   (1985: 2,103 games in 3.7 min, so about 40 min for ten seasons). Pure parts:
-  `scripts/lib/run-expectancy/eras.mjs`. Reader helper: `lookupEraRE` in
-  `src/lib/runExpectancy.js`.
+  `scripts/lib/run-expectancy/eras.mjs`. Reader: `src/api/playbyplay/runExpectancyLine.js`,
+  which reads `re24` only (#3115).
   **Era `re24` is per play** (#1611) for 1960-1989, which were re-swept after that change.
   1990-2023 are still per pitch, so the mix across decades stays unless those are also
-  re-swept. `lookupEraRE` reads the per-count cells from 1990 on, and uses `re24` only as
-  the thin-cell fallback. No screen reads the era tables yet.
+  re-swept.
 - `gen-minors-leaders.mjs` → `public/data/minors-leaders.json` — the combined
   ALL-MINORS leaderboard (every farmhand's totals SUMMED across levels). Eight
   full-level stat pulls (~4,700 players). Stores PRE-RANKED top rows per category, so

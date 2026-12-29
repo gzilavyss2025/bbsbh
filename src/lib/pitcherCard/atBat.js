@@ -40,10 +40,7 @@ const SWINGS = new Set(['whiff', 'foul', 'inplay'])
 
 export function atBatScenePitches(pitchDetails, view = 'hitter', batSide = '') {
   const out = []
-  let before = 0 // the strikes before this pitch: the previous pitch's count after it
   for (const p of pitchDetails ?? []) {
-    const twoStrikes = before === 2
-    before = p.strikes ?? before
     const flight = realFlight({ ...p, release: [0, p.releaseY ?? FALLBACK_RELEASE_Y, 0] })
     if (!flight) continue
     const type = p.type || pitchLabel(p.typeCode) || 'Pitch'
@@ -59,7 +56,7 @@ export function atBatScenePitches(pitchDetails, view = 'hitter', batSide = '') {
       view,
     )
     const swing = SWINGS.has(p.cat) ? p.cat : null
-    out.push({ ...scene, no: p.no, call: p.callDesc, hit: p.hit, playId: p.playId, breakH: p.breakH, batSide, twoStrikes, swing, ...(swing && { contact: contactPoint(flight), flight }) })
+    out.push({ ...scene, no: p.no, call: p.callDesc, hit: p.hit, playId: p.playId, batSide, swing, ...(swing && { contact: contactPoint(flight), flight }) })
   }
   return out
 }
@@ -71,11 +68,4 @@ export function atBatZone(pitchDetails) {
   const zones = (pitchDetails ?? []).filter((p) => typeof p.szTop === 'number' && typeof p.szBottom === 'number')
   if (zones.length === 0) return undefined
   return [median(zones.map((p) => p.szBottom)), median(zones.map((p) => p.szTop))]
-}
-
-// A home run ends its plate appearance, so only the at-bat's LAST pitch can carry it (the side view's
-// second ring). The scene drops untracked pitches: when its last one is not the at-bat's last, none does.
-export function markHomeRun(pitches, pitchDetails) {
-  const last = pitchDetails?.at(-1)?.no
-  return pitches.map((p, i) => (i === pitches.length - 1 && p.no === last ? { ...p, hr: true } : p))
 }
