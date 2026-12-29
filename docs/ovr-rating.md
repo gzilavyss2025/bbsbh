@@ -1,6 +1,7 @@
 # OVR: a 0-100 video-game rating for every player
 
-**Status: spec updated 2026-10-07. No code exists yet.** The update takes in two
+**Status: built.** `scripts/gen-ovr.mjs` writes the ratings and `src/api/ovr/` reads them. This is the
+spec as updated 2026-10-07. The update takes in two
 research reports and Gary's decisions on them. Part A (sources) is
 `.scratch/ovr/findings-sources.md` in draft PR #1691. Part B (numbers) is
 `.scratch/ovr/findings-numbers.md` in draft PR #1701. Both are unmerged. A number
@@ -400,52 +401,10 @@ changed nothing. Record only, no action.
 
 ## Rating changes over time
 
-Built in step 8 (#1722). This is the data half. The card does not show it yet (#1703).
-
-**Paused since 2026-11-04** (`WRITE_HISTORY` in `gen-ovr.mjs`): nothing reads the file
-yet, so the nightly run no longer writes it. #1703 turns it back on, keeping or
-restarting the rows already on disk.
-
-- **The file.** `gen-ovr.mjs` also writes `public/data/ovr-history/{NN}.json`, on
-  `personId % 100`, in the same `bat` / `pit` split as `ovr/`. A player holds a list of
-  rows `[date, ovr, bars | null, 1?]`, oldest first. The date is the day the nightly
-  inputs were made (`generatedAt` of `savant-percentiles.json`). A rated date already on
-  disk is never rewritten, so a rerun on the same files writes the same bytes.
-  A rating equal to the player's last real row adds no row (2026-11), so a season
-  that is over stops gaining a copy of its final rating each night. So when #1703
-  shows the change, it must hide one whose newest row is more than 7 days before
-  today: all offseason the newest row is the season's last change.
-- **What is kept** (`scripts/lib/ovr/history.mjs`): every day of the last 60 days
-  (`RECENT_DAYS`), then one row per week for the rest of the current season. Older
-  seasons are dropped.
-- **Seeded rows.** A prospect has no rating before step 7 (#1721), so the generator
-  seeds each prospect's series from `prospect-trend.json`, thinned by the rule above. A
-  seeded row ends in `1` and holds the prospect-trend **percentile**, not an OVR. It is
-  kept only before the player's first real row. A week with no percentile (no line) has
-  no row. Rows made by the old method, which summed every level (`atLevel` false, all
-  rows before 2026-10-01), are seeded too, by Gary's call, so the series shows a step at
-  2026-10-01 for a player who changed level. The weekly rows from 2026-03-29 to
-  2026-08-09 have no gap.
-- **Readers.** `fetchOvrHistory(personId, group)` in `src/api/ovr/ovrData.js` gives
-  `[{ date, ovr, bars, seeded }]`. `changeSince(snapshots, days = 7)` in
-  `src/api/ovr/history.js` gives `{ delta, from, to }`, or `null` until a snapshot at
-  least seven days older than the newest exists. It is measured from the newest
-  snapshot, not a clock. It is also `null` when one end is seeded and the other is not,
-  because a percentile and a rating are not one scale. `seasonSeries(snapshots, season)`
-  gives one year in date order, with `seeded` on each row.
-- **A major leaguer** has one real row on the first run, so its change is `null` until
-  the history is seven days old.
-- **Size.** The 8 KB shard line does not hold here, by Gary's call. About 11 rated players
-  a shard at 60 daily rows with bars (about 55 bytes a row) come to about 106 KB at the most
-  (**estimate** from the real row size, not yet measured at full length), so the generator
-  throws past 128 KB (`MAX_HISTORY_SHARD_BYTES`). A player page opens one shard. Sharding on
-  `personId % 1000` was measured and does not fix it: 317 of 672 shards would still pass
-  8 KB, because player ids cluster on their last digits. Today the largest shard is 23 KB
-  (the seeded prospects).
-- **Cadence.** `gen-ovr.mjs` is hand-run today. The history only grows when it runs, so
-  a nightly step is needed for a real series. That step is not in the workflow yet:
-  Gary approves it first, because each nightly data commit that reaches `main` can deploy.
-- How the card shows the change (the arrow and the season sparkline) is in #1703.
+Built in step 8 (#1722), then dropped: Gary dropped the change arrow and the season sparkline
+when #1703 closed (2026-10-14), so nothing read the history. The files
+(`public/data/ovr-history/`), their writer and their readers were deleted on 2026-12-29. Git
+history holds them.
 
 ## The card
 
@@ -488,7 +447,7 @@ Built in step 9 (#1703), the player page only. Spoiler-free: no SealBox, no seal
 6. `gen-ovr.mjs` and MLB hitters and pitchers.
 7. Minor leaguers with ceilings and POT. The floor modelling task is done: the
    floor stays at 20 (see OVR for a minor leaguer).
-8. Rating history file and arrows (UI in #1703).
+8. Rating history file and arrows (built, then dropped; see "Rating changes over time").
 
 **Step 1: calibrate against posted ratings.** Treat posted video-game ratings as the
 answer key. Use them to calibrate only. Do not copy or reproduce their numbers.

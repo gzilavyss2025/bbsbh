@@ -349,9 +349,7 @@
   top: 50%;
   left: 50%;
   /* Centred with the standalone `translate` property, NOT inside `transform` —
-     which leaves `transform` free for the called strike's mirror below. The
-     play-by-play's copy of this mark learned the same lesson; see
-     .pbp__code--center. */
+     which leaves `transform` free for the called strike's mirror below. */
   translate: -50% -50%;
   padding: 0 1px;
   border-radius: var(--radius-xs);
@@ -384,10 +382,8 @@
    notation around them stays pencil — counting outs is what you do most on a
    live sheet.
 
-   Dressed exactly as the play-by-play card dresses the SAME mark
-   (.pbp__outcircle): --clay-deep on a --clay-soft plate inside a --clay ring,
-   not clay ink on bare paper. Two surfaces drawing one notation should not each
-   invent a treatment for it. 6.2:1, comfortably past AA. */
+   --clay-deep on a --clay-soft plate inside a --clay ring, not clay ink on bare
+   paper. 6.2:1, comfortably past AA. */
 .sc-ab__out {
   position: absolute;
   bottom: 6px;

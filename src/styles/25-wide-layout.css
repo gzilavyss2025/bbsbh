@@ -201,47 +201,6 @@ body:has(.wirelab) {
     margin: 0 0 14px;
   }
 
-  /* Play-by-play pairs each card with its strike zone: the card on the left,
-     the zone + pitch list on the right, one grid row per at-bat. The pitch-
-     location pane gets the larger share of the row — the batter's-box
-     silhouette (see StrikeZone.jsx) widens it beyond a plain 50/50 split. The
-     phone icon button is redundant here, so it's hidden. */
-  .pbp__atbat {
-    display: grid;
-    grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
-    gap: 0 var(--space-4);
-    align-items: stretch;
-  }
-  /* A park with no plate locations renders no zone pane, so the card takes the
-     whole row instead of reserving 62fr for nothing — and the batter's
-     headshot leads it in the room that frees up. A tracked park keeps the
-     two-column rule above, headshot and all, untouched. */
-  .pbp__atbat--nozone {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .pbp__zonebtn {
-    display: none;
-  }
-  .pbp__zonecell {
-    display: flex;
-    gap: var(--space-3h);
-    align-items: flex-start;
-    padding: var(--space-1h) var(--space-2h);
-  }
-  .pbp__zonecell .pitchlist {
-    flex: 1;
-    min-width: 0;
-    align-self: flex-start;
-  }
-  .strikezone--inline {
-    width: 142px;
-    flex: 0 0 auto;
-    margin-top: -6px;
-  }
-  .strikezone--inline.strikezone--withbatter {
-    width: 166px;
-  }
-
   /* ---- box score: totals + win-prob arc beside the decisions/Play of the
      Game/Photos column; Three Stars breaks out below as its own full-width
      row (see .stars3__row's own wide-breakpoint override in

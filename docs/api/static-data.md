@@ -173,7 +173,7 @@ for each generator; the reader modules:
   generator's MASTER record and is never fetched by the app. From it,
   `scripts/lib/rookie-shards.mjs` derives what is:
   `public/data/rookies/status.json` — the compact whole-league answer the pills
-  need (`{personId: 1 | 0}`, open or closed, ~230 KB) — and
+  need (`{personId: 1 | 0}`, open or closed, for debuts since 1975, ~113 KB) — and
   `public/data/rookies/records/{NN}.json`, the full records bucketed on
   `personId % 100` for the player page's one-player lookup (`rookieShardKey`).
   The status map cannot be id-sharded: a game asks about ~80 scattered
@@ -466,8 +466,10 @@ for each generator; the reader modules:
   (`gen-fouls.mjs`; the season `fouls/seasons.json` names, ADR-0086) for the
   whole-league Foul Tracker page, and from `public/data/fouls/{season}/{NN}.json` — the same batter/pitcher rows bucketed on
   `personId % 100` (`shardKey100`) — for the player page's one-man card, which
-  used to pull 805 KB to draw four tiles and now reads ~2 KB
-  (`fetchFoulsFor`). Completed-game aggregates → spoiler-free, no SealBox
+  used to pull 805 KB to draw four tiles (`fetchFoulsFor`). The card's league side is
+  `fouls/{season}/league.json` (`fetchFoulLeague`): the league block and the 200+ pitch
+  arms, 9 KB gzipped. `fouls.json` carries no per-player `byCount`, and only each
+  club's top 10 games (`TOP_FOUL_GAMES`). Both are cut in `scripts/lib/fouls/leagueFiles.mjs`. Completed-game aggregates → spoiler-free, no SealBox
   (same footing as WAR); MLB only. A `post` key beside the regular season holds the
   postseason, same shape (ADR-0102); `foulsInScope`/`hasPostseason` pick one for the
   page's Regular season / Postseason toggle. `compareFoulsInScope` reads the compare
@@ -604,15 +606,6 @@ for each generator; the reader modules:
   (ADR-0034). No SealBox. No UI reads it yet (#1703). The pure steps before it are
   `ovr/rating.js`, `ovr/career.js`, `ovr/minor.js` (a minor leaguer's rating and the
   minor-league half of the blend) and `ovr/pot.js`; the prior-season input is `scripts/data/build-only/savant-history/` (its reader, `ovr/savantHistory.js`, was deleted in #2845).
-- `ovr/ovrData.js` `fetchOvrHistory(personId, 'hitting' | 'pitching')` and `ovr/history.js`
-  — a player's rating history, from `public/data/ovr-history/{NN}.json` (`gen-ovr.mjs`,
-  same `personId % 100` shard key as `ovr/`). `fetchOvrHistory` gives
-  `[{ date, ovr, bars, seeded }]`, oldest first, or `[]`. `seeded` is true for a
-  prospect-trend percentile, which is not a rating. `changeSince(snapshots, days = 7)`
-  gives `{ delta, from, to }` or `null` (fewer than two rows, no row `days` or more older
-  than the newest, or a seeded end against a real one). `seasonSeries(snapshots, year)`
-  gives one year in date order. Pure and spoiler-free, no SealBox (ADR-0034). No UI reads
-  it yet (#1703).
 - `savantPercentiles.js` — season Statcast percentile ranks, from
   `public/data/savant-percentiles.json` (`gen-savant-percentiles.mjs`, nightly).
   MLB only; completed-game season aggregates, so spoiler-free with no `SealBox`
@@ -1042,7 +1035,9 @@ for each generator; the reader modules:
   probability + projected wins) from `public/data/postseason-odds.json`, the
   Team hub's odds pill. DATE-KEYED: `postseasonOddsFor(data, teamId, season, cutoff)` picks the
   latest snapshot at or before the page's as-of cutoff, so a dated Team Page
-  never renders odds computed with knowledge of games past that date. That
+  never renders odds computed with knowledge of games past that date.
+  `fetchPostseasonOdds(season, cutoff)` reads `postseason-odds-latest.json` (the newest date
+  alone, same shape, under 1 KB) and the whole file only for a cutoff before that date. That
   select-the-latest-eligible-snapshot shape is also how the file rots INVISIBLY
   when its generator stops running — the reader answers with the newest thing
   on disk and has no way to know it is three weeks old. `gen-postseason-odds.mjs`
@@ -1184,13 +1179,6 @@ for each generator; the reader modules:
   data. `familyBand(personId)` is the player page's read: the entries ordered parents,
   brothers, sons, rest (`orderFamily`), plus the credit lines, or `null` with no relatives.
   `FamilyBand` draws it on the History tab. Spoiler-free: history about people, no game state.
-- `history/onThisDay.js` — who was born, and who debuted, on a calendar day in past
-  years, from `public/data/on-this-day/{MM-DD}.json` (`gen-bio-history.mjs`, hand-run,
-  ADR-0100), one file per day. `onThisDay(month, day)` (1-12, 1-31) returns
-  `{ born, debuted }`, each `[{ personId, name, year }]` (birth year, or debut year),
-  both `[]` for a day with none. The caller passes the month and day of the PAGE'S own
-  date (`src/lib/dates.js`), never a clock of its own. `fetchOnThisDayShard('MM-DD')`
-  returns the whole file, whose `credit` lines print beside the data. Spoiler-free.
 - `history/birthplaces.js` — players grouped by the map point of their birth city, from
   `public/data/birthplaces/{cell}.json` (`gen-bio-history.mjs`, ADR-0100, ADR-0106). A
   cell is 2 degrees square, named by its south-west corner (`40_-74`).
@@ -1257,6 +1245,10 @@ for each generator; the reader modules:
   stays per row: a player who moved level carries both. The reader still
   accepts the old plain shape until a nightly run has written the packed one.
   3.3 MB became 0.65 MB on disk.
+
+  Only the trend chart draws `history`, so `fetchProspectTrendNow()` reads
+  `public/data/prospect-trend-now.json`, the same rows without it (9 KB gzipped, not
+  187), for `/prospects` and the team page's Farm band. The Prospect Card reads the full file.
 
   `atLevel` is true only on a row read at ONE level (`snapshotRow`). A row
   written before #1279 summed his season over every level. `deriveTrendMarks`

@@ -105,12 +105,10 @@ test('the frame uses no seal token, no blurred shadow and no club colour', () =>
   assert.doesNotMatch(tokens('colors.css').match(/--surface-stamped-event:[^;]+;/)[0], /seal/)
 })
 
-test('a row of an event card clears the tab: 28px above the body (24px on a mound visit), 16px around', () => {
+test('a row of an event card clears the tab: 28px above the body, 16px around', () => {
   const sheet = css('12-sealbox.css')
   const row = ruleBody(sheet, '.change.card--event')
   assert.equal(row.match(/padding:\s*([^;]+);/)?.[1].trim(), 'calc(var(--space-6) + var(--space-1)) var(--space-4) var(--space-4)')
-  const mv = ruleBody(sheet, '.change--mv.card--event')
-  assert.equal(mv.match(/padding-top:\s*([^;]+);/)?.[1].trim(), 'var(--space-6)')
 })
 
 test('a parent leaves 34px above a card (tab 14px, shadow 4px, room), 12px below, and the card keeps its 14px inset', () => {

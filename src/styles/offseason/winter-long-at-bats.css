@@ -26,25 +26,11 @@
 .seasonnote__sheet .seasonnote__big .seasonnote__n {
   margin: 0;
 }
-.seasonnote__sheet .seasonnote__pips {
-  margin: var(--space-2) 0 var(--space-4);
-}
 .seasonnote__sheet .seasonnote__when {
   margin-top: var(--space-3);
 }
 .seasonnote__sheet .seasonnote__bars {
   margin-bottom: var(--space-3);
-}
-/* layout-exempt: a row of small pitch squares under the name */
-.seasonnote__minipips {
-  grid-column: 1 / -1;
-  display: flex;
-  gap: 2px;
-}
-.seasonnote__minipips > span {
-  width: 8px;
-  height: 8px;
-  background: var(--text-heading);
 }
 .seasonnote__census {
   margin: var(--space-4) 0 0;
@@ -100,13 +86,6 @@
 }
 .seasonnote__role {
   color: var(--text-caption);
-}
-/* layout-exempt: club mark over its abbreviation */
-.seasonnote__team {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
 }
 .seasonnote__zone {
   display: block;

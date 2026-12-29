@@ -174,25 +174,6 @@
   font-family: var(--font-mono);
 }
 
-.delayrain__cloud {
-  fill: var(--navy);
-}
-.delaypause rect {
-  fill: var(--navy);
-}
-.delayrain__drop {
-  stroke: var(--allstar-blue);
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  animation: rain-fall 1.7s linear infinite;
-}
-.delayrain__drop--2 {
-  animation-delay: 0.35s;
-}
-.delayrain__drop--3 {
-  animation-delay: 0.7s;
-}
-
 @keyframes delay-pop {
   from {
     opacity: 0;
@@ -203,26 +184,9 @@
     transform: scale(1) translateY(0);
   }
 }
-@keyframes rain-fall {
-  0% {
-    opacity: 0;
-    transform: translateY(-2px);
-  }
-  30% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .delay {
     animation: none;
-  }
-  .delayrain__drop {
-    animation: none;
-    opacity: 0.9;
   }
 }
 

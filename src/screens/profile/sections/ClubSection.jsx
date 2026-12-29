@@ -7,7 +7,7 @@ import { Notice } from '../../../components/ui/state/Notice.jsx'
 // It writes straight through `usePreferences().set`, which validates against
 // the closed field registry, stamps `Date.now()`, persists, and echoes to every
 // other mounted instance. There is no Save button anywhere in My Tally: a tap
-// IS the change, exactly as it is in the welcome modal. Signed in,
+// IS the change. Signed in,
 // PreferencesCloudSync publishes it on the next comparison.
 //
 // "Level the slate opens on" used to sit below the club strip and is gone. The
@@ -17,8 +17,7 @@ import { Notice } from '../../../components/ui/state/Notice.jsx'
 // in the preference registry for older devices still publishing one; nothing
 // reads it. See src/lib/account/preferences.js.
 //
-// The club strip is `ClubPicker` — the same component the first-visit intro
-// renders — and the club list arrives as a prop from the page, which reads the
+// The club strip is `ClubPicker`, and the club list arrives as a prop from the page, which reads the
 // same-origin static club file rather than statsapi. /profile touches no game
 // data and issues no request to a ballpark's feed; keep it that way.
 //

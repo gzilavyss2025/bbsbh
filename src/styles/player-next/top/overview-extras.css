@@ -36,26 +36,12 @@
   grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
   gap: var(--space-2);
 }
-.pnext-ext__ord {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  font-weight: var(--w-bold);
-}
 /* The card's notes (a chip with no hero tile, no round split) in the page's mono note face (#2071). */
 .pnext-ext .hint {
   color: var(--text-caption);
   font-family: var(--font-mono);
   font-size: var(--fs-cell);
   line-height: var(--lh-loose);
-}
-/* The Total row stays up while By round loads, so the group keeps its height. */
-.pnext-ext__total[aria-busy='true'] {
-  opacity: 0.5;
-}
-/* The hero tile a chip lights: a 3px outline, drawn outside the tile's own ink edge. */
-.pnext__tile--lit {
-  outline: 3px solid var(--border-stamped);
-  outline-offset: 2px;
 }
 /* The table runs to the card's sides and foot: no side or bottom padding (Gary, 2026-10-30). */
 .card__body:has(> .pnext-ext) {

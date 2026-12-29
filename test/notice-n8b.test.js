@@ -6,9 +6,7 @@
 //
 //   1. THE SEAL PIN. Measured on origin/main (a75f6edae) before the first edit.
 //   2. RETIRED. The eight old part names are gone, comments too.
-//   3. THE NEW NAMES. The stylesheet draws them and EventCards.jsx wears them.
-//   4. THE CAPS EXEMPTION. The event text keeps its `#root` prefix.
-//   5. THE ROOT. .pitchernotice and its modifiers were N8c's; N8c renamed them.
+//   3. THE ROOT. .pitchernotice and its modifiers were N8c's; N8c renamed them.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync, statSync } from 'node:fs'
@@ -36,10 +34,8 @@ function files(dir, ext, prefix = '') {
 const PARTS = ['code', 'code--alert', 'label', 'teammark', 'spacer', 'mvcount', 'eventtext', 'pitchno']
 // ADR-0113: the mound visit's label is its name tab (.card__name), so .change__label is gone;
 // the old pitchernotice__label name stays retired.
-// Slice 2 (ADR-0113) retired the code chip, the team mark, the spacer, the "N left" tail and
-// the pitch number from the bars (the club is a logo, "Pitch N" the count tag), so only the
-// event text is still a live part. Their old pitchernotice__ names stay retired.
-const LIVE = ['eventtext']
+// No event bar is drawn any more, so .change has none of these parts either. Their old
+// pitchernotice__ names stay retired.
 const RETIRED_N8B = new RegExp(`pitchernotice__(${PARTS.join('|')})(?![A-Za-z0-9_])`)
 
 test('N8b: the eight event-bar parts are gone from src, e2e and scripts, comments too', () => {
@@ -49,30 +45,9 @@ test('N8b: the eight event-bar parts are gone from src, e2e and scripts, comment
   assert.deepEqual([...inSrc, ...inE2e, ...inScripts], [])
 })
 
-// ---- 3. the new names ----
-
-test('N8b: 12-sealbox.css draws the eight parts under .change', () => {
-  const css = src('styles/12-sealbox.css')
-  for (const part of LIVE) {
-    assert.match(css, new RegExp(`^\\.change__${part} \\{`, 'm'), `.change__${part}`)
-  }
-})
-
-// ---- 4. the caps exemption ----
-
-test('N8b: the event text keeps its #root caps exemption', () => {
-  const css = src('styles/13-play-by-play.css')
-  assert.match(css, /^#root \.change__eventtext,$/m)
-  assert.match(css, /^#root \.change__eventtext :is\(\.plink, b\) \{$/m)
-  const at = css.indexOf('#root .change__eventtext :is(.plink, b)')
-  assert.match(css.slice(at, css.indexOf('}', at)), /text-transform: none; \/\* caps-exempt:/)
-  assert.match(src('styles/01-base.css'), /`\.change__eventtext`/, 'the exemption list in 01-base.css names the new part')
-})
-
-// ---- 5. the root (renamed by N8c) ----
+// ---- 3. the root (renamed by N8c) ----
 
 test('N8b: the root and its modifiers took the .change name in N8c', () => {
   const css = src('styles/12-sealbox.css')
-  assert.match(css, /^\.change--event \{/m)
   assert.match(css, /^\.change--framed \{/m)
 })

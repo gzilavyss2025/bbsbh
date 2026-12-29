@@ -1,4 +1,5 @@
-// Regenerates public/data/prospect-trend.json — a stats-based, level-relative
+// Regenerates public/data/prospect-trend.json, and prospect-trend-now.json (the same rows
+// without `history`, for the surfaces that draw no chart) — a stats-based, level-relative
 // percentile signal for prospects in public/data/top-prospects.json, meant to
 // complement (not replace) the weekly-refreshed Pipeline rank: a prospect's
 // underlying performance can drift between re-ranks, and this reflects that
@@ -45,22 +46,25 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fetchLevelSeasonStats, combineToPool } from '../src/api/statsLevels.js'
-import { packProspectTrend } from '../src/api/prospects/trend.js'
-import { buildPopulations, snapshotRow, movementSince, historyRow } from './lib/prospectPercentile.mjs'
+import { packProspectTrend, trendNow } from '../src/api/prospects/trend.js'
+import { buildPopulations, snapshotRow, movementSince, historyRow, lastChangeDate } from './lib/prospectPercentile.mjs'
 import { fetchLevelAverageAges } from './lib/prospectAgeBenchmark.mjs'
 import { openDb, dumpGroup, repeatsPrevious } from './lib/db.js'
 import { writeJsonAtomic } from './lib/io.js'
+import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const topProspectsFile = join(here, '..', 'public', 'data', 'top-prospects.json')
 const out = join(here, '..', 'public', 'data', 'prospect-trend.json')
+const outNow = join(here, '..', 'public', 'data', 'prospect-trend-now.json')
 const SOURCE = 'prospect-trend'
 const MOVEMENT_WINDOW_DAYS = 14
 
 // AAA/AA/A+/A — Rookie (16) excluded, same as gen-minors-leaders.mjs: no
 // reliable stats there.
 const LEVEL_SPORT_IDS = [11, 12, 13, 14]
-const season = new Date().getFullYear()
+// Not the calendar year (#1465), and Triple-A's Opening Day, not MLB's: it is the first level to play.
+const season = await fetchSeasonInPlay(new Date(), { sportId: 11 })
 
 async function loadProspectIds() {
   let snapshot
@@ -115,7 +119,8 @@ function exportJson(db, rows, levelAverageAge, asOf, today) {
       .map((h) => historyRow(h.date, JSON.parse(h.payload_json)))
     return { playerId: row.player_id, group: row.board, ...payload, movement, history }
   })
-  return { generatedAt: asOf.toISOString(), dataThrough: today, levelAverageAge, players }
+  // `season`, not dataThrough's year, says which season this is: a row stored in January is dated the next year.
+  return { generatedAt: asOf.toISOString(), season, dataThrough: lastChangeDate(players), levelAverageAge, players }
 }
 
 async function main() {
@@ -146,10 +151,9 @@ async function main() {
   const pool = combineToPool(hitSplits, pitSplits).filter((p) => prospectIds.has(p.id))
 
   // DO NOT REPLACE A SEASON WITH AN EMPTY ONE (#1465), the gen-minors-leaders.mjs
-  // rule. `season` is the calendar year, so from January 1 until the minor
-  // levels open, every level returns no line. exportJson reads only TODAY's
-  // snapshots, so the file would be written with `players: []` every night of
-  // the winter. An empty pool is "nothing new", not an answer: keep the board on
+  // rule. On Triple-A's Opening Day morning, or on a bad night upstream, every
+  // level returns no line, and the file would be written with `players: []`.
+  // An empty pool is "nothing new", not an answer: keep the board on
   // disk, and record no snapshot. The new season takes over with its first line.
   if (pool.length === 0) {
     console.log(`skipped ${out} — ${season} returned no prospect lines, keeping the board already on disk`)
@@ -184,7 +188,9 @@ async function main() {
   rows.sort((a, b) => a.player_id - b.player_id)
   await dumpGroup(db, 'player-snapshots')
 
-  await writeJsonAtomic(out, packProspectTrend(exportJson(db, rows, levelAverageAge, asOf, today)))
+  const snapshot = exportJson(db, rows, levelAverageAge, asOf, today)
+  await writeJsonAtomic(out, packProspectTrend(snapshot))
+  await writeJsonAtomic(outNow, trendNow(snapshot))
   console.log(`${repeats} of ${rows.length} rows unchanged since the last snapshot, not stored`)
   db.close()
   console.log(`wrote ${out} (${pool.length} prospects with a current-level line, ${qualifiedCount} qualified)`)

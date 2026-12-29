@@ -29,13 +29,10 @@
    THE BAR HANGS OFF `.struckline`, THE INLINE SPAN StruckLine PUTS INSIDE THE
    WRAPPER — NOT THE WRAPPER ITSELF, AND THAT DISTINCTION IS THE WHOLE FIX.
    `text-decoration` crossed the GLYPHS. An absolutely-positioned bar fills its
-   containing block instead, and at two of these four sites that block is far
-   wider than the name in it: `.abhero__name`/`.abhero__pr` are items of a
-   COLUMN flex container (`.abhero__who`), so they stretch to its cross size —
-   262px of box behind 87px of name — and `.defdiamond__name` holds a 58px
-   `min-width` with centred text, because that width IS the writing line its
-   `border-bottom` prints. On the wrapper the bar ran a rule out into empty
-   card at one and hung off both ends of a short surname at the other.
+   containing block instead, and that block can be far wider than the name in it:
+   `.defdiamond__name` held a 58px `min-width` with centred text, because that width
+   was the writing line its `border-bottom` printed. On the wrapper the bar hung off
+   both ends of a short surname.
    (The diamond has since dropped that writing line: its names are plain
    lines inside one paper label per spot. The inline hug still holds.)
 
@@ -54,7 +51,6 @@
   position: relative;
 }
 .pbp__replaced > .struckline::after,
-.entering__name--out > .struckline::after,
 .defdiamond__name--out > .struckline::after {
   content: '';
   position: absolute;
@@ -72,25 +68,12 @@
   pointer-events: none;
 }
 .pbp__replaced > .struckline.is-drawing::after,
-.entering__name--out > .struckline.is-drawing::after,
 .defdiamond__name--out > .struckline.is-drawing::after {
   animation: strike-draw var(--dur-med) var(--ease-out) backwards;
 }
 
-/* THE TWO FLEX SITES PUT THEIR OWN LAYOUT BACK ONTO THE INNER SPAN. Both
-   wrappers laid their children out themselves, and a single inline child
-   between them and those children would have collapsed the row — `.abhero__pr`
-   would have lost the gap between the surname and its "PR" tag, `.pbp__batline`
-   its baseline alignment. Restated here rather than in each surface's own
-   partial because the inner span exists only for the bar above; the wrappers
-   keep their own declarations untouched, and this is what makes the extra
-   element cost nothing. The other site needs nothing: `.defdiamond__name` lays its
-   content out as ordinary centred inline text. */
-.abhero__pr > .struckline {
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--space-2);
-}
+/* The batline lays its children out itself, so its layout goes back onto the inner span:
+   a single inline child would have collapsed the row's baseline alignment. */
 .pbp__batline > .struckline {
   display: inline-flex;
   align-items: baseline;
@@ -108,7 +91,6 @@
    has to be there — it says who is out of the game. */
 @media (prefers-reduced-motion: reduce) {
   .pbp__replaced > .struckline.is-drawing::after,
-  .entering__name--out > .struckline.is-drawing::after,
   .defdiamond__name--out > .struckline.is-drawing::after {
     animation: none;
   }

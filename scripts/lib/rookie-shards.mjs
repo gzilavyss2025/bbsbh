@@ -12,8 +12,8 @@
 //   rookies/records/{NN}.json  { players: { id: {debutDate, rookieUntil} } }
 //
 // status.json is the whole-league answer the ROOKIE and DEBUT pills need and
-// nothing else — 1 = rookie window still open, 0 = closed — about a fifth of
-// the master's size. It cannot be id-sharded: a game asks about ~80 scattered
+// nothing else: 1 = rookie window still open, 0 = closed, for players who debuted
+// in STATUS_SINCE or later. It cannot be id-sharded: a game asks about ~80 scattered
 // personIds at once, which would touch nearly every shard. The DATES are only
 // ever wanted one player at a time (the player page's timeline), so those keep
 // the full record and ARE id-sharded, on the same personId % 100 buckets the
@@ -23,13 +23,23 @@ import { join } from 'node:path'
 import { writeJsonAtomic } from './io.js'
 import { rookieShardKey } from '../../src/api/prospects/rookies.js'
 
+// A MiLB game of any season reads this file, and the Stats API has MiLB games from 2004. The
+// earliest debut of anyone listed at a minor or winter level from 2004 to 2026 is 1980-09-15
+// (Fernando Valenzuela, 2006 winter ball; every season checked 2026-12-29).
+const STATUS_SINCE = '1975'
+export const rookieStatusOf = (players) =>
+  Object.fromEntries(
+    Object.entries(players)
+      .filter(([, rec]) => !(rec?.debutDate < STATUS_SINCE))
+      .map(([id, rec]) => [id, rec?.rookieUntil == null ? 1 : 0]),
+  )
+
 export async function writeRookieShards(dataDir, master) {
   const outDir = join(dataDir, 'rookies')
-  const status = {}
+  const status = rookieStatusOf(master.players ?? {})
   const buckets = new Map() // shard key -> { [id]: record }
 
   for (const [id, rec] of Object.entries(master.players ?? {})) {
-    status[id] = rec?.rookieUntil === null || rec?.rookieUntil === undefined ? 1 : 0
     const key = rookieShardKey(id)
     if (!buckets.has(key)) buckets.set(key, {})
     buckets.get(key)[id] = rec
@@ -46,5 +56,5 @@ export async function writeRookieShards(dataDir, master) {
     season,
     players: status,
   })
-  return { players: Object.keys(status).length, shards: buckets.size }
+  return { players: Object.keys(master.players ?? {}).length, shards: buckets.size }
 }

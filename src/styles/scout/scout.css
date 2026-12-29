@@ -19,8 +19,7 @@
    plays on a cold load, and nothing plays under prefers-reduced-motion.
    ============================================================ */
 
-.scout,
-.scout__board {
+.scout {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -41,9 +40,6 @@
   .scout__body {
     display: grid;
     align-items: start; /* columns and areas: panels.css */
-  }
-  .scout__maps {
-    gap: var(--space-4);
   }
   .scout__controls {
     flex-direction: row;
@@ -88,67 +84,6 @@
   color: var(--text-caption);
 }
 
-/* The pitch pills: one line that scrolls sideways on a phone, so flipping
-   pitches never pushes the maps down. The cut-off pill at the edge says
-   there is more. Wide screens have room, and wrap. */
-@media (max-width: 739.98px) {
-  .scout__control--scroll {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    /* Its pills must not widen the page: size the row from its parent. */
-    contain: inline-size;
-    scroll-snap-type: x proximity;
-    padding-block: var(--space-1);
-  }
-  .scout__control--scroll > * {
-    flex: none;
-    scroll-snap-align: start;
-  }
-}
-
-/* A pitch pill carries its usage as a bar along its foot, in the family's
-   colour (the arsenal tokens the Now Pitching tiles and the scene's arcs
-   use), so the arsenal reads at a glance before any number does. The bar
-   is a child of the Pill, positioned off it; the pill's own skin is not
-   touched (test/pill-cascade.test.js). Selected, the bar goes paper, because
-   the breaking-ball navy would vanish on the navy fill. */
-.scout__pitchbtn {
-  position: relative;
-  overflow: hidden;
-}
-.scout__pitchbtn.is-inflight {
-  --pill-edge: var(--accent-primary);
-}
-.scout__usage {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 3px;
-  background: var(--border-hairline);
-}
-.scout__usage::after {
-  content: '';
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  width: calc(var(--usage, 0) * 1%);
-  background: var(--arsenal-other);
-}
-.scout__pitchbtn[data-family='fastball'] .scout__usage::after { background: var(--arsenal-fastball); }
-.scout__pitchbtn[data-family='breaking'] .scout__usage::after { background: var(--arsenal-breaking); }
-.scout__pitchbtn[data-family='offspeed'] .scout__usage::after { background: var(--arsenal-offspeed); }
-.scout__pitchbtn[aria-pressed='true'] .scout__usage { background: transparent; }
-.scout__pitchbtn[aria-pressed='true'] .scout__usage::after { background: var(--text-on-ink); }
-
-.scout__pilln {
-  font-family: var(--font-mono);
-  font-size: var(--fs-cell);
-  color: var(--text-caption);
-}
-.scout__control [aria-pressed='true'] .scout__pilln {
-  color: var(--text-on-ink);
-}
-
 /* --- the answer strip: the expected line, read against the league (V15) --- */
 
 /* layout-exempt: the title and its lines at the left, the figure at the right */
@@ -185,11 +120,6 @@
   line-height: var(--lh-solid);
   color: var(--text-heading);
 }
-.scout__answerleague {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-}
 
 /* --- the Now Pitching scene keeps its card size on a wide screen --- */
 
@@ -220,11 +150,6 @@
   border-radius: var(--radius-sm);
   background: var(--surface-inset);
   color: var(--text-body);
-}
-
-.scout__empty {
-  grid-column: 1 / -1;
-  justify-self: start;
 }
 
 /* A picker slot: the house button, full width of its column, the name cut
@@ -292,12 +217,6 @@ svg.scout__swatch {
 }
 
 /* --- the two maps --- */
-
-.scout__maps {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-}
 
 .scout__fig {
   margin: 0;
@@ -454,9 +373,6 @@ svg.scout__swatch {
 @media (prefers-reduced-motion: no-preference) {
   .scout__region {
     transition: fill var(--dur-med) var(--ease-standard), fill-opacity var(--dur-med) var(--ease-standard);
-  }
-  .scout__usage::after {
-    transition: width var(--dur-slow) var(--ease-standard);
   }
   .scout__figure,
   .scout__count,

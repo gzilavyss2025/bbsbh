@@ -130,53 +130,6 @@ test('ovrView: a minor leaguer off the Top 100 has a dash for POT and no POT mar
   assert.equal(v.minor.marks.pot, null)
 })
 
-test('ovrView: no change value draws no arrow and no zero', () => {
-  const v = ovrView({ rating: hitter, group: 'hitting', history: [] })
-  assert.equal(v.change, null)
-  assert.equal(v.spark, null)
-  // one real snapshot is not a change either
-  const one = ovrView({ rating: hitter, group: 'hitting', history: [{ date: '2026-10-08', ovr: 74, bars: null, seeded: false }] })
-  assert.equal(one.change, null)
-})
-
-const snap = (date, ovr, seeded = false) => ({ date, ovr, bars: null, seeded })
-
-test('ovrView: a rise is a signed number with an up arrow, a fall with a down arrow', () => {
-  const up = ovrView({ rating: hitter, group: 'hitting', history: [snap('2026-09-30', 71), snap('2026-10-08', 74)] })
-  assert.deepEqual(up.change, { delta: 3, days: 8, dir: 'up', text: '+3' })
-  const down = ovrView({ rating: hitter, group: 'hitting', history: [snap('2026-09-30', 76), snap('2026-10-08', 74)] })
-  assert.deepEqual(down.change, { delta: -2, days: 8, dir: 'down', text: '-2' })
-})
-
-test('ovrView: a change of exactly zero shows the zero and no arrow', () => {
-  const v = ovrView({ rating: hitter, group: 'hitting', history: [snap('2026-09-30', 74), snap('2026-10-08', 74)] })
-  assert.deepEqual(v.change, { delta: 0, days: 8, dir: 'flat', text: '0' })
-})
-
-test('ovrView: a sparse history says how far back the change really reaches', () => {
-  const v = ovrView({ rating: hitter, group: 'hitting', history: [snap('2026-08-20', 70), snap('2026-10-01', 74)] })
-  assert.equal(v.change.days, 42)
-})
-
-test('ovrView: a seeded percentile is not a rating, so it makes no change and no sparkline', () => {
-  const v = ovrView({
-    rating: { ovr: 40, level: 12, seasons: [2026] },
-    group: 'hitting',
-    history: [snap('2026-09-30', 60, true), snap('2026-10-08', 62, true)],
-  })
-  assert.equal(v.change, null)
-  assert.equal(v.spark, null)
-})
-
-test('ovrView: the sparkline is this season\'s real ratings, and needs two points', () => {
-  const v = ovrView({
-    rating: hitter,
-    group: 'hitting',
-    history: [snap('2025-09-01', 60), snap('2026-04-01', 66), snap('2026-07-01', 70), snap('2026-10-08', 74)],
-  })
-  assert.deepEqual(v.spark, [66, 70, 74])
-})
-
 test('ovrView: the footer line comes from the seasons in the data', () => {
   const v = ovrView({ rating: { ...hitter, seasons: [2026, 2025, 2023] }, group: 'hitting' })
   assert.equal(v.seasons, 'Based on 2023, 2025-2026')

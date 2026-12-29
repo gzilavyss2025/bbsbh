@@ -7,9 +7,21 @@
 import { staticJson } from '../staticJson.js'
 import { latestAtOrBefore } from '../../lib/math/snapshot.js'
 
-export const fetchPostseasonOdds = staticJson('/data/postseason-odds.json', {
+const fetchWhole = staticJson('/data/postseason-odds.json', {
   fallback: { version: 1, generatedAt: null, seasons: {} },
 })
+// The newest snapshot alone, in the whole file's shape: under 1 KB gzipped, not 64.
+const fetchLatest = staticJson('/data/postseason-odds-latest.json')
+
+// The file that can answer `season` as of `cutoff` (an ISO day). The whole file is read only
+// for a cutoff before the newest snapshot, an older season, or when the small file is missing.
+export async function fetchPostseasonOdds(season, cutoff) {
+  const latest = await fetchLatest()
+  const [newest] = Object.keys(latest?.seasons ?? {})
+  if (!newest) return fetchWhole()
+  const [date] = Object.values(latest.seasons[newest].byTeamId).flatMap(Object.keys)
+  return Number(season) > Number(newest) || (Number(season) === Number(newest) && cutoff >= date) ? latest : fetchWhole()
+}
 
 export function postseasonOddsFor(data, teamId, season, cutoff) {
   const snapshots = data?.seasons?.[season]?.byTeamId?.[teamId]

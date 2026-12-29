@@ -15,18 +15,23 @@ import { combineFoulShards } from '../lib/seasons/combine.js'
 // PlayerPage. Degrades to null on any failure — a missing card, not a crash.
 //
 // Cached in-memory for the session (the files change once a day).
-// The WHOLE season file — every batter, every pitcher, the league blocks, and
-// the top foul games. Only the Foul Tracker page (/fouls) wants this: it ranks
+// The page's season file — every batter, every pitcher, the league blocks, and
+// the top foul games, without anyone's `byCount`. Only the Foul Tracker page (/fouls) wants this: it ranks
 // the league against itself, so it genuinely needs everyone.
 //
 // A player page does not. It shows one man's line, so it reads
-// fetchFoulsFor(personId) below and never touches this.
+// fetchFoulsFor(personId) and fetchFoulLeague below and never touches this.
 //
 // A season store (ADR-0086): both reads go to the season fouls/seasons.json
 // names, fouls/{season}/fouls.json and fouls/{season}/{NN}.json. Both take
 // `{ seasonYear }` (a year, 'all', or nothing for the current season); 'all'
 // reads fouls/all/fouls.json, which the nightly run builds from the rows.
 export const fetchFouls = seasonStaticJson('fouls', 'fouls.json')
+
+// The league beside one player's line: `league` and the pitchers his rank is counted among, in
+// the page file's shape, so leagueFoulRates, foulLeaders and compareFoulsInScope take it as it
+// is. 9 KB gzipped; both files are cut in scripts/lib/fouls/leagueFiles.mjs.
+export const fetchFoulLeague = seasonStaticJson('fouls', 'league.json')
 
 // One player's slice — his own batter and pitcher rows, from the bucket he
 // falls in (`personId % 100`, shardKey100, the same join the rookie records and
@@ -92,6 +97,7 @@ export function compareFoulsInScope(data, scope) {
 
 export const MIN_BATTER_GAMES = 20
 export const MIN_PITCHER_PITCHES = 200
+export const TOP_FOUL_GAMES = 10 // the generator keeps this many per club, so a longer list needs a regen
 
 const round = (n, d = 2) => (Number.isFinite(n) ? Number(n.toFixed(d)) : n)
 
@@ -207,7 +213,7 @@ export function foulLeaders(data, { scope = 'league', minGames = MIN_BATTER_GAME
 // foulLeaders' scope; the underlying rows are already ranked highest-total-
 // first by the generator, so this only filters + caps to `n`. Null-safe
 // (empty array on missing data).
-export function topFoulGames(data, { scope = 'league', n = 10 } = {}) {
+export function topFoulGames(data, { scope = 'league', n = TOP_FOUL_GAMES } = {}) {
   const rows = data?.topFoulGames ?? []
   const teamFilter = scope !== 'league' ? Number(scope) : null
   const inScope = (g) => teamFilter == null || g.homeTeamId === teamFilter || g.awayTeamId === teamFilter

@@ -8,7 +8,7 @@ import { teamLogoUrl } from '../../lib/teams.js'
 import { useSyncCard } from './SyncCard.jsx'
 
 // Signed in, the trigger shows the user's favorite team's logo (the same
-// choice the welcome modal / slate pin uses) instead of Clerk's photo/initials
+// choice the slate pin uses) instead of Clerk's photo/initials
 // avatar — this is a scorebook, not a social app, so "who you root for" is
 // the identity worth a header slot. Purely visual: Clerk's own avatar image is
 // hidden via the `elements` classes below and the logo overlays the same box

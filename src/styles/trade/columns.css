@@ -11,53 +11,11 @@
   border-top: var(--bw-rule) solid var(--border-stamped);
 }
 
-/* layout-exempt: the club's three figures on one line, wrapping on a phone */
-.tradedesk__effectfigs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin: 0;
-}
-
-/* layout-exempt: a figure's label over its value */
-.tradedesk__effectfigs > span {
-  display: flex;
-  flex-direction: column;
-}
-
-.tradedesk__sentence {
-  margin: var(--space-2) 0 0;
-  font-size: var(--fs-small);
-  line-height: var(--lh-prose);
-}
-
-
-.tradedesk__info {
-  max-width: 40rem;
-  margin: var(--space-2) auto 0;
-}
-
 /* The club's own roster, inside its column, in a box that scrolls. */
 .tradedesk__roster {
   margin: 0;
 }
 
-/* layout-exempt: the roster's name, its (i) and the cash button on one line */
-.tradedesk__rosterhead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.tradedesk__rosterhead h3 {
-  margin: 0;
-  color: var(--text-heading);
-}
-
-.tradedesk__rosterhead > .tradedesk__cash {
-  margin: 0 0 0 auto;
-}
 
 .tradedesk__rosterlist {
   max-height: 34rem;
@@ -233,11 +191,6 @@
   color: var(--text-heading);
 }
 
-.tradedesk__clubbarmark {
-  flex: 0 0 auto;
-  height: 100%;
-}
-
 /* The deal card's head, the 2014 Trade Machine's team bar: club colour,
    name at the left, figures stacked label-over-number at the right. */
 .tradedesk__dealbar {
@@ -356,11 +309,6 @@
   align-self: flex-start;
   margin-top: var(--space-1);
   font-size: var(--fs-label);
-}
-
-/* The bar's ✕ is the drawn + turned a quarter, so it sits dead centre too. */
-.tradedesk__pmglyph--x {
-  transform: rotate(45deg);
 }
 
 /* The scoreboard header (Scoreboard.jsx): club | WAR swing | club, the game
@@ -573,12 +521,4 @@
   padding: 0;
   background: transparent;
   border-left: 0;
-}
-
-.tradedesk__wirelist {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }

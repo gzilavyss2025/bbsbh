@@ -165,14 +165,6 @@
   border-radius: 2px;
   background: var(--border-hairline);
 }
-.team-score__track-mid {
-  position: absolute;
-  left: 50%;
-  top: 14px;
-  width: 1px;
-  height: 16px;
-  background: var(--border-rule);
-}
 .team-score__dot {
   position: absolute;
   top: 17px;
@@ -229,10 +221,6 @@
 }
 .team-score__track--compact .team-score__track-base {
   top: 13px;
-}
-.team-score__track--compact .team-score__track-mid {
-  top: 6px;
-  height: 14px;
 }
 .team-score__track--compact .team-score__dot {
   width: 4px;
