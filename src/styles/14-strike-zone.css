@@ -1,8 +1,6 @@
 /* -------------------------------------------------------------- strike zone
-   Per-at-bat pitch-location diagram. Additive to the play-by-play card: on a
-   phone an icon button (.pbp__zonebtn) opens it in a modal; from the wide
-   breakpoint up the card and its zone pane sit side by side (.pbp__atbat grid
-   below). Pitch-dot colors are the three MLB's feed uses (ball, strike, in play). Score-adjacent (part of the at-bat account), so it only
+   Per-at-bat pitch-location diagram. Additive to the play-by-play card.
+   Pitch-dot colors are the three MLB's feed uses (ball, strike, in play). Score-adjacent (part of the at-bat account), so it only
    ever renders inside revealed play-by-play. */
 .strikezone,
 .pitchlist {
@@ -212,67 +210,6 @@
    StrikeZoneLegend used to be. The pitch list names every dot's outcome
    beside it, so the swatch rules that used to live here explained nothing the
    row next to the dot did not. */
-
-/* The phone icon button, tucked into the card's bottom-left whitespace. Hidden
-   from the wide breakpoint up, where the zone rides inline (see the media
-   query). display: flex (block-level), not inline-flex: .pbp__main is plain
-   block flow, so an inline-flex button here would try to sit on the SAME
-   line as .pbp__hlbtn when there's room and only wrap to its own line when
-   there isn't — meaning its left edge would drift depending on available
-   width instead of always lining up with the zone button above it. Forcing
-   its own line (with width: fit-content so it doesn't stretch full width)
-   keeps it flush left every time. */
-.pbp__zonebtn {
-  margin-top: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-primary);
-  border: var(--bw-hair) solid var(--accent-primary);
-  color: var(--text-on-ink);
-  cursor: pointer;
-}
-.pbp__zoneicon {
-  width: 19px;
-  height: 19px;
-}
-
-/* The desktop right-column pane (card | zone). Hidden on a phone. */
-.pbp__zonecell {
-  display: none;
-}
-
-/* "Watch highlight" — sits directly below the zone icon button (own line,
-   same reasoning as .pbp__zonebtn above), generic text label only (never the
-   clip's own title, which would spoil the play — see PlayByPlay.jsx).
-   Present only on the small fraction of plays with a matched clip. Always
-   flush left, whether or not a zone button precedes it, so it lines up with
-   the zone button on cards that have both. */
-.pbp__hlbtn {
-  margin-top: 7px;
-  display: flex;
-  width: fit-content;
-  align-items: center;
-  gap: var(--space-1);
-  height: 32px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-sm);
-  background: var(--accent-primary);
-  border: var(--bw-hair) solid var(--accent-primary);
-  color: var(--text-on-ink);
-  font-size: var(--fs-compact);
-  font-weight: var(--w-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-label);
-  white-space: nowrap;
-  cursor: pointer;
-}
-.pbp__hlicon {
-  font-size: var(--fs-caption);
-}
 
 /* Strike-zone modal — reuses the .scrim backdrop (see below), a centered card
    like the logo modal. */

@@ -72,15 +72,6 @@
   padding: var(--space-3);
   margin-bottom: 0;
 }
-.mgrpage__cardtitle {
-  margin: 0 0 10px;
-  font-family: var(--font-display);
-  font-size: var(--fs-label);
-  font-weight: var(--w-bold);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-label);
-  color: var(--text-caption);
-}
 
 .mgrpage__award {
   display: flex;

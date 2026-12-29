@@ -362,49 +362,6 @@
   display: block;
 }
 
-.thub-name {
-  font-weight: var(--w-semibold);
-  color: var(--text-body);
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: left;
-  text-transform: uppercase;
-  letter-spacing: var(--ls-caps);
-}
-.thub-namewrap .ilmark {
-  font-size: var(--fs-compact);
-}
-.thub-pos {
-  font-family: var(--font-display);
-  color: var(--accent-positive);
-  font-size: var(--fs-compact);
-  font-weight: var(--w-bold);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-}
-.rolechip {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-caps);
-  font-size: var(--fs-label);
-  font-weight: var(--w-bold);
-  padding: 2px var(--space-1h);
-  border-radius: var(--radius-xs);
-  background: var(--field-soft);
-  color: var(--accent-positive);
-}
-.rolechip--rp {
-  background: var(--bg-page);
-  color: var(--text-muted);
-  border: var(--bw-hair) solid var(--border-hairline);
-}
-.rolechip--cl {
-  background: var(--clay-soft);
-  color: var(--clay-deep);
-}
-
 /* Roster super-section (Preferred Lineup / Starting Pitchers / Bullpen) — one
    bordered soft-cream card (a ledger Card, like .tstats; #1113) so the three
    projection subsections read as one group, distinct from the actual
@@ -451,38 +408,6 @@
   font-size: var(--fs-compact);
   font-weight: var(--w-bold);
   color: var(--text-caption);
-}
-/* Position players / Pitchers, side by side at the desktop/iPad breakpoint
-   instead of stacked full-width. */
-.roster-cols {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-@media (min-width: 740px) {
-  .roster-cols {
-    flex-direction: row;
-    align-items: flex-start;
-  }
-  .roster-cols > div {
-    flex: 1;
-    min-width: 0;
-  }
-}
-
-/* Injured-List day-count badge on the Team page's IL section — clay/seam-red
-   tinted so an IL tag reads as a negative status, distinct from the neutral
-   green position chips and inferred-role chips. */
-.ilchip {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: var(--ls-caps);
-  font-size: var(--fs-label);
-  font-weight: var(--w-bold);
-  padding: 2px var(--space-1h);
-  border-radius: var(--radius-xs);
-  background: var(--clay-soft);
-  color: var(--clay-deep);
 }
 
 /* MLB team page's farm-system section — one card per full-season affiliate

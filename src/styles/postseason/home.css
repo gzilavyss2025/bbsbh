@@ -25,23 +25,6 @@
      (25-wide-layout.css) — the two move together. */
   margin-top: 14px;
 }
-.bracketrail__head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding-bottom: var(--space-1h);
-  border-bottom: var(--bw-hair) solid var(--border-hairline);
-}
-.bracketrail__title {
-  margin: 0;
-}
-.bracketrail__note {
-  font-family: var(--font-display);
-  font-size: var(--fs-label);
-  letter-spacing: var(--ls-label);
-  color: var(--text-caption);
-}
 /* .pbkt's own vertical margin is for a block in the games column. The rail has no head, so its
    first card's tab lines up with the top of the games column. */
 .bracketrail__body.pbkt,

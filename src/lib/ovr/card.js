@@ -1,7 +1,6 @@
-// The OVR card as data (docs/ovr-rating.md, "The card"). Pure: a rating and a history in,
+// The OVR card as data (docs/ovr-rating.md, "The card"). Pure: a rating in,
 // what the tile and the menu draw out. No React, no fetch.
 import { SPORT_LABEL } from '../teams.js'
-import { changeSince, seasonSeries } from '../../api/ovr/history.js'
 import { CEILING } from '../../api/ovr/minor.js'
 import { CONSTANTS } from '../../api/ovr/rating.js'
 import { tierFor } from './tiers.js'
@@ -46,26 +45,8 @@ export function seasonsLine(seasons) {
   return `Based on ${runs.map(([a, b]) => (a === b ? a : `${a}-${b}`)).join(', ')}`
 }
 
-// The change as the card shows it (7 days, or longer when the history is sparse). null when there is none, so no arrow and no zero.
-// A seeded end is a prospect-trend percentile, not a rating, so it is no change either.
-function changeView(history) {
-  const c = changeSince(history)
-  if (!c || c.to.seeded) return null
-  const { delta, from, to } = c
-  // changeSince reaches back to the newest snapshot AT LEAST 7 days older, so say how far it did reach.
-  const days = Math.round((Date.parse(to.date) - Date.parse(from.date)) / 864e5)
-  return { delta, days, dir: delta > 0 ? 'up' : delta < 0 ? 'down' : 'flat', text: delta > 0 ? `+${delta}` : String(delta) }
-}
-
-// This season's real ratings, oldest first, or null under two points.
-function sparkView(history) {
-  const year = history.at(-1)?.date.slice(0, 4)
-  const values = year ? seasonSeries(history, year).filter((s) => !s.seeded).map((s) => s.ovr) : []
-  return values.length > 1 ? values : null
-}
-
-// rating: fetchOvr's answer; group: 'hitting' | 'pitching'; history: fetchOvrHistory's rows.
-export function ovrView({ rating, group, history = [] }) {
+// rating: fetchOvr's answer; group: 'hitting' | 'pitching'.
+export function ovrView({ rating, group }) {
   const { ovr, bars, level, seasons } = rating
   return {
     ovr,
@@ -74,8 +55,6 @@ export function ovrView({ rating, group, history = [] }) {
       .filter(([key]) => bars?.[key] != null)
       .map(([key, label]) => ({ key, label, value: bars[key], tier: tierFor(bars[key]), filled: filledSegments(bars[key]) })),
     minor: level == null ? null : { pot: rating.pot ?? null, levelLabel: SPORT_LABEL[level] ?? '', marks: meterMarks({ ovr, pot: rating.pot, level }) },
-    change: changeView(history),
-    spark: sparkView(history),
     seasons: seasonsLine(seasons),
   }
 }

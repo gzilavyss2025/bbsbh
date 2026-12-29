@@ -104,15 +104,3 @@
   line-height: var(--lh-solid);
   white-space: nowrap;
 }
-.pathmod__here {
-  padding: var(--space-1) var(--space-1h);
-  background: var(--surface-stamped-ink);
-  color: var(--marker);
-  font-family: var(--font-display);
-  font-size: var(--fs-cell);
-  font-weight: var(--w-bold);
-  letter-spacing: var(--ls-caps);
-  line-height: var(--lh-solid);
-  text-transform: uppercase;
-  white-space: nowrap;
-}

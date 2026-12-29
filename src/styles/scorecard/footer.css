@@ -219,7 +219,7 @@
   align-items: baseline;
   min-width: 0;
 }
-/* Set like the pitcher table's own names above it (.pitchers__pname) — body
+/* Set like the pitcher table's own names above it — body
    face, semibold, heading ink — so the man who won it is written the same way
    as the man on the line above. */
 .sc-decision__name {

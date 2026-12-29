@@ -16,7 +16,7 @@ const FIGURES = [
 
 // Retrosheet asks for its statement word for word (ADR-0100). test/family-ties.test.js
 // pins this line against scripts/lib/open-data/credits.mjs, where the generators read it;
-// test/on-this-day.test.js pins the GeoNames credit (ADR-0106).
+// test/bio-history.test.js pins the GeoNames credit (ADR-0106).
 const OPEN_DATA_NOTE =
   'Family links come from Retrosheet’s biographical files, matched through the Chadwick Bureau register (Open Data Commons Attribution License 1.0). The information used here was obtained free of charge from and is copyrighted by Retrosheet. Interested parties may contact Retrosheet at 20 Sunset Rd., Newark, DE 19711. Birthplace locations from GeoNames (geonames.org), licensed under CC BY 4.0. College locations from the U.S. Department of Education, National Center for Education Statistics, IPEDS. Metro areas and populations from the U.S. Census Bureau.'
 

@@ -10,8 +10,6 @@
 .batlog__top {
   justify-content: space-between;
 }
-.batlog__scope,
-.batlog__n,
 .batlog__at,
 .batlog__seen small {
   font-size: var(--fs-small);
@@ -42,15 +40,6 @@
 }
 .batlog__score--L {
   color: var(--accent-negative);
-}
-.batlog__pos {
-  min-width: 2.25em;
-  padding: var(--space-1) var(--space-1h);
-  border: var(--bw-heavy) solid var(--border-stamped);
-  font-size: var(--fs-cell);
-  line-height: var(--lh-solid);
-  text-align: center;
-  white-space: nowrap;
 }
 
 /* Colour and an underline (the mono face ships one weight, so emphasis is never weight, ADR-0109). */
@@ -150,11 +139,4 @@
   width: var(--space-4);
   height: var(--space-3);
   border: var(--bw-heavy) solid var(--border-stamped);
-}
-
-.batlog__note {
-  color: var(--text-caption);
-  font-family: var(--font-mono);
-  font-size: var(--fs-cell);
-  line-height: var(--lh-loose);
 }

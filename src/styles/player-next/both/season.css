@@ -9,11 +9,6 @@
 .seasonmod__foot {
   justify-content: space-between;
 }
-.seasonmod__caption {
-  color: var(--text-caption);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-}
 
 /* layout-exempt: five tiles in one row at every width, as the board draws them */
 .seasonmod__tiles {

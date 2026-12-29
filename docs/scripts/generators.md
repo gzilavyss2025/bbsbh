@@ -1444,7 +1444,8 @@ don't run these by hand.
   below via `scripts/lib/highlights.mjs`. App reads it via
   `src/api/game/teamHighlights.js`. Full write-up: `.scratch/highlights-cascade/`.
 
-- `gen-postseason-odds.mjs` → `public/data/postseason-odds.json` — date-keyed
+- `gen-postseason-odds.mjs` → `public/data/postseason-odds.json` +
+  `postseason-odds-latest.json` (its newest date alone, `latestOdds`) — date-keyed
   MLB postseason odds (overall / division / bye probability + projected wins),
   from a 5,000-run Monte Carlo of the rest of each season. Team strength comes
   from `team-score.json`, not a separate projection system, so the odds stay in
@@ -1533,7 +1534,8 @@ don't run these by hand.
   written only after the scrape's validation gates pass; frozen-append, no back-fill
   (#2970). Pure half: `scripts/lib/milb/top100-history.mjs`. Reader:
   `src/api/prospects/top100History.js`. Detail: `docs/top-prospects.md`.
-- `gen-prospect-trend.mjs` → `public/data/prospect-trend.json` — a nightly,
+- `gen-prospect-trend.mjs` → `public/data/prospect-trend.json` + `prospect-trend-now.json`
+  (the same rows without `history`, `trendNow`) — a nightly,
   level-relative OPS/ERA percentile for every prospect in
   `top-prospects.json`, computed straight from statsapi's own season splits
   (`fetchLevelSeasonStats`/`combineToPool`, `src/api/statsLevels.js`) — no
@@ -1858,7 +1860,7 @@ Re-run only to fold in a new season.
   plate appearances). **It makes no network call.** It reads
   `savant-percentiles.json` and `war.json` (current season), `savant-history/` and
   `war-history/` (2023-2025), `hitter-grid/{season}/` (the current season's plate
-  appearances, because `war.json` has none) and `on-this-day/` (birth years for the age
+  appearances, because `war.json` has none) and `build-only/birth-years.json` (birth years for the age
   shift). The math is in `scripts/lib/ovr/build.mjs`: Fielding is `fld` ranked per season
   among hitters with 200 or more plate appearances (`FLD_MIN_PA`), then the seasons are
   blended with `src/api/ovr/career.js`, then `rateHitter` or `ratePitcher`. A string cell
@@ -1877,13 +1879,7 @@ Re-run only to fold in a new season.
   touched. A rated Top 100 player gets `pot` (`src/api/ovr/pot.js`); everyone else has no
   `pot`. The run prints how far the minor-league seasons move MLB ratings, and how many
   Top 100 players have no rating.
-  It also writes `public/data/ovr-history/{NN}.json` (#1722): per player, the dated rows
-  `[date, ovr, bars | null, 1?]` kept by `scripts/lib/ovr/history.mjs` (every day for 60
-  days, one a week for the rest of the season). Prospects are seeded from
-  `prospect-trend.json`; a seeded row ends in `1` and holds a percentile, not a rating.
-  The row date is `generatedAt` of `savant-percentiles.json`, so a rerun on the same files
-  changes nothing. It throws past 128 KB a shard (not 8 KB: see `docs/ovr-rating.md`, "Rating
-  changes over time"). Runs nightly in `update-nightly-data.yml`, after WAR, Savant
+  Runs nightly in `update-nightly-data.yml`, after WAR, Savant
   percentiles and the prospect trend, and only when all three succeeded (#1685).
 - `gen-milb-seasons.mjs` → `scripts/data/build-only/milb-seasons/{NN}.json` (player-keyed, bucketed
   on `personId % 100` via the reader's `milbShardKey`) — each player's minor-league season
@@ -2134,7 +2130,7 @@ Re-run only to fold in a new season.
   no MLBAM match keeps the name and a null id. No clock: a re-run writes the same
   bytes. The pure half is `scripts/lib/open-data/family-ties.mjs`. Reader:
   `src/api/person/family/family.js`.
-- `gen-bio-history.mjs` → `public/data/on-this-day/{MM-DD}.json` and
+- `gen-bio-history.mjs` → `scripts/data/build-only/birth-years.json` and
   `public/data/birthplaces/{cell}.json` — two datasets from Retrosheet's `biofile0.csv`,
   joined to MLBAM ids through the Chadwick register (ADR-0100), birth cities placed on
   the map with GeoNames (ADR-0106). **Hand-run, NOT on a
@@ -2142,13 +2138,11 @@ Re-run only to fold in a new season.
   downloads. Fetch and unzip as for `gen-family-ties.mjs`, then run
   `node scripts/gen-bio-history.mjs <biofile0.csv> <people-*.csv ...> <cities500.txt>
   <admin1CodesASCII.txt> <countryInfo.txt>` (the three GeoNames files come from
-  `https://download.geonames.org/export/dump/`; unzip `cities500.zip`) (`--out <dir>`
+  `https://download.geonames.org/export/dump/`; unzip `cities500.zip`) (`--out-years <file>`
   and `--out-places <dir>` write elsewhere). Only a player counts (a row with a
   `debut_p`). A player with no MLBAM id is dropped and counted. No deaths. Dates are
-  `YYYYMMDD`; a date with month or day `00` is no date. On-this-day: one file per
-  calendar day (366, the largest 21 KB; a month's file was 415 KB), `{ credit, born,
-  debuted }`, each entry `{ personId, name, year }` (the birth year in `born`, the
-  debut year in `debuted`), oldest first. A missing birthdate keeps the debut. Birthplaces:
+  `YYYYMMDD`; a date with month or day `00` is no date. Birth years: `{ credit, born: { [personId]: year } }`,
+  players born from 1970 on, about 100 KB, read only by the OVR age shift. Birthplaces:
   `{ credit, places: [{ lat, lon, people: [{ personId, name, year|null }] }] }`, one file
   per 2-degree map cell (411, the largest 56 KB, `40_-76`). GeoNames places a US birth on
   city and state, any other on city and country (`scripts/lib/open-data/gazetteer.mjs`).
@@ -2156,7 +2150,7 @@ Re-run only to fold in a new season.
   this one and counted; the report names the ten places that missed the most players
   (8.3% of players on the 2026-10-07 run). No clock: a
   re-run writes the same bytes. The pure halves are `scripts/lib/open-data/bio-shards.mjs`
-  and `gazetteer.mjs`. Readers: `src/api/history/onThisDay.js`, `src/api/history/birthplaces.js`.
+  and `gazetteer.mjs`. Readers: `gen-ovr.mjs` (birth years), `src/api/history/birthplaces.js`.
 - `gen-umpire-history.mjs` → `public/data/umpire-history/{NN}.json` — each umpire's games at
   each position per season, and each club's wins and losses with him at home plate, for the
   seasons before `umpires/` (issue 1565). Source: the Stats API schedule with officials, one

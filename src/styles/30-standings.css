@@ -12,15 +12,6 @@
 .standings-ctrl {
   margin-bottom: 16px;
 }
-/* Readout + the kraft reveal chip share one row: the "as of" context reads left,
-   the spoiler opt-in sits right. Wraps the chip below on a very narrow phone. */
-.standings-ctrl__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-2h);
-}
 .standings-ctrl__asof {
   display: flex;
   align-items: baseline;
@@ -385,10 +376,6 @@
 .sheet.splitsheet,
 .splitsheet .btn {
   border-radius: 0;
-}
-
-.splitsheet__of {
-  color: var(--text-caption);
 }
 
 /* Square tags, and a rank head that never wraps or touches the edge. */

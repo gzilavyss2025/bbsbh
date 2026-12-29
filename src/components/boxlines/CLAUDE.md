@@ -8,8 +8,8 @@ rows that add up to it, each linking to that game's box score. The facet registr
   box lines open from X, showing Y". On the page the door says the house `See all ›`
   (`ui/control/Door.jsx`'s words) and the sheet's band says `Game lines · {facet}`.
 - **`BoxLinesDoor` is a FULL button reset, padding included.** A host that wants its row's
-  vertical dress back states it at `button.` specificity (`.starter__careervs` in
-  `10-lineup.css`). Hover draws the design canvas's outline, pointer devices only.
+  vertical dress back states it at `button.` specificity (the partial
+  loads after the host's). Hover draws the design canvas's outline, pointer devices only.
 - **One shell for every facet.** It is handed `sheet.facet` plus an optional `note` and
   `title`, both defaulting to the club case.
 - **Two doors, one wording.** The lineup page's "Career vs MIL" line and the player page's

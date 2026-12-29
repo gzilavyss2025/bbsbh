@@ -167,19 +167,6 @@
   box-shadow: var(--ring);
 }
 
-/* -------------------------------------------------- the footer's directory
-   FooterParts.jsx. The same groups the sheet stacks, laid ACROSS instead — a
-   footer has the full page width and no scroll container of its own, so
-   columns are the shape that costs the reader the least travel. auto-fit
-   settles on two columns on a phone and four on a wide screen with no
-   breakpoint of its own. */
-.navdir {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: var(--space-3) var(--space-4);
-  align-items: start;
-}
-
 /* The two addresses under the columns (the guides hub, About) plus the /more
    door. Set apart by a rule, because they are about the SITE rather than about
    baseball — the same distinction TOOLS_GROUP's "The site" heading draws. */
@@ -256,13 +243,6 @@ body:has(.scrim--site-menu[open]) {
   overflow: hidden;
   border-radius: var(--radius-lg);
   animation-duration: var(--dur-med);
-}
-
-.sitemenusheet__head {
-  padding: var(--space-4) var(--space-4) var(--space-3);
-  margin-bottom: 0;
-  border-bottom: var(--bw-hair) solid var(--border-rule);
-  background: var(--surface-card);
 }
 
 .sitemenusheet__scroll {
@@ -505,12 +485,6 @@ body:has(.scrim--site-menu[open]) {
 
   .sitemenusheet__scroll {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  /* A short window keeps the list's room: the reader's pages and the find
-     box share one row, and the title bar sits tighter. */
-  .sitemenusheet__head {
-    padding: var(--space-3) var(--space-4) var(--space-2);
   }
 
   /* layout-exempt: two fixed parts on one row, the find box taking the rest */

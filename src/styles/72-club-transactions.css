@@ -2,41 +2,7 @@
    /team/{id}/transactions — a club's roster moves, the whole season, one day
    under another (screens/team/TeamTransactionsPage.jsx). Imported by that
    page alone, not by the core sheet.
-
-   The day heading is the wire's own dateline row, upright.
    ------------------------------------------------------------------------ */
-
-.txpage__days {
-  display: grid;
-  gap: 18px;
-  margin: 12px 0 20px;
-}
-
-/* The day heading: the date, a rule running out to the margin, and the day's
-   count at the end of it — the same three parts, in the same order, as the
-   wire's .wire__date row on the home slate. A reader who has used one has
-   used the other. */
-.txpage__dateline {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-size: var(--fs-label);
-  font-weight: var(--w-bold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--text-caption);
-}
-.txpage__rule {
-  flex: 1;
-  height: var(--bw-hair);
-  background: var(--border-hairline);
-}
-.txpage__count {
-  color: var(--text-muted);
-  font-variant-numeric: tabular-nums;
-}
 
 /* The page's empty state (EmptyState, #1132) owns its inset and copy, never
    its margin. No Stack spaces this page, so the namespace keeps the space

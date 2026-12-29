@@ -70,37 +70,3 @@
   gap: var(--space-1h);
 }
 
-/* Caps-locked and auto-shrunk to fit on one line (see PitcherName): `flex: 1`
-   keeps the box filling its share of the column so the measured width is stable,
-   and overflow is hidden so a mid-shrink frame never spills into a scroll. JS
-   drives font-size down from 12px; the value here is just the pre-script max. */
-.pitchers__pname {
-  flex: 1 1 auto;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: var(--font-body);
-  font-size: var(--fs-compact);
-  font-weight: var(--w-semibold);
-  text-transform: uppercase;
-  color: var(--text-heading);
-  line-height: var(--lh-compact);
-}
-
-.pitchers__num {
-  flex: 0 0 auto;
-  font-family: var(--font-mono);
-  font-weight: var(--w-bold);
-  color: var(--accent-negative);
-  text-align: right;
-}
-
-/* A pitcher with an id renders as a .plink button, and .plink (declared later,
-   same specificity) resets text-transform to `inherit`, dropping the name back
-   to title case. Win it back with higher specificity, same fix as the box
-   score's .bs__player .bs__pname. */
-.pitchers__cell .plink.pitchers__pname {
-  text-transform: uppercase;
-}
-

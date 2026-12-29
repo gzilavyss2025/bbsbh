@@ -9,7 +9,7 @@
 // TWO LAYOUTS, and the chevron belongs to the layout rather than to a prop.
 // `inline` is the text link and writes its own ›, so a door and its arrow can
 // never disagree; it does not align itself, because where a text door sits is
-// the host's business (.thub__door right-aligns one under a preview card).
+// the host's business.
 // `block` is the full-width row that closes a list, and it carries no arrow —
 // an arrow on "Show 12 more" reads as a link to another page, which is the one
 // thing that door is not.
