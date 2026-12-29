@@ -44,7 +44,7 @@
 // Run by hand: node scripts/gen-milb-pool.mjs [--rebuild] [--level=13]
 // Nightly: .github/workflows/update-nightly-data.yml
 import { join } from 'node:path'
-import { readJsonOr, writeJsonAtomic } from './lib/io.js'
+import { readJsonOr, readScan, writeJsonAtomic } from './lib/io.js'
 import { mapConcurrent } from './lib/concurrency.mjs'
 import { getJson } from './lib/statsapi.mjs'
 import { levelOffseasonPhase } from '../src/lib/time/seasonPhase.js'
@@ -273,7 +273,7 @@ async function writeIfChanged(path, next) {
   return true
 }
 
-const cache = (await readJsonOr(cachePath, null)) ?? {}
+const cache = await readScan(cachePath, rebuild)
 const sources = await reasonSources()
 const levels = onlyLevel ? [onlyLevel] : LEVEL_SPORT_IDS
 

@@ -1,6 +1,6 @@
 // Generator working state lives in a separate private repo (#2886):
-// gzilavyss2025/bbsbh-state holds scripts/data/*.sql, scripts/data/callouts-archive/
-// and scripts/data/season-checkpoints/ at the same relative paths. The app never
+// gzilavyss2025/bbsbh-state holds scripts/data/*.sql, the nightly's *-scan.json files,
+// scripts/data/callouts-archive/ and scripts/data/season-checkpoints/ at the same relative paths. The app never
 // reads them. Keeping them out of this repo spares every clone ~215 MB.
 //
 //   node scripts/repo/state.mjs pull   clone or update .state/, then copy it into scripts/data/
@@ -24,9 +24,9 @@ const dataDir = join(root, 'scripts', 'data')
 const stateDir = join(root, '.state')
 const url = process.env.STATE_REPO_URL ?? 'https://github.com/gzilavyss2025/bbsbh-state'
 
-// A top-level dump, or anything in the call-out archive or the raw season checkpoints.
+// A top-level dump or scan file, or anything in the call-out archive or the raw season checkpoints.
 const isState = (rel) =>
-  (!rel.includes('/') && rel.endsWith('.sql')) || rel.startsWith('callouts-archive/') || rel.startsWith('season-checkpoints/')
+  (!rel.includes('/') && /(\.sql|-scan\.json)$/.test(rel)) || rel.startsWith('callouts-archive/') || rel.startsWith('season-checkpoints/')
 
 // The big .scratch research folders (#3119).
 const SCRATCH = ['level-benchmarks', 'team-success', 'prospect-traits']
