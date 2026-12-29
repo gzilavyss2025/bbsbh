@@ -1854,7 +1854,8 @@ Re-run only to fold in a new season.
   via `shardKey100`) — an OVR rating, the bars that exist and the seasons used, for every
   MLB hitter and pitcher who passes the minimum-data rule (a hitter needs Contact and
   Power, a pitcher all three buckets; `docs/ovr-rating.md`; #1720). **Hand-run, not a
-  cron**: `node scripts/gen-ovr.mjs`. Rerun it after the nightly files move on and after
+  cron**: `node scripts/gen-ovr.mjs`. It keeps the ratings on disk
+  from MLB's Opening Day until Triple-A has played (`minorsNotOpen`). Rerun it after the nightly files move on and after
   the prior-season stores are rebuilt each autumn (when the season rolls over, rebuild
   `war-history/` and `savant-history/` first: until then the new season has no prior
   plate appearances). **It makes no network call.** It reads

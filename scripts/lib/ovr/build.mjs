@@ -118,6 +118,11 @@ export function buildRatings({ bat, pit, fld, pa, birthYear, season, minors = {}
 // The season prospect-trend.json describes. A file written before it carried `season` has only the date.
 export const trendSeason = (trend) => trend.season ?? Number(trend.dataThrough.slice(0, 4))
 
+// Whether the prospect file is a season behind the Savant one only because Triple-A, which opens
+// a few days after MLB, has not played yet. `minorsSeason` is the minors season in play the day
+// before the run: on Triple-A's own Opening Day morning there is still no line to read.
+export const minorsNotOpen = ({ savant, trend, minorsSeason }) => trend === savant - 1 && minorsSeason === trend
+
 // Reads the committed files and shapes them for buildRatings. The current season is
 // savant-percentiles.json and war.json; the prior ones are savant-history/ and
 // war-history/. war.json has no plate appearances, so the current season's PA is the
