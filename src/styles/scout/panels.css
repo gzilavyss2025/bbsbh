@@ -73,9 +73,6 @@ body:has(.screen.scout) {
     grid-column: 2;
   }
   #scout-meet { order: 5; }
-  .scout__stage .scout__control--scroll {
-    flex-wrap: wrap;
-  }
 }
 @media (min-width: 740px) and (min-height: 900px) {
   /* The section stretches to its two grid rows and its content pins inside it: a

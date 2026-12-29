@@ -85,6 +85,3 @@
   font-size: var(--fs-cell);
   line-height: var(--lh-loose);
 }
-.fform > .section-head {
-  margin-top: var(--space-6);
-}

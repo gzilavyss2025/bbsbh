@@ -73,7 +73,8 @@ import { listSheets } from './lib/walk.mjs'
 // 96 -> 94: the Awards page's cards became tables (#2546); its head and name lines
 // moved to --fs-label and --fs-small, the club line to .t-label.
 // 94 -> 93: the dead ABS row rules went (#3128).
-const BUDGET = 93
+// 93 -> 92: the dead class sweep of 2026-12-29.
+const BUDGET = 92
 
 const sheets = listSheets(process.cwd()).map((s) => ({ ...s, css: s.raw }))
 

@@ -72,7 +72,7 @@ export function DefenseDiamond({ defense, layout = null, label = 'Ballpark with 
 
   // The box is a Card (#1113, slice C3): the same frame wherever the diamond
   // renders. A host that makes it part of its own card reshapes it in CSS
-  // (.opp, .bs__defensecard, .refpanel__body). The Card computes nothing, so
+  // (.opp, .bs__defensecard). The Card computes nothing, so
   // it is safe inside the box score's reveal render.
   const park = Boolean(layout)
   const win = layout ? parkWindow(layout) : null

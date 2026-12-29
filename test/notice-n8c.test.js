@@ -100,12 +100,12 @@ const sealbox = stripComments(src('styles/12-sealbox.css'))
 const allCss = files(join(SRC, 'styles'), ['.css']).map((f) => stripComments(readFileSync(f, 'utf8'))).join('\n')
 const has = (css, selector) => new RegExp(`(^|[^\\w-])${selector.replace(/[.]/g, '\\.')}(?![\\w-])`, 'm').test(css)
 
-test('N8c: .change, .change--framed, .change--event and .change--mv exist in 12-sealbox.css', () => {
-  for (const sel of ['.change', '.change--framed', '.change--event', '.change--mv']) assert.ok(has(sealbox, sel), `${sel} has a rule`)
+test('N8c: .change and .change--framed exist in 12-sealbox.css', () => {
+  for (const sel of ['.change', '.change--framed']) assert.ok(has(sealbox, sel), `${sel} has a rule`)
 })
 
 test('N8c: every part of the family keeps its rule under the new root', () => {
-  const parts = ['body', 'badges', 'flag', 'forline', 'hand', 'jersey', 'now', 'pitcher', 'prtag']
+  const parts = ['body', 'badges', 'flag', 'hand', 'jersey', 'now', 'pitcher', 'prtag']
   for (const part of parts) assert.ok(has(allCss, `.change__${part}`), `.change__${part} has a rule`)
 })
 

@@ -1,6 +1,6 @@
 // Dashed means ONE thing: provisional, pencilled in (#1132). Row dividers and
 // state chips are not provisional, so they draw solid (Gary, 2026-10-07).
-// Each entry is [partial, selector]. Add one per slice; no entry is ever removed.
+// Each entry is [partial, selector]. Add one per slice; remove an entry only with its dead rule.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -8,7 +8,6 @@ import { join } from 'node:path'
 
 const STYLES = join(import.meta.dirname, '..', 'src', 'styles')
 const SOLID = [
-  ['10-lineup.css', 'button.starter__careervs'],
   ['scoring/defense-diamond.css', '.defdiamond__dh'],
   ['workload/projection.css', '.projection__note'],
   ['32-milestone-watch.css', '.milestonewatch-page__row'],

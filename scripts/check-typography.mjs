@@ -91,13 +91,12 @@ const SPACING_RESIDUE = {
   '19-pattern-and-sketch-labs.css': { 22: 1, 28: 1 },
   '21-box-score.css': { 72: 1 },
   '30-standings.css': { 56: 1 },
-  '31-wild-card.css': { 18: 4 },
+  '31-wild-card.css': { 18: 3 },
   '34-postseason.css': { 56: 1 },
   '35-postseason-series.css': { 50: 1 },
   '42-first-scorebook.css': { 28: 2, 30: 1, 36: 1, 42: 1, 52: 1, 62: 1, 84: 1 },
   '63-print-sheet.css': { 72: 1 },
   '69-pitch-arsenal.css': { 18: 1 },
-  '72-club-transactions.css': { 18: 1 },
   // The Now Pitching card's pitch tile pads 6px top, 7px bottom: the approved
   // design (#1344), where the extra pixel balances the mono figure's descent
   // against the 3px colour bar at the top. No token carries 7px.

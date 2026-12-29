@@ -179,11 +179,6 @@
   gap: var(--space-1);
   vertical-align: middle;
 }
-.oseason__list .factsheet__level {
-  font-family: var(--font-mono);
-  font-size: var(--fs-cell);
-  color: var(--text-muted);
-}
 /* layout-exempt: the scope switch at one end, the player's name at the other */
 .oseason__list .factsheet__head {
   display: flex;

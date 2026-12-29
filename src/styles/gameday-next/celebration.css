@@ -5,9 +5,6 @@
 .gdcelebration .ballpark { width: min(100cqw, calc(100cqh * 16 / 9)); flex: none; pointer-events: auto; }
 .gdcelebration .ballpark[data-ready="false"] { opacity: 0; pointer-events: none; }
 .gdcelebration:has(.ballpark[data-ready="true"]) { background: var(--stage-outline); }
-/* The hidden legacy engine portals its decorative stamp to body. The new
-   revealed scene supplies the same event title; do not stamp over its art. */
-body:has(.gdcelebration) .bigplay { display: none; }
 /* The ✕ that puts the scene away, over its top right corner. */
 .gdcelebration__close { position: absolute; top: var(--space-1h); right: var(--space-1h); z-index: 2; pointer-events: auto; } /* the scene layer passes taps through */
 /* The scene fills the stage (Gary, 2026-10-28): the 16:9 art is cropped at its sides, never stretched,

@@ -50,14 +50,6 @@
   gap: var(--space-1);
   min-width: 0;
 }
-.splitsmod__lbl {
-  color: var(--text-caption);
-  font-family: var(--font-display);
-  font-size: var(--fs-label);
-  font-weight: var(--w-bold);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-}
 .splitsmod__select {
   min-height: var(--space-12);
   min-width: calc(var(--space-16) * 2);
@@ -72,20 +64,6 @@
 }
 .splitsmod__segs {
   display: inline-flex;
-}
-.splitsmod__sum {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--space-12);
-  margin-left: auto;
-  color: var(--text-muted);
-  font-size: var(--fs-small);
-}
-.splitsmod__pa {
-  color: var(--text-heading);
-  font-family: var(--font-mono);
-  font-size: var(--fs-field);
 }
 
 /* ---- the legend ---- */

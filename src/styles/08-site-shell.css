@@ -222,7 +222,7 @@
 /* The list under that label is the shared site directory now — grouped
    columns of anchors, the same headings and rows the More sheet and /more
    render, so all three read as one system. Its rules live with theirs in
-   08a-site-menu.css (`.navdir`, `.dirhd`, `.dirlink`). `.sitefooter__link` —
+   08a-site-menu.css (`.navdir__list`, `.dirhd`, `.dirlink`). `.sitefooter__link` —
    the flat, ungrouped, wrapped run of dotted-underline BUTTONS that used to
    sit here — went with it. */
 
@@ -565,24 +565,6 @@
   .searchoverlay__results {
     padding-bottom: var(--space-4);
   }
-}
-
-/* ---------------------------------------------------------- site menu sheet
-   SiteMenuModal's dialog chrome — the "more pages" list reached from the
-   header's menu button (see SiteMenu.jsx): standings, league leaders,
-   prospects, rehab assignments, the logo sheet, and about. Otherwise these
-   are only reachable by scrolling to the bottom of the slate's footer. Same
-   bottom-sheet shape as .gamefindersheet, minus the input. */
-.sitemenusheet__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  margin-bottom: var(--space-2);
-}
-
-.sitemenusheet__head .sheet__title {
-  margin: 0;
 }
 
 /* The merge-receipt slate strip (MergeReceiptStrip.jsx) — a compact utility
