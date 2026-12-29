@@ -11,6 +11,21 @@ documents and wayfinding maps — the long-form thinking behind a piece of work.
 What it is no longer is the tracker: an open question about the product belongs
 in GitHub, where it can be found without knowing which directory to look in.
 
+### What stays in `.scratch/`
+
+Gary's rule (2026-12-29):
+
+- **Keep a folder while something cites it:** code, a doc, an open issue, or a kept
+  `.scratch/` note. The catalog lines in `research-db-panels.json` and
+  `research-database.md`, and the reports in `docs/audits/`, do not count.
+- **Otherwise delete it 60 days after its last commit.** A repo-wide cleanup commit does
+  not restart the clock. Keep a folder that a merged PR says was saved on purpose.
+- **Do not commit images, logs or built canvas files.** `.gitignore` covers PNG, JPG and log files.
+- **Research JSON over 500 KB goes to `bbsbh-state`** (ADR-0128), not here.
+
+Nothing runs this for you. Do a sweep in its own PR that lists each folder. Git history keeps
+the files: `git log --all -- .scratch/<slug>` finds the commit to restore from.
+
 ## Conventions
 
 - `gh issue list`, `gh issue view <n>`, `gh issue create`, `gh issue close <n>`
