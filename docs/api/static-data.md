@@ -1260,6 +1260,10 @@ for each generator; the reader modules:
   accepts the old plain shape until a nightly run has written the packed one.
   3.3 MB became 0.65 MB on disk.
 
+  Only the trend chart draws `history`, so `fetchProspectTrendNow()` reads
+  `public/data/prospect-trend-now.json`, the same rows without it (9 KB gzipped, not
+  187), for `/prospects` and the team page's Farm band. The Prospect Card reads the full file.
+
   `atLevel` is true only on a row read at ONE level (`snapshotRow`). A row
   written before #1279 summed his season over every level. `deriveTrendMarks`
   drops every row without `atLevel: true`, so the trend chart never joins a

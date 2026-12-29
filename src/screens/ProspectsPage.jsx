@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { fetchTopProspects, resolveCurrentLevels, isPitcher } from '../api/prospects/top100.js'
-import { fetchProspectTrend, prospectTrendById, levelTier, LEVEL_STANDING_BANDS } from '../api/prospects/trend.js'
+import { fetchProspectTrendNow, prospectTrendById, levelTier, LEVEL_STANDING_BANDS } from '../api/prospects/trend.js'
 import { useAsync } from '../hooks/useAsync.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { filterByTeam } from '../lib/teamFilter.js'
@@ -29,7 +29,7 @@ function generatedLabel(iso) {
 }
 
 async function loadProspects() {
-  const [snapshot, trend] = await Promise.all([fetchTopProspects(), fetchProspectTrend()])
+  const [snapshot, trend] = await Promise.all([fetchTopProspects(), fetchProspectTrendNow()])
   const players = snapshot.players ?? []
   if (!players.length) return { ...snapshot, trend }
   return { ...snapshot, trend, players: await resolveCurrentLevels(players) }
