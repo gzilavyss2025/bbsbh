@@ -23,12 +23,13 @@ const ALSO_NIGHTLY = {
 
 // The dataset name the freshness guard uses: a top-level file, or `dir/`.
 function datasetName(p) {
-  const rest = p.replace(/^public\/data\//, '')
+  const rest = p.replace(/^(?:public\/data|scripts\/data\/build-only)\//, '')
   const slash = rest.indexOf('/')
   return slash === -1 ? rest : rest.slice(0, slash + 1)
 }
 
-// Each top-level bullet's primary output: the `public/data/...` paths between
+// Each top-level bullet's primary output: the `public/data/...` or
+// `scripts/data/build-only/...` paths between
 // the arrow and the first ` — `, joined across wrapped lines. Paths in the prose
 // after the dash are inputs or neighbours, not outputs.
 function handRunOutputs(markdown) {
@@ -42,7 +43,7 @@ function handRunOutputs(markdown) {
     const arrow = bullet.indexOf('→')
     if (arrow === -1) continue
     const head = bullet.slice(arrow).split(' — ')[0]
-    for (const [, p] of head.matchAll(/`(public\/data\/[^`]+)`/g)) names.add(datasetName(p))
+    for (const [, p] of head.matchAll(/`((?:public\/data|scripts\/data\/build-only)\/[^`]+)`/g)) names.add(datasetName(p))
   }
   return [...names]
 }
@@ -51,6 +52,7 @@ test('datasetName maps a doc path to the freshness guard name', () => {
   assert.equal(datasetName('public/data/eliminated.json'), 'eliminated.json')
   assert.equal(datasetName('public/data/war-history/{NN}.json'), 'war-history/')
   assert.equal(datasetName('public/data/from/map/'), 'from/')
+  assert.equal(datasetName('scripts/data/build-only/rookies.json'), 'rookies.json')
 })
 
 test('handRunOutputs reads only the section, and only outputs before the dash', () => {

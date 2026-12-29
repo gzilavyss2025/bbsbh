@@ -1,4 +1,4 @@
-// Regenerates public/data/savant-history/{NN}.json — Statcast percentile ranks per
+// Regenerates scripts/data/build-only/savant-history/{NN}.json — Statcast percentile ranks per
 // player for the last three COMPLETED seasons, the prior-season input of the OVR
 // career blend (docs/ovr-rating.md, "Prior seasons"; #1717).
 //
@@ -18,7 +18,7 @@ import { writeShards } from './lib/io.js'
 import { fetchPercentiles } from './lib/savant.mjs'
 import { shardKey100 } from '../src/lib/shardKey.js'
 
-const outDir = join(import.meta.dirname, '..', 'public', 'data', 'savant-history')
+const outDir = join(import.meta.dirname, 'data', 'build-only', 'savant-history')
 
 const FIRST_SEASON = 2023
 const LAST_SEASON = 2025

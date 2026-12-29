@@ -70,7 +70,7 @@
   ".scratch/blockage/check.json",
   ".scratch/blockage/findings.json",
   "public/data/postseason-history.json",
-  "public/data/rookies.json",
+  "scripts/data/build-only/rookies.json",
   "public/data/war.json",
   "public/data/war-history/*.json",
   "public/data/all-star-rosters.json",
@@ -334,14 +334,6 @@
   ],
   [
    "public/data/comeback-wins.json",
-   "shipped score-surface data"
-  ],
-  [
-   "public/data/season-score.json",
-   "shipped score-surface data"
-  ],
-  [
-   "public/data/team-score.json",
    "shipped score-surface data"
   ],
   [

@@ -54,9 +54,7 @@ function diffTone(n) {
 // function `expectedPace`, which read as a full-season projection (what a club
 // is on track to FINISH at) and is not what either one has ever computed; the
 // table says "Exp W-L" now.
-// (Not a 162-game projection — contrast
-// gen-season-score.mjs's pythagoreanPace, which scales to a full season for
-// its own pace-badge use case). Prefers MLB's own xWinLoss expected record
+// (Not a 162-game projection.) Prefers MLB's own xWinLoss expected record
 // (nested at `records.expectedRecords`, NOT top-level — verified live against
 // a 2026 standings pull); falls back to the same Pythagorean-exponent formula
 // split over games played so far when the feed omits it (thin/early feeds).

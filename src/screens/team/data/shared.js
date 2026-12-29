@@ -69,8 +69,7 @@ export function cutoffFor(asOf) {
   return asOf ? dayBefore(asOf) : null
 }
 
-// The cutoff for the PRECOMPUTED score files (team-score / season-score /
-// postseason-odds), which are always written through the latest completed day.
+// The cutoff for the PRECOMPUTED postseason-odds file, which is always written through the latest completed day.
 // A dated page uses exactly the same day-before cutoff as its standings request,
 // so the score never looks ahead of the standings beside it.
 export function scoreCutoffFor(asOf) {

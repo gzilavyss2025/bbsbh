@@ -1,4 +1,4 @@
-// Regenerates public/data/xwoba-table/{season}.json — the xwOBA (est.) lookup
+// Regenerates scripts/data/build-only/xwoba-table/{season}.json — the xwOBA (est.) lookup
 // on exit velocity and launch angle that the hitter grid reads for each ball in
 // play of a game of the same season (#1411 Part C, ADR-0097). The estimator and
 // the gate are in lib/pitch/xwoba.mjs.

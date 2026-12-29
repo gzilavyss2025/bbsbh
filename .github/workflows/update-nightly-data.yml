@@ -185,7 +185,7 @@ jobs:
           token: ${{ secrets.GH_BOT_TOKEN }}
       - uses: actions/setup-node@v7
         with:
-          node-version: 26 # node:sqlite ships stable here (docs/adr/0021) — gen-team-score.mjs/gen-season-score.mjs need it
+          node-version: 26 # node:sqlite ships stable here (docs/adr/0021) — gen-team-score.mjs needs it
       - name: Pull generator state
         run: node scripts/repo/state.mjs pull
 
@@ -469,11 +469,6 @@ jobs:
         if: steps.inputs.outputs.finals != 'false'
         continue-on-error: true
         run: node scripts/gen-nuggets.mjs
-      - name: Season Surprise Score
-        id: season-score
-        if: steps.inputs.outputs.finals != 'false'
-        continue-on-error: true
-        run: node scripts/gen-season-score.mjs
       - name: Team Scores
         id: team-score
         if: steps.inputs.outputs.finals != 'false'
@@ -491,7 +486,7 @@ jobs:
         continue-on-error: true
         run: node scripts/gen-wire-facts.mjs
       # MUST stay after "Team Scores": gen-postseason-odds.mjs reads
-      # public/data/team-score.json for each club's strength, so running it
+      # scripts/data/build-only/team-score.json for each club's strength, so running it
       # first would simulate the rest of the season off yesterday's teams.
       #
       # This step is new, and its absence was the bug. The generator was

@@ -119,10 +119,11 @@ export function buildRatings({ bat, pit, fld, pa, birthYear, season, minors = {}
 // savant-percentiles.json and war.json; the prior ones are savant-history/ and
 // war-history/. war.json has no plate appearances, so the current season's PA is the
 // sum of `paEnd` in the nightly hitter-grid shard (one pitch that ends a plate
-// appearance each). No network call.
-export function loadInputs(dataDir) {
-  const read = (path) => JSON.parse(readFileSync(join(dataDir, path), 'utf8'))
-  const shards = (dir) => readdirSync(join(dataDir, dir)).filter((f) => /^\d\d\.json$/.test(f)).map((f) => read(`${dir}/${f}`))
+// appearance each). `buildDir` holds the inputs the app never fetches
+// (savant-history/, milb-seasons/). No network call.
+export function loadInputs(dataDir, buildDir) {
+  const read = (path, root = dataDir) => JSON.parse(readFileSync(join(root, path), 'utf8'))
+  const shards = (dir, root = dataDir) => readdirSync(join(root, dir)).filter((f) => /^\d\d\.json$/.test(f)).map((f) => read(`${dir}/${f}`, root))
   const sav = read('savant-percentiles.json')
   const war = read('war.json')
   if (sav.season !== war.season) throw new Error(`savant-percentiles is ${sav.season}, war.json is ${war.season}`)
@@ -131,7 +132,7 @@ export function loadInputs(dataDir) {
   const pit = {}
   const fld = {}
   const pa = {}
-  for (const s of shards('savant-history')) {
+  for (const s of shards('savant-history', buildDir)) {
     Object.assign(bat, s.bat)
     Object.assign(pit, s.pit)
   }
@@ -155,7 +156,7 @@ export function loadInputs(dataDir) {
   // Minor-league rows: the finished seasons from milb-seasons/ (packed), and this season
   // from prospect-trend.json (a primary-level percentile; sampleSize is PA or outs).
   const minors = {}
-  for (const s of shards('milb-seasons')) {
+  for (const s of shards('milb-seasons', buildDir)) {
     for (const [id, rows] of Object.entries(s.players)) minors[id] = rows.map(unpackRow)
   }
   const trend = read('prospect-trend.json')

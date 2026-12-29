@@ -203,7 +203,7 @@ export function signedFallback(transactions) {
 // row's rehab-stop levels — see ilArcClause), `tradeOthers` maps a
 // tradeKey to the other players in that swap (for the in-description links),
 // `draft` is the shaped draft record, and `rookieUntil` is the date (from
-// public/data/rookies.json) he exceeded the rookie limit, if ever. Rows dated
+// scripts/data/build-only/rookies.json) he exceeded the rookie limit, if ever. Rows dated
 // after `endDate` (the as-of cutoff) are dropped. Newest first. Awards no
 // longer ride this timeline — see ./awards.js, which feeds the player page's
 // dedicated Awards section.
@@ -302,7 +302,7 @@ export function transactionTimelineView(
   }
 
   // Rookie status lost — a synthetic row on the date his career AB/IP crossed
-  // the rookie limit (public/data/rookies.json), same style as DRAFT above.
+  // the rookie limit (scripts/data/build-only/rookies.json), same style as DRAFT above.
   if (rookieUntil) {
     push({
       code: 'ROOKIE_LOST',

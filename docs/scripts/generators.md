@@ -973,7 +973,7 @@ don't run these by hand.
   so a re-walk for one half never folds another twice. The first 2026 re-walk is
   `--since=2026-03-20` with both levels (`--sports=1` would drop a Triple-A-only
   pitcher's hand from the arsenal export). Each ball in play adds its xwOBA (est.)
-  from `public/data/xwoba-table/{season}.json` (hand-run `gen-xwoba-table.mjs`,
+  from `scripts/data/build-only/xwoba-table/{season}.json` (hand-run `gen-xwoba-table.mjs`,
   below; ADR-0097). A game swept with no table leaves the row's `xwoba_bip` NULL, and
   the export then writes no `xwobaBip` for that season. After a new table, re-walk the
   hitter half: `--clear-hitters=<season> --since=<its first day>`. Each pitch type also
@@ -1388,7 +1388,7 @@ don't run these by hand.
   `projectMilestoneETA`/`careerPerSeasonRate`/`milestoneRarityRank` straight from
   `src/api/person.js` (pure, no DOM deps) — extend the projection math there, not in
   the script. MLB careers only.
-- `gen-rookies.mjs` → `public/data/rookies.json` — each player's rookie window
+- `gen-rookies.mjs` → `scripts/data/build-only/rookies.json` — each player's rookie window
   (debut date + the date, if any, his career crossed the rookie limit: 130 at-bats
   or 50 innings pitched — AB/IP only, not MLB's full official rule, which also has
   a 45-active-roster-days clause). Feeds `RookiePill` + the player page's "Lost
@@ -1403,22 +1403,12 @@ don't run these by hand.
   rather than by id (`docs/api/static-data.md` has why). Shares its crossing-detection
   helpers with the backfill by deliberate small duplication (self-contained
   generators), not an import.
-- `gen-season-score.mjs` → `public/data/season-score.json` — an MLB-only,
-  date-keyed 0.0–10.0 Season Surprise Score. One normal run adds yesterday's
-  snapshot; `--date` and `--from`/`--to` make a reproducible backfill. The
-  generator sums schedule-adjusted preseason win expectations (home edge
-  blended from trailing PRIOR seasons, never this one — `score/seasonFormula.js`)
-  through the cutoff, stores actual-vs-expected as the headline, and keeps
-  earned pace plus last-30 form as diagnostics. Market baselines live in the
-  hand-curated `season-expectations-seed.json`; incomplete seasons fall back
-  to Marcel. See `docs/season-score.md` and ADR-0018; backed by the SQLite
-  layer above (`team_snapshots`, `metric='surprise'`).
-- `gen-team-score.mjs` → `public/data/team-score.json` — date-keyed MLB Quality
+- `gen-team-score.mjs` → `scripts/data/build-only/team-score.json` — date-keyed MLB Quality
   plus a last-10 Current Form diagnostic. Quality blends 60% actual wins with
   40% Pythagorean wins off park-adjusted run differential, plus a capped
   strength-of-schedule nudge (Current Form skips both — see
-  `src/api/score/teamFormula.js`). Combined with Season Surprise into the
-  headroom-aware Season Grade; see `docs/season-grade.md`/ADR-0020. Backed by
+  `src/api/score/teamFormula.js`). Not deployed: only `gen-postseason-odds.mjs`
+  reads it. Backed by
   the SQLite layer above (`team_snapshots`, `metric='quality'`/`'current_form'`).
 - `gen-team-transactions.mjs` → `team-transactions/{season}/{teamId}.json` — an
   MLB-only roster-move story feed, ONE FILE PER ORG per season, written even with
@@ -1462,7 +1452,7 @@ don't run these by hand.
   from `team-score.json`, not a separate projection system, so the odds stay in
   lockstep with the Team Score badge beside them — which is why this step **must
   run after `gen-team-score.mjs`** in the workflow. Same date-keyed snapshot
-  shape as `season-score.json`, so a Team Page under an as-of cutoff renders the
+  shape as `team-score.json`, so a Team Page under an as-of cutoff renders the
   odds as they stood entering that day. World Series / pennant odds are
   deliberately NOT here: those need a best-of-3/5/7 bracket simulation on top,
   a separate layer; this answers only "does this club make the six-team field."
@@ -1847,7 +1837,7 @@ Re-run only to fold in a new season.
   The pure half (age cumulation, the roll-up rule) is `lib/hof/pace.mjs`, tested by `test/hof-pace.test.js`.
   About 104 KB, 38 KB gzipped. Checked by hand: Mays through age 24 is 547 H, 116 HR in both the
   file and the summed API rows (1948 Birmingham included).
-- `gen-savant-history.mjs` → `public/data/savant-history/{NN}.json` (player-keyed,
+- `gen-savant-history.mjs` → `scripts/data/build-only/savant-history/{NN}.json` (player-keyed,
   bucketed on `personId % 100` via `shardKey100`) — Savant `percentile-rankings`
   percentiles for the last three COMPLETED seasons (**2023-2025**), hitters and
   pitchers in one shard, null cells left out. The prior-season input of the OVR career
@@ -1895,7 +1885,7 @@ Re-run only to fold in a new season.
   changes nothing. It throws past 128 KB a shard (not 8 KB: see `docs/ovr-rating.md`, "Rating
   changes over time"). Runs nightly in `update-nightly-data.yml`, after WAR, Savant
   percentiles and the prospect trend, and only when all three succeeded (#1685).
-- `gen-milb-seasons.mjs` → `public/data/milb-seasons/{NN}.json` (player-keyed, bucketed
+- `gen-milb-seasons.mjs` → `scripts/data/build-only/milb-seasons/{NN}.json` (player-keyed, bucketed
   on `personId % 100` via the reader's `milbShardKey`) — each player's minor-league season
   lines for 2021-2025 at AAA, AA, A+ and A, for the career rating (`docs/ovr-rating.md`,
   "Career rating"; #1719). **Hand-run, not a cron**: a finished minor-league season never
@@ -2012,7 +2002,7 @@ Re-run only to fold in a new season.
   (`scripts/lib/highlights.mjs`). The per-date condensed-game index
   (`highlights/day/`) it and the nightly job once also wrote was removed in
   #2308: its only reader went with the slate's flip cards (ADR-0116).
-- `gen-rookies-backfill.mjs` → `public/data/rookies.json` — the one-time
+- `gen-rookies-backfill.mjs` → `scripts/data/build-only/rookies.json` — the one-time
   historical sweep that establishes every player's rookie window before
   `gen-rookies.mjs` (nightly, above) is ever live. Enumerates every MLB
   season's player pool (`/api/v1/sports/1/players?season=YYYY`, which carries
@@ -2101,7 +2091,7 @@ Re-run only to fold in a new season.
   tells a caller not to join through it. Carries no dollar terms; those are in
   the `terms/` buckets above, on the same `rowKey`.
 
-- `gen-xwoba-table.mjs` → `public/data/xwoba-table/{season}.json` — the xwOBA (est.)
+- `gen-xwoba-table.mjs` → `scripts/data/build-only/xwoba-table/{season}.json` — the xwOBA (est.)
   lookup on exit velocity and launch angle (ADR-0097): a 126 x 181 lattice (0 to 125
   mph, -90 to 90 degrees) in thousandths, each cell the mean of Savant's
   `estimated_woba_using_speedangle` over the smallest box around it that holds 3
@@ -2112,7 +2102,7 @@ Re-run only to fold in a new season.
   re-walk in `gen-pitch-arsenal.mjs`. `--gate` checks the committed `hitter-grid/`
   against Savant's pitch-arsenal-stats batter board (40+ PA: mean gap at most 0.006, at
   most 1% of rows above 0.020, none above 0.040).
-  The same run also writes `public/data/xba-table/{season}.json` from
+  The same run also writes `scripts/data/build-only/xba-table/{season}.json` from
   `estimated_ba_using_speedangle`, after a per-ball check against Savant (`XBA_GATE`: mean
   gap at most 0.008, at most 2% above 0.05, none above 0.5); a failed check writes no xBA table.
 - `gen-franchise-hof.mjs` (in `scripts/franchise/`) → `public/data/franchise-hof/{teamId}.json` — each of the

@@ -111,6 +111,7 @@ const FULL_SCAN = new Set(['public/data/contracts-history/terms/*.json']);
 // `public_trade_deadline_20`), so a glob that needs a clean name gets one here.
 const VIEW_NAMES = {
   'public/data/trade-deadline/20*.json': 'public_trade_deadline',
+  'scripts/data/build-only/rookies.json': 'public_rookies', // moved out of public/; saved queries keep the name
 };
 
 function viewNameFor(relPath) {

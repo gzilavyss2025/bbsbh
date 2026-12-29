@@ -1,6 +1,6 @@
 // Writes the READ-SIDE view of the rookie dataset: public/data/rookies/.
 //
-// public/data/rookies.json stays the master record — one append-only
+// scripts/data/build-only/rookies.json stays the master record — one append-only
 // {debutDate, rookieUntil} row per player who has ever debuted, owned by
 // gen-rookies-backfill.mjs (the one-time historical sweep) and gen-rookies.mjs
 // (the nightly append/close job). The app never fetches it: at 21,000+ rows it

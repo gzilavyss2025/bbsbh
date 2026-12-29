@@ -12,7 +12,7 @@ by pedigree. This document is that benchmark, built from scratch.
 ## The cohort
 
 881 players: every MLB debut 2019–2023 whose career crossed the REAL rookie
-threshold — 130 at-bats or 50 innings, cumulative, `public/data/rookies.json`'s
+threshold — 130 at-bats or 50 innings, cumulative, `scripts/data/build-only/rookies.json`'s
 own `rookieUntil` field. Reused rather than reinvented, and it's what keeps a
 scoreless September cup of coffee out of the cohort.
 

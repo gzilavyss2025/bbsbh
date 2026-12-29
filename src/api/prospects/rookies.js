@@ -3,7 +3,7 @@ import { staticJson, staticJsonBy } from '../staticJson.js'
 
 // Rookie status, read from static same-origin files under public/data/rookies/
 // rather than computed live. Those files are derived from the append-only
-// master record public/data/rookies.json, which
+// master record scripts/data/build-only/rookies.json, which
 // scripts/gen-rookies-backfill.mjs (one-time historical sweep) establishes and
 // scripts/gen-rookies.mjs (nightly cron) keeps current — see
 // .github/workflows/update-nightly-data.yml. Keyed by MLB Stats API personId.

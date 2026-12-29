@@ -1,13 +1,11 @@
-// Regenerates public/data/team-score.json — MLB's date-keyed Quality and
+// Regenerates scripts/data/build-only/team-score.json — MLB's date-keyed Quality and
 // Current Form. Both are team-quality measures: 60% actual wins and 40%
 // Pythagorean run quality, centered on .500 and damped for small samples;
 // Quality also folds in a per-game park adjustment to that run differential
 // and a capped strength-of-schedule nudge from opponents' own season winning
-// percentage (Current Form does neither — see score/teamFormula.js). Season
-// Surprise remains in season-score.json as the Grade's separate, visible Vs.
-// expectation driver. The composite Season Grade is derived in
-// src/api/score/seasonGrade.js from same-cutoff snapshots. The formula
-// itself lives in src/api/score/teamFormula.js (pure, no node imports) so the
+// percentage (Current Form does neither — see score/teamFormula.js). The app
+// does not fetch the file: gen-postseason-odds.mjs reads it for club strength.
+// The formula itself lives in src/api/score/teamFormula.js (pure, no node imports) so the
 // team page's "how this is calculated" explainer can run the same math
 // client-side — re-exported here so this script stays the existing import
 // site for test/team-score.test.js. `game.venue.id`/`.name` were verified
@@ -33,7 +31,7 @@ import { round1, round2 } from '../src/lib/math/number.js'
 export { pythagoreanPct, qualityScoreFromGames, currentFormScoreFromGames }
 
 const here = import.meta.dirname
-const out = join(here, '..', 'public', 'data', 'team-score.json')
+const out = join(here, '..', 'scripts', 'data', 'build-only', 'team-score.json')
 const addDays = (date, n) => {
   const d = new Date(`${date}T00:00:00Z`)
   d.setUTCDate(d.getUTCDate() + n)
@@ -238,7 +236,7 @@ const upsertSnapshot = (db) =>
      ON CONFLICT(season, team_id, date, metric) DO UPDATE SET payload_json = excluded.payload_json`,
   )
 
-// Reconstructs public/data/team-score.json's original nested shape —
+// Reconstructs team-score.json's original nested shape —
 // { seasons: { <year>: { byTeamId: { <teamId>: { <date>: { asOf, season, currentForm } } } } } } —
 // from the flat team_snapshots table (docs/adr/0021). `asOf` comes back from
 // the table's own `date` column rather than being duplicated in payload_json.

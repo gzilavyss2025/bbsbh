@@ -1,4 +1,4 @@
-// Regenerates public/data/milb-seasons/{NN}.json: each player's minor-league season
+// Regenerates scripts/data/build-only/milb-seasons/{NN}.json: each player's minor-league season
 // lines for 2021-2025 at AAA, AA, A+ and A (sportId 11-14), bucketed on `personId % 100`.
 // The career rating (docs/ovr-rating.md, "Career rating") blends them in at a discount.
 // Reader: src/api/milb/seasons.js. Row shape and the parse rules: scripts/lib/milb/seasons.mjs.
@@ -29,7 +29,7 @@ import { getPeople } from './lib/statsapi.mjs'
 
 const here = import.meta.dirname
 const data = join(here, '..', 'public', 'data')
-const outDir = join(data, 'milb-seasons')
+const outDir = join(here, 'data', 'build-only', 'milb-seasons')
 
 const BATCH = 300 // ids per call
 const CONCURRENCY = 2 // the throttle

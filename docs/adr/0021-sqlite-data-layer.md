@@ -38,6 +38,7 @@ every run would let whichever workflow pushes second silently overwrite the
 other's table with a stale copy. Splitting restores the same per-file
 isolation the all-JSON setup had.
 
+(Removed December 2026 with the Season Surprise Score: nothing ever read it.)
 A `season_grade` SQL view exists for future generation-time features but is
 deliberately **not** wired in to replace `leagueSeasonGradesFor`: that
 function computes a grade at a dynamic, per-page spoiler-safe cutoff, and

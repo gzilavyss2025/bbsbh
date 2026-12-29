@@ -109,8 +109,7 @@ export function StandingsPage({ seasonYear }) {
   // default "entering today" view asked for an October or December day and got
   // zero records, and the page said "No standings available for this date" from
   // the day after the last game until spring. Omitting the date entirely
-  // returns the season's real final standings — verified live, and the same fix
-  // gen-season-score.mjs needed for the same endpoint reading a closed season.
+  // returns the season's real final standings — verified live.
   //
   // So once the regular season is over (the postseason included, not only the
   // winter) this page shows the season FINAL and puts its date controls away:

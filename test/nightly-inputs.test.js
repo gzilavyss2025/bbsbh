@@ -33,7 +33,7 @@ test('every gated step names the datasets it writes, and those exist as freshnes
     assert.ok(g.datasets.length > 0, step)
     for (const d of g.datasets) {
       assert.match(d, /\.json$|\/$/, `${step}: ${d}`)
-      assert.ok(existsSync(`public/data/${d}`), `${step}: public/data/${d} does not exist, so freshness would never exempt it`)
+      assert.ok(existsSync(`public/data/${d}`) || existsSync(`scripts/data/build-only/${d}`), `${step}: ${d} exists in neither data folder, so freshness would never exempt it`)
     }
   }
 })

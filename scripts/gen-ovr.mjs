@@ -24,7 +24,7 @@ const MAX_SHARD_BYTES = 8 * 1024 // the sizing rule's stop-and-ask line (src/api
 // with bars come to about 106 KB at the most, so the line is 128 KB. A page opens one shard.
 const MAX_HISTORY_SHARD_BYTES = 128 * 1024
 
-const inputs = loadInputs(dataDir)
+const inputs = loadInputs(dataDir, join(import.meta.dirname, 'data', 'build-only'))
 const out = buildRatings(inputs)
 const mlbOnly = buildRatings({ ...inputs, minors: {}, top: {} }) // for the report: who the minor-league seasons move
 
