@@ -32,7 +32,7 @@
 // owner uploads: the licence question does not care which door the image came
 // through.
 
-// Normalize a venue name to a stable lookup key (mirrors ballparkData.js).
+// Normalize a venue name to a stable lookup key: the one rule every ballpark table uses.
 // "Oriole Park at Camden Yards" -> "orioleparkatcamdenyards". Exported because
 // the copy registry derives one admin-editable note id per park from it, and
 // those ids are Redis field names — if this and the CREDITS keys ever drifted,

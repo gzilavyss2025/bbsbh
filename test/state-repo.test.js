@@ -10,7 +10,7 @@ import test from 'node:test'
 
 const SCRIPT = new URL('../scripts/repo/state.mjs', import.meta.url)
 const id = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' }
-const git = (cwd, ...args) => execFileSync('git', args, { cwd, env: { ...process.env, ...id }, encoding: 'utf8', stdio: 'pipe' })
+const git = (cwd, ...args) => execFileSync('git', args, { cwd, env: { ...process.env, ...id }, encoding: 'utf8', stdio: 'pipe', maxBuffer: 1 << 28 })
 const put = (root, rel, text) => {
   mkdirSync(dirname(join(root, rel)), { recursive: true })
   writeFileSync(join(root, rel), text)
@@ -41,8 +41,8 @@ function setup() {
     mkdirSync(join(root, 'scripts', 'repo'), { recursive: true })
     mkdirSync(join(root, 'scripts', 'data'))
     cpSync(SCRIPT, join(root, 'scripts', 'repo', 'state.mjs'))
-    const run = (cmd) =>
-      execFileSync('node', ['scripts/repo/state.mjs', cmd], { cwd: root, env: { ...process.env, ...id, STATE_REPO_URL: bare }, encoding: 'utf8', stdio: 'pipe' })
+    const run = (cmd, env = {}) =>
+      execFileSync('node', ['scripts/repo/state.mjs', cmd], { cwd: root, env: { ...process.env, ...id, STATE_REPO_URL: bare, ...env }, encoding: 'utf8', stdio: 'pipe' })
     return { root, run, read: (rel) => readFileSync(join(root, rel), 'utf8') }
   }
   const remote = () => Object.fromEntries(git(dir, '--git-dir', bare, 'ls-tree', '-r', '--name-only', 'main').trim().split('\n').map((f) => [f, git(dir, '--git-dir', bare, 'show', `main:${f}`)]))
@@ -194,4 +194,74 @@ test('a scan file follows the same rule: refreshed, kept when edited here, never
   put(c.root, 'scripts/data/new-scan.json', 'n1')
   c.run('push')
   assert.deepEqual(remote(), { ...SEED, 'wild-rides-scan.json': 'w2', 'new-scan.json': 'n1' })
+})
+
+test('a commit that fails does not hide the edits: the next push sends them', () => {
+  const { checkout, remote } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(c.root, 'scripts/data/a.sql', 'a2')
+  assert.throws(() => c.run('push', { GIT_AUTHOR_NAME: '', GIT_AUTHOR_EMAIL: '' }))
+  c.run('push')
+  assert.deepEqual(remote(), { ...SEED, 'a.sql': 'a2' })
+})
+
+test('a push stopped halfway does not hide the edits from a pull and a push', () => {
+  const { checkout, remote } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(c.root, 'scripts/data/a.sql', 'a2')
+  put(c.root, '.state/a.sql', 'a2') // copied, never committed
+  c.run('pull')
+  c.run('push')
+  assert.deepEqual(remote(), { ...SEED, 'a.sql': 'a2' })
+})
+
+test('a push stopped between its commit and git push is finished by the next push', () => {
+  const { checkout, remote } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(c.root, 'scripts/data/a.sql', 'a2')
+  put(c.root, '.state/a.sql', 'a2')
+  git(join(c.root, '.state'), 'commit', '-q', '-a', '-m', 'x')
+  c.run('push')
+  assert.deepEqual(remote(), { ...SEED, 'a.sql': 'a2' })
+  assert.match(c.run('push'), /no changes/)
+})
+
+test('the same stopped push recovers when another run has pushed since', () => {
+  const { checkout, remote, seed, publish } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(c.root, 'scripts/data/a.sql', 'a2')
+  put(c.root, '.state/a.sql', 'a2')
+  git(join(c.root, '.state'), 'commit', '-q', '-a', '-m', 'x')
+  put(seed, 'b.sql', 'b2')
+  publish()
+  c.run('pull')
+  c.run('push')
+  assert.equal(c.read('scripts/data/b.sql'), 'b2')
+  assert.deepEqual(remote(), { ...SEED, 'a.sql': 'a2', 'b.sql': 'b2' })
+})
+
+test('a pull stopped before its copies does not turn old copies into edits', () => {
+  const { checkout, remote, seed, publish } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(seed, 'b.sql', 'b2')
+  publish()
+  git(join(c.root, '.state'), 'pull', '-q')
+  assert.doesNotMatch(c.run('pull'), /kept/)
+  assert.equal(c.read('scripts/data/b.sql'), 'b2')
+  c.run('push')
+  assert.deepEqual(remote(), { ...SEED, 'b.sql': 'b2' })
+})
+
+test('a dump over 50 MB is sent: only research files may stay local', () => {
+  const { checkout, remote } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(c.root, 'scripts/data/big.sql', 'x'.repeat(50 * 1024 * 1024 + 1))
+  assert.doesNotMatch(c.run('push'), /over 50 MB/)
+  assert.ok('big.sql' in remote())
 })

@@ -51,19 +51,10 @@
 // the bearing table. To add/refresh a park: re-pull fieldInfo from statsapi for
 // the distances and drop the verified wall heights in alongside.
 
+import { venueKey } from './ballparkArt.js'
 import { CONFIGURATIONS } from './layout/configurations.js'
 import { measuredFor } from './layout/fences.js'
 import { PARKS } from '../data/parkNames.js'
-
-// Normalize a venue name to a stable lookup key (mirrors ballparks.js).
-// "Oriole Park at Camden Yards" → "orioleparkatcamdenyards".
-function normalizeVenue(name) {
-  return (name ?? '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '') // strip combining diacritical marks
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-}
 
 // dist: outfield distances in feet (lf line, lf-center gap, straightaway center,
 //   rf-center gap, rf line). wall: wall heights in feet (lf, cf, rf).
@@ -161,7 +152,7 @@ for (const c of CONFIGURATIONS) {
 export function ballparkFor(venueName, venueId = null) {
   const byId = venueId != null ? BY_VENUE_ID.get(Number(venueId)) : null
   if (byId) return byId
-  const key = normalizeVenue(venueName)
+  const key = venueKey(venueName)
   return key in BALLPARKS ? BALLPARKS[key] : null
 }
 
