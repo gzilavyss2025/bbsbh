@@ -72,3 +72,12 @@ from an edit, so a push from a stale or partial checkout could drop or revert fi
 Two files stay here on purpose, because `npm test` compares each with files in this repo, and
 a split would let one side move without the other: `scripts/data/contracts/identity/` (against
 the contract CSVs) and `scripts/data/from/players.json` (against `public/data/from/`).
+
+## Addendum: the nightly's scan files (2026-12-29)
+
+The five `scripts/data/*-scan.json` stores (3.9 MB) moved too. Each lists the games or players
+its generator has already read. The nightly pulls before the generators run and pushes after, so
+its order does not change. A missing scan file now stops the generator, a rescan included
+(`readScan` in `scripts/lib/io.js`): before, it read as "nothing scanned yet", which for outfield outs means
+about 14,600 calls. A new scan file must be pushed to `bbsbh-state` before its first nightly run.
+The other small caches in `scripts/data/` stay here.

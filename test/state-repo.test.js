@@ -17,7 +17,7 @@ const put = (root, rel, text) => {
 }
 
 const SEED = {
-  'a.sql': 'a1', 'b.sql': 'b1', 'callouts-archive/x.json': 'x1',
+  'a.sql': 'a1', 'b.sql': 'b1', 'wild-rides-scan.json': 'w1', 'callouts-archive/x.json': 'x1',
   'season-checkpoints/2025.json': 'c25', 'season-checkpoints/2026.json': 'c26',
   'scratch/level-benchmarks/raw.json': 'lb', 'scratch/team-success/t.json': 'ts', 'scratch/prospect-traits/p.json': 'pt',
   'scratch/service-clock/panel.json': 'sc', 'scratch/prospect-value/panel.json': 'pv',
@@ -177,6 +177,23 @@ test('push from a checkout with no state files changes nothing', () => {
   rmSync(join(c.root, '.scratch'), { recursive: true })
   assert.match(c.run('push'), /no changes/)
   assert.deepEqual(remote(), SEED)
+})
+
+test('a scan file follows the same rule: refreshed, kept when edited here, never dropped', () => {
+  const { checkout, remote, seed, publish } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(seed, 'wild-rides-scan.json', 'w2')
+  publish()
+  c.run('pull')
+  assert.equal(c.read('scripts/data/wild-rides-scan.json'), 'w2')
+  put(c.root, 'scripts/data/wild-rides-scan.json', 'backfill')
+  assert.match(c.run('pull'), /kept[^]*wild-rides-scan\.json/)
+  assert.equal(c.read('scripts/data/wild-rides-scan.json'), 'backfill')
+  rmSync(join(c.root, 'scripts/data/wild-rides-scan.json'))
+  put(c.root, 'scripts/data/new-scan.json', 'n1')
+  c.run('push')
+  assert.deepEqual(remote(), { ...SEED, 'wild-rides-scan.json': 'w2', 'new-scan.json': 'n1' })
 })
 
 test('a commit that fails does not hide the edits: the next push sends them', () => {

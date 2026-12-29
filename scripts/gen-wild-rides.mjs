@@ -16,7 +16,7 @@
 //   node scripts/gen-wild-rides.mjs --rescan         # re-read every game
 // Nightly: .github/workflows/update-nightly-data.yml
 import { join } from 'node:path'
-import { readJsonOr, writeJsonAtomic } from './lib/io.js'
+import { readJsonOr, readScan, writeJsonAtomic } from './lib/io.js'
 import { mapConcurrent } from './lib/concurrency.mjs'
 import { getJson } from './lib/statsapi.mjs'
 import { parseArgs, strOpt } from './lib/args.mjs'
@@ -74,7 +74,7 @@ async function scanGame(g) {
 async function main() {
   // The season in play (scripts/CLAUDE.md): the finished one until the next Opening Day.
   const season = onlySeason ?? (await fetchSeasonInPlay())
-  const scanFile = (await readJsonOr(scanPath, null)) ?? {}
+  const scanFile = await readScan(scanPath)
   const scan = (scanFile[season] ??= { games: {} })
   const games = await finals(season)
   const todo = games.filter((g) => rescan || !scan.games[g.gamePk])

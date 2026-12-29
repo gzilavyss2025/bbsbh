@@ -40,7 +40,7 @@
 //   node scripts/gen-long-at-bats.mjs --rescan         # re-ingest every game
 // Nightly: .github/workflows/update-nightly-data.yml
 import { join } from 'node:path'
-import { readJsonOr, writeJsonAtomic } from './lib/io.js'
+import { readJsonOr, readScan, writeJsonAtomic } from './lib/io.js'
 import { mapConcurrent } from './lib/concurrency.mjs'
 import { getJson } from './lib/statsapi.mjs'
 import { offseasonPhase } from '../src/lib/time/seasonPhase.js'
@@ -125,7 +125,7 @@ async function main() {
   const season = onlySeason ?? noteSeasonFor(offseasonPhase(today, await seasonRow(year)), year)
   console.log(`Long at-bats: ${season} season, ${THRESHOLD}+ pitches (${today})`)
 
-  const scanFile = (await readJsonOr(scanPath, null)) ?? {}
+  const scanFile = await readScan(scanPath)
   const key = String(season)
   const scan = scanFile[key] ?? { games: {} }
   scanFile[key] = scan

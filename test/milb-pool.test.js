@@ -13,7 +13,7 @@ import test from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { movedUpIds, poolSeasonFor, reasonFacts, selectPool } from '../scripts/lib/milb-pool.mjs'
+import { movedUpIds, poolIsFresh, poolSeasonFor, reasonFacts, selectPool } from '../scripts/lib/milb-pool.mjs'
 import { pickGame, poolGamePath, reasonLine, seedFrom } from '../src/api/milb/pool.js'
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..')
@@ -243,4 +243,15 @@ test('no committed pool carries anything that could say how a game went', () => 
     }
     walk(doc, file)
   }
+})
+
+test('a pool is fresh only when the scan holds a roster for each of its games', () => {
+  const pool = { season: 2026, games: [{ pk: 1 }, { pk: 2 }] }
+  const at = (games, want = { season: 2026, size: 2 }) => poolIsFresh(pool, { games }, want)
+  assert.equal(at({ 1: [10], 2: [20] }), true)
+  assert.equal(at({}), false, 'a scan from an older season would drop every game')
+  assert.equal(at({ 1: [10] }), false)
+  assert.equal(at({ 1: [10], 2: [20] }, { season: 2027, size: 2 }), false)
+  assert.equal(at({ 1: [10], 2: [20] }, { season: 2026, size: 3 }), false)
+  assert.equal(poolIsFresh(null, { games: {} }, { season: 2026, size: 0 }), false)
 })

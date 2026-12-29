@@ -143,6 +143,7 @@ undefined/
 # scripts/repo/state.mjs.
 /.state/
 /scripts/data/*.sql
+/scripts/data/*-scan.json
 /scripts/data/callouts-archive/
 /scripts/data/season-checkpoints/
 

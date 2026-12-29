@@ -19,6 +19,9 @@ a twenty-three-day-old postseason-odds snapshot to the Team hub the whole time,
 with nothing on screen to say so. A date-keyed file rots quietly. This catalog
 is where that becomes visible.
 
+**A bare `*-scan.json` name below is a scan file in the `bbsbh-state` repo** (ADR-0128). Run
+`npm run state:pull` to put it in `scripts/data/` before you run its generator by hand.
+
 ## The statsapi client (every script's one door)
 
 A generator in `scripts/` and a research script in `.scratch/` reach
@@ -128,7 +131,7 @@ don't run these by hand.
   Olson who actually played there. And the `/people` enrichment call needs
   `hydrate=currentTeam` — without it the endpoint answers 200 with name, number
   and position present and the club silently blank, which is what the first run
-  shipped. Incremental: `scripts/data/milb-alumni-scan.json` carries each
+  shipped. Incremental: `milb-alumni-scan.json` carries each
   player's scanned stints, and only a new player, a stale season, or someone
   whose bus-league career could still be moving is re-scanned. Shards carry no
   `generatedAt` on purpose — 120 committed files on a nightly cron must not all
@@ -278,11 +281,11 @@ don't run these by hand.
   `top-prospects.json`, `minors-leaders.json` and `milb-alumni/`, with no network
   at all (hence its `check-data-freshness.mjs` exception: unchanged is healthy
   here). `--rebuild` forces the scan; `--level=13` narrows it. The roster ids that
-  make the nightly re-join free live in `scripts/data/milb-pool-scan.json`.
+  make the nightly re-join free live in `milb-pool-scan.json`.
 - `gen-wild-rides.mjs` → `public/data/wild-rides/{season}.json` (the four lists, top 15 each, a few
   KB) and `{season}-shapes.json` (every game as a row plus a 24-character PAA shape word, for Draw).
   Each Final game's `/winProbability` is read once (`RIDE_FIELDS`) and kept as a summary in
-  `scripts/data/wild-rides-scan.json`; no line or play is stored, because the page reads the one game
+  `wild-rides-scan.json`; no line or play is stored, because the page reads the one game
   picked client-direct. Story, headline and shape logic is imported from `src/lib/wildrides/`, never
   copied. Nightly, gated on finals. `--season=`, `--rescan`.
 - `gen-long-at-bats.mjs` → `public/data/long-at-bats/{season}.json` — every plate
@@ -296,7 +299,7 @@ don't run these by hand.
   one `playByPlay?fields=…` call each, 28KB against 555KB untrimmed, because
   `pitchIndex`'s LENGTH is the at-bat's pitch count and the pitch events
   themselves never come down the wire. That makes it the cheapest feed sweep in
-  the nightly batch by a factor of twenty. Incremental (`scripts/data/long-at-bats-scan.json`
+  the nightly batch by a factor of twenty. Incremental (`long-at-bats-scan.json`
   holds the per-game tallies) and keyed on the SEASON, so a January run keeps
   filling the season the page still names rather than opening an empty new year
   (the #1122 trap). A postponed game with `abstractGameState: "Final"` exists at
@@ -322,7 +325,7 @@ don't run these by hand.
     Excluded team-games are counted, not guessed at.
   Nightly: the season in play, reading only unseen games (about 15 a night). A first run over
   2021–2026 is about 14.6k calls at concurrency 20; `--from=2021 --to=2026` runs that backfill.
-  Incremental, with the scan at `scripts/data/outfield-outs-scan.json`. The default season is
+  Incremental, with the scan at `outfield-outs-scan.json`. The default season is
   `fetchSeasonInPlay()`, not the calendar year (#1465).
 - `gen-notable.mjs` → `public/data/notable/{nohitters,cycles,tripleplays,immaculate,fourhr,fourstraight,sixdp,firstpitch,itpslam}.json` — the
   games behind the "Notable games" shelf (`.scratch/old-games`, D4; ADR-0101). Every

@@ -41,7 +41,9 @@ Write like a beat writer, not a stat sheet.
 
 1. **Generator** (`scripts/gen-*.mjs`): read each Final game once, through `lib/statsapi.mjs`,
    with a `fields=` list of only what you read. Keep a summary per game in a scan file
-   (`scripts/data/*-scan.json`) so a nightly run reads only new games. Default season from
+   (`scripts/data/*-scan.json`) so a nightly run reads only new games. Read it with
+   `readScan` (`lib/io.js`). Scan files live in `bbsbh-state` (ADR-0128), so start a new one as `{}` and push it with
+   `node scripts/repo/state.mjs push` before the cron first runs. Default season from
    `lib/time/season-in-play.mjs`. Put it on the nightly cron, gated on finals.
 2. **Index**: the top rows per tab, a few KB, with a `generatedAt` and an `index.json` stamp
    for the freshness guard. This is all the card loads at first.

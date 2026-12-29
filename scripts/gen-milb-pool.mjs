@@ -44,11 +44,11 @@
 // Run by hand: node scripts/gen-milb-pool.mjs [--rebuild] [--level=13]
 // Nightly: .github/workflows/update-nightly-data.yml
 import { join } from 'node:path'
-import { readJsonOr, writeJsonAtomic } from './lib/io.js'
+import { readJsonOr, readScan, writeJsonAtomic } from './lib/io.js'
 import { mapConcurrent } from './lib/concurrency.mjs'
 import { getJson } from './lib/statsapi.mjs'
 import { levelOffseasonPhase } from '../src/lib/time/seasonPhase.js'
-import { movedUpIds, poolSeasonFor, reasonFacts, selectPool } from './lib/milb-pool.mjs'
+import { movedUpIds, poolIsFresh, poolSeasonFor, reasonFacts, selectPool } from './lib/milb-pool.mjs'
 import { parseArgs, strOpt } from './lib/args.mjs'
 
 const here = import.meta.dirname
@@ -199,8 +199,7 @@ async function buildLevel(sportId, cache, sources) {
   cache[key] = scan
 
   const existing = await readJsonOr(join(outDir, `${sportId}.json`), null)
-  const fresh =
-    !rebuild && existing?.season === season && (existing?.games ?? []).length >= POOL_SIZE
+  const fresh = !rebuild && poolIsFresh(existing, scan, { season, size: POOL_SIZE })
 
   let games = existing?.games ?? []
   if (fresh) {
@@ -273,7 +272,7 @@ async function writeIfChanged(path, next) {
   return true
 }
 
-const cache = (await readJsonOr(cachePath, null)) ?? {}
+const cache = await readScan(cachePath)
 const sources = await reasonSources()
 const levels = onlyLevel ? [onlyLevel] : LEVEL_SPORT_IDS
 

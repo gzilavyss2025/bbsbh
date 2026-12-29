@@ -31,7 +31,7 @@
 //   node scripts/gen-outfield-outs.mjs --from=2021 --to=2026   # backfill range
 // Nightly: .github/workflows/update-nightly-data.yml
 import { join } from 'node:path'
-import { readJsonOr, writeJsonAtomic } from './lib/io.js'
+import { readJsonOr, readScan, writeJsonAtomic } from './lib/io.js'
 import { mapConcurrent } from './lib/concurrency.mjs'
 import { getJson } from './lib/statsapi.mjs'
 import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
@@ -197,7 +197,7 @@ async function main() {
   else if (fromSeason && toSeason) for (let s = fromSeason; s <= toSeason; s++) seasons.push(s)
   else seasons.push(await fetchSeasonInPlay())
 
-  const scanFile = (await readJsonOr(scanPath, null)) ?? {}
+  const scanFile = await readScan(scanPath)
   console.log(`Outfield outs: ${seasons.join(', ')} (${today})`)
   for (const season of seasons) await runSeason(season, scanFile)
   console.log('Done.')

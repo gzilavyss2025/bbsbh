@@ -39,7 +39,7 @@
 // Nightly: .github/workflows/update-nightly-data.yml
 import { join } from 'node:path'
 import { readdir, rm } from 'node:fs/promises'
-import { readJsonOr, writeJsonAtomic } from './lib/io.js'
+import { readJsonOr, readScan, writeJsonAtomic } from './lib/io.js'
 import { alumniByTeam, careerWarRanking, isRecent, needsScan } from './lib/milb-alumni.mjs'
 import { getJson, getPeople } from './lib/statsapi.mjs'
 import { mapConcurrent } from './lib/concurrency.mjs'
@@ -180,7 +180,7 @@ const affiliates = await currentAffiliates()
 const ranked = await careerWar()
 console.log(`pool: ${ranked.length} active players, WAR ${ranked[0].war} → ${ranked[ranked.length - 1].war}`)
 
-const cache = await readJsonOr(cachePath, {})
+const cache = await readScan(cachePath)
 const today = new Date().toISOString().slice(0, 10)
 const latestFinal = await latestMinorLeagueFinal(cache, today)
 console.log(`latest minor-league Final: ${latestFinal ?? 'unknown (re-walking every recent player)'}`)

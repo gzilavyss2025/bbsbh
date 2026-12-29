@@ -1,7 +1,7 @@
 // Generator working state lives in a separate private repo (#2886):
-// gzilavyss2025/bbsbh-state holds scripts/data/*.sql, scripts/data/callouts-archive/
-// and scripts/data/season-checkpoints/ at the same relative paths. The app never
-// reads them. Keeping them out of this repo spares every clone ~215 MB.
+// gzilavyss2025/bbsbh-state holds scripts/data/*.sql, the nightly's *-scan.json files,
+// scripts/data/callouts-archive/ and scripts/data/season-checkpoints/ at the same relative
+// paths. The app never reads them. Keeping them out of this repo spares every clone ~215 MB.
 //
 //   node scripts/repo/state.mjs pull   clone or update .state/, then bring its files in here
 //   node scripts/repo/state.mjs push   send the state files changed here, commit, push
@@ -42,10 +42,10 @@ const SCRATCH_FILES = [
   'service-clock/panel.json',
   'service-clock-pedigree/panel.json',
 ]
-// By path in the state repo: a top-level dump, the call-out archive, the raw season
+// By path in the state repo: a top-level dump or scan file, the call-out archive, the raw season
 // checkpoints, or the research files above.
 const isState = (rel) =>
-  /^[^/]+\.sql$|^(callouts-archive|season-checkpoints)\//.test(rel) ||
+  /^[^/]+(\.sql|-scan\.json)$|^(callouts-archive|season-checkpoints)\//.test(rel) ||
   SCRATCH.some((d) => rel.startsWith(`scratch/${d}/`)) ||
   SCRATCH_FILES.some((f) => rel === `scratch/${f}`)
 const localPath = (rel) => (rel.startsWith('scratch/') ? join(scratchDir, rel.slice('scratch/'.length)) : join(dataDir, rel))
