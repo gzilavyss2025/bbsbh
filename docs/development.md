@@ -76,7 +76,7 @@ sessions that share one machine. In the cloud, these rules change:
 - **Verification.** A localhost URL in the container is not reachable from the
   maintainer's devices. Verify in the container (unit tests, lint, and the preinstalled
   Chromium) and give the exact route (and `gamePk`, if one applies) so the maintainer
-  can check it locally. Keep `?nointro` on every test URL.
+  can check it locally.
 - **Screenshot.** For a small visual bug, and always in the cloud, send the maintainer
   a screenshot of the fixed view instead of a dev-server link. Use Playwright with the
   preinstalled Chromium. If the live feed cannot show the case, mock the data. Say that
@@ -131,10 +131,7 @@ adds it.
   every `page.goto`/`page.reload` to carry `?nointro` automatically, so no spec
   can forget. The same wrapper waits for the route to be DRAWN before the spec
   gets the page back — see "A cold dev server" below.
-- **Manual / curl / MCP-driven**: put `?nointro` on the URL yourself, e.g.
-  `http://localhost:5173/?nointro`. A SessionStart hook reminds every session,
-  and a `Bash` PreToolUse advisory hook (`.claude/hooks/remind-nointro.mjs`)
-  nudges if a slate URL slips through without it.
+- **Manual / curl / MCP-driven**: the flag is optional.
 
 ### A cold dev server
 

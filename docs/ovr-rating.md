@@ -1,6 +1,7 @@
 # OVR: a 0-100 video-game rating for every player
 
-**Status: spec updated 2026-10-07. No code exists yet.** The update takes in two
+**Status: built.** `scripts/gen-ovr.mjs` writes the ratings and `src/api/ovr/` reads them. This is the
+spec as updated 2026-10-07. The update takes in two
 research reports and Gary's decisions on them. Part A (sources) is
 `.scratch/ovr/findings-sources.md` in draft PR #1691. Part B (numbers) is
 `.scratch/ovr/findings-numbers.md` in draft PR #1701. Both are unmerged. A number
