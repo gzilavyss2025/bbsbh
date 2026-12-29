@@ -1,12 +1,3 @@
-/* The right-hand tally — pitch lanes + result code + diamond. Sits directly on
-   the card (no inner frame) so it doesn't read as a card-within-a-card. */
-.pbp__side {
-  display: flex;
-  align-items: stretch;
-  gap: var(--space-1h);
-  flex: 0 0 auto;
-}
-
 /* Scorebook denotation over the diamond. A reach code (1B / F8 / BB) sits
    above the diamond same as ever; an OUT's fielding chain (6-3, F7, K…)
    instead goes dead center on the diamond itself, penciled big — the same
@@ -34,47 +25,6 @@
 /* Base hits inked green, reached-on-error red — the rest stay ink. */
 .pbp__code--hit {
   color: var(--accent-positive);
-}
-
-/* An out's fielding chain, penciled dead center on the diamond instead of
-   above it — bigger than the reach codes since it's the dominant mark on
-   the card. Mirrors .sc-ab__center's placement on the scorecard sheet, minus
-   its paper chip backing — this diamond's outline is sparse enough at the
-   center that the bare code reads fine directly over it. */
-/* THE CENTRING IS THE INDIVIDUAL `translate` PROPERTY, NOT `transform`, so it
-   applies OUTSIDE any scale and cannot be multiplied by one — which is what
-   keeps focus mode's ink-set from dragging this mark off the diamond as it
-   settles (ADR-0046). It also means
-   the backwards-K rule below no longer has to restate it to avoid clobbering
-   it: the two write different properties. */
-.pbp__code--center {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  translate: -50% -50%;
-  width: max-content;
-  font-size: var(--fs-title-sm);
-  line-height: var(--lh-solid);
-  text-align: center;
-  white-space: pre-line;
-}
-
-.pbp__outcircle {
-  position: absolute;
-  left: 0;
-  bottom: 6px;
-  width: 27px;
-  height: 27px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  font-weight: var(--w-bold);
-  font-size: var(--fs-ui);
-  color: var(--clay-deep);
-  background: var(--clay-soft);
-  border: 2px solid var(--clay);
 }
 
 /* Advance notations penciled outside the bases (BB, GO, 2B…), with the
@@ -158,9 +108,7 @@
    (1 id + 1 class) outweigh the global `#root *` uppercase; the inline player
    names — `.pbp__name` spans in descriptions, `.plink` deep-links in notes — go
    natural too so each sentence reads whole. */
-#root .pbp__callout,
-#root .change__eventtext,
-#root .change__eventtext :is(.plink, b) {
+#root .pbp__callout {
   text-transform: none; /* caps-exempt: play-by-play copy reads as sentences */
 }
 

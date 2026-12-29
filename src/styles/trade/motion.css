@@ -32,18 +32,6 @@
 
 /* The trade sheet's arrows slide a step the way they point as it opens: the
    sheet opens on a tap, so this is a change the reader caused. */
-@keyframes tradesheet-push {
-  from {
-    opacity: 0;
-    translate: calc(var(--space-2) * -1) 0;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tradesheet__swap .tradesheet__arrow {
-    animation: tradesheet-push var(--dur-stamp-in) var(--ease-out) calc(var(--stagger-step) * 2) backwards;
-  }
-}
 
 /* A position group's positions slide out beside its chip when it is picked
    (TradePage.jsx): a reader's own tap, so the motion answers it. */

@@ -208,12 +208,3 @@
       var(--field) 0px, var(--field) 6px,
       var(--field-deep) 6px, var(--field-deep) 8px);
 }
-
-/* Faint scorebook grid-paper texture — apply to canvas backgrounds */
-.paper-grid {
-  background-color: var(--bg-page);
-  background-image:
-    linear-gradient(var(--border-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}

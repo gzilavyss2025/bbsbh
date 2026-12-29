@@ -5,7 +5,7 @@
    The box is a Card (DefenseDiamond.jsx, #1113 slice C3), in all five places
    it renders: the lineup page, the innings view's Field tab, the box score,
    the scorecard sheet and the team page's projected lineup. A host that
-   reshapes it (.opp, .bs__defensecard, .refpanel__body) does so with two
+   reshapes it (.opp, .bs__defensecard) does so with two
    classes, which beats the Card's one. Only the inset stays here. */
 .defdiamond {
   padding: var(--space-3) var(--space-2h) var(--space-2);

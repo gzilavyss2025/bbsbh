@@ -388,8 +388,7 @@ a.boxline__link:focus-visible {
    above and below it (135px against their 129px, measured on the lineup
    page) — the one thing a stat line stacked with its neighbours cannot do.
    This partial loads after the host's, so the reset wins: a host that wants
-   its row's vertical dress back states it at `button.` specificity (see
-   .starter__careervs in 10-lineup.css). */
+   its row's vertical dress back states it at `button.` specificity. */
 .boxlines__door {
   display: flex;
   align-items: center;

@@ -43,13 +43,6 @@
 .seasonnote__what {
   margin: 0 0 var(--space-2);
 }
-/* layout-exempt: face, name, vs, name, face on one line */
-.seasonnote__pair {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-2);
-}
 .seasonnote__shot {
   width: var(--shot-md-w);
   height: var(--shot-md-h);
@@ -59,9 +52,6 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-}
-.seasonnote__who--pitcher {
-  text-align: right;
 }
 .seasonnote__who .seasonnote__name {
   font-family: var(--font-body);
@@ -74,37 +64,6 @@
   font-family: var(--font-mono);
   font-size: var(--fs-cell);
   color: var(--text-caption);
-}
-.seasonnote__vs {
-  font-family: var(--font-mono);
-  font-size: var(--fs-cell);
-  color: var(--text-caption);
-}
-/* layout-exempt: a row of pitch squares that wraps */
-.seasonnote__pips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  list-style: none;
-  margin: var(--space-3) 0;
-  padding: 0;
-}
-.seasonnote__pip {
-  width: 12px;
-  height: 12px;
-  background: var(--text-heading);
-}
-/* layout-exempt: count left, game door right */
-.seasonnote__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-.seasonnote__count {
-  font-family: var(--font-mono);
-  font-size: var(--fs-num-md);
-  color: var(--text-heading);
 }
 .seasonnote__when {
   gap: var(--space-1h);
@@ -138,16 +97,6 @@
   font-size: var(--fs-cell);
   font-variant-numeric: tabular-nums;
   color: var(--text-heading);
-}
-.seasonnote__bar {
-  grid-column: 1 / -1;
-  height: 6px;
-  background: var(--border-hairline);
-}
-.seasonnote__bar > span {
-  display: block;
-  height: 100%;
-  background: var(--text-heading);
 }
 a.seasonnote__barrow:hover .seasonnote__barname {
   color: var(--text-heading);

@@ -76,18 +76,13 @@
 .gdcp__tally b { font: var(--w-medium) var(--fs-title-lg) / var(--lh-solid) var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-heading); }
 .gdcp__tally span { font: var(--w-bold) var(--fs-label) / var(--lh-solid) var(--font-display); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--text-caption); }
 
-/* Page 2, pitching; page 4's line. */
-.gdcp__table, .gdcp__line { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--fs-small); }
-.gdcp__table th, .gdcp__line th { font: var(--w-bold) var(--fs-cell) / var(--lh-solid) var(--font-display); color: var(--text-caption); padding: var(--space-1); }
+/* Page 2, pitching. */
+.gdcp__table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--fs-small); }
+.gdcp__table th { font: var(--w-bold) var(--fs-cell) / var(--lh-solid) var(--font-display); color: var(--text-caption); padding: var(--space-1); }
 .gdcp__table th { text-align: right; border-bottom: var(--bw-heavy) solid var(--border-stamped); }
 .gdcp__table td { text-align: right; padding: var(--space-1); border-bottom: var(--bw-hair) solid var(--border-hairline); }
 .gdcp__table :is(th, td):first-child { text-align: left; }
 .gdcp__table .is-total td { font-weight: var(--w-bold); border-top: var(--bw-heavy) solid var(--border-stamped); border-bottom: 0; }
-.gdcp__line td { text-align: center; padding: var(--space-1) 0; border-top: var(--bw-hair) solid var(--border-hairline); border-left: var(--bw-hair) solid var(--border-hairline); }
-.gdcp__line tbody th { text-align: left; }
-.gdcp__line .is-total { border-left: var(--bw-heavy) solid var(--border-stamped); font-weight: var(--w-bold); }
-/* The book is closed (ADR-0046): the double rule after the last inning. */
-.gdcp__line .is-double { border-right: 4px double var(--border-stamped); } /* raw-value-exempt: a double rule needs three strokes */
 
 /* Page 3, the at-bats in order. */
 .gdcp__rows, .gdcp__notes { margin: 0; padding: 0; list-style: none; font-size: var(--fs-small); }

@@ -1,7 +1,6 @@
 /* ---------------------------------------------------------------------------
    THE ARRIVED CARD (ADR-0113, slice 3). The resting look of a notification card that gets
-   a band when its extra data is in: the full Now Pitching card (.pcard) and the two
-   pitching-handoff cards (.pitcherhandoff). Components/playbyplay/pitcherCard/Arrival.jsx
+   a band when its extra data is in: the full Now Pitching card (.pcard). Components/playbyplay/pitcherCard/Arrival.jsx
    draws the parts; the motion between the two looks is motion/arrival.css.
 
    TWO LOOKS. The plain card has the ink name tab and a head with 28px above it. The arrived
@@ -72,13 +71,6 @@
 /* The head makes room for the band. */
 .arrival.is-in > .change {
   padding-top: calc(var(--cardband-fill) + var(--cardband-rule) + var(--space-3h));
-}
-/* A handoff card's head ends where its table begins, as the plain card's head does. */
-.pitcherhandoff.arrival {
-  gap: 0;
-}
-.pitcherhandoff.arrival > .change {
-  padding-bottom: var(--space-4);
 }
 
 /* A section that unfolds: a grid whose one row goes 0fr -> 1fr. Its content mounts when it

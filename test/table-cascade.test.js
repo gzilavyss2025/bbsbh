@@ -380,7 +380,6 @@ test('T3: a moved table keeps its own margin, column widths and figure alignment
     ['20-charts.css', '.pitchers__grid', 'table-layout', 'fixed'],
     ['20-charts.css', '.pitchers__grid td', 'text-align', 'center'],
     ['20-charts.css', '.pitchers__pitcher', 'width', '36%'],
-    ['12-sealbox.css', '.pitcherhandoff .pitchers__grid', 'min-width', '460px'],
     ['21-box-score.css', '.bs__grid td', 'text-align', 'center'],
     ['21-box-score.css', '.bs__team > .table + .table', 'margin-top', '14px'],
     ['21-box-score.css', '.bs__grid--bat', 'table-layout', 'fixed'],
