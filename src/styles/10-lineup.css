@@ -87,8 +87,7 @@
 }
 /* A name with an id renders as a .plink button, and .plink (declared later,
    same specificity) resets weight/color to `inherit` via its `font`/`color`
-   shorthand — same fix as .bs__player .bs__pname / .pitchers__cell
-   .plink.pitchers__pname below. Win it back with higher specificity so the
+   shorthand — same fix as .bs__player .bs__pname. Win it back with higher specificity so the
    name still reads semibold body-ink instead of falling back to regular
    inherited text. */
 .plink.lineup__name {
@@ -99,8 +98,7 @@
 /* Wraps a name + its optional ProspectPill as one grid cell: the name still
    truncates on one line, but a pill that doesn't fit drops to its own line
    instead of fighting the row's fixed jersey/position columns for width. */
-.lineup__namewrap,
-.thub-namewrap {
+.lineup__namewrap {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -124,33 +122,6 @@
      this lines up under the jersey column instead of hugging the gap on a
      short one- or two-letter position. */
   text-align: right;
-}
-
-/* The starter's season line, then — same treatment, its own divider —
-   his most recent appearance, his summed line against tonight's opponent this
-   season, and (conditionally) his whole career against them, so the card
-   reads as a stack of dated facts (badges, season-to-date, last time out,
-   this year vs this club, career vs this club) rather than one lump. */
-.starter__careervs {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: var(--ls-num);
-  font-size: var(--fs-compact);
-  color: var(--text-caption);
-  padding-top: var(--space-1);
-  border-top: var(--bw-hair) solid var(--border-hairline);
-}
-
-/* The career line doubles as the door to its Box Lines (ADR-0069) —
-   components/boxlines/BoxLinesDoor.jsx, dressed by styles/boxlines/boxlines.css;
-   it wears .starter__careervs above for the row look. That door is a
-   <button>, and .boxlines__door resets a button whole — padding and border
-   both — from a partial that loads after this one. So the row's own dress is
-   restated here at `button.` specificity: without it the career line loses
-   the divider every line above it wears, and the 4px of air under it. */
-button.starter__careervs {
-  padding-top: var(--space-1);
-  border-top: var(--bw-hair) solid var(--border-hairline);
 }
 
 /* The mix's own rows, its times-through filter and the card's dark dress live
@@ -292,17 +263,4 @@ button.starter__careervs {
   font-size: var(--fs-cell);
   color: var(--text-caption);
   white-space: nowrap;
-}
-
-/* The Full roster door closing the pregame roster fallback (TeamInfo.jsx's
-   FullRosterLink), a closing row. .thub__door's
-   usual home is BETWEEN two already-bordered cards (TeamPage's previews), so a
-   bare margin reads fine there; here it sits inside the SAME card as the
-   batter rows above it, so without its own top edge it read as a stray link
-   adrift in the card's leftover bottom whitespace rather than the list's own
-   closing row. The border/inset keep the rows' 12px horizontal rhythm instead of .thub__door's plain margin. */
-.lineup .thub__door {
-  margin: 0;
-  padding: var(--space-2) var(--space-3) var(--space-3);
-  border-top: var(--bw-hair) solid var(--border-hairline);
 }

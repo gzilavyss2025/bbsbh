@@ -82,12 +82,11 @@ const BUDGETS = {
   'src/styles/78-offseason.css': 800, // 706: the winter home page's rows moved to offseason/winter-home.css
   'src/styles/06-loader-and-cards.css': 800, // 900
   'src/styles/08-site-shell.css': 700, // 800
-  'src/styles/12-sealbox.css': 700, // 622: the dead ABS row block went (#3128)
   'src/styles/14-strike-zone.css': 900, // 898
   'src/styles/15-team-color-lab.css': 680, // 674
   'src/styles/17-identity-lab-workbench.css': 1196, // 1200
   'src/styles/21-box-score.css': 900, // 800
-  'src/styles/31-wild-card.css': 1100, // 1092
+  'src/styles/31-wild-card.css': 1000, // 935: the dead roster rules went (2026-12-29)
   'src/styles/35-postseason-series.css': 700, // 658
   'src/styles/42-first-scorebook.css': 900, // 854
   'src/styles/43-foul-tracker.css': 900, // 877

@@ -218,7 +218,7 @@ function ClockField({ label, time = '', stacked = false }) {
 // beside them has room for the name, so the name goes beside them.
 //
 // The surname is set the way the pitcher table above sets its names
-// (.pitchers__pname — body face, semibold, the sheet's own heading ink), so the
+// (body face, semibold, the sheet's own heading ink), so the
 // three decisions read as the same kind of writing as the arms they name.
 //
 // The name is the LINK and the figure is not: a hover card belongs on the man,

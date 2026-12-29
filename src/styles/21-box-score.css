@@ -629,8 +629,7 @@
 /* "Watch" — the video clip for this exact play, when MLB cut an eligible one
    (see eligibleHighlightForPlay). Two forms, one button: with a poster frame
    it becomes a full-width 16:9 still with the play badge sitting on it; with
-   no usable poster it collapses to the same ink pill the innings view's
-   per-play button uses (.pbp__hlbtn), so a missing or broken image costs the
+   no usable poster it collapses to an ink pill, so a missing or broken image costs the
    affordance nothing.
 
    Both live inside the box score's seal — but sitting behind a cover is not

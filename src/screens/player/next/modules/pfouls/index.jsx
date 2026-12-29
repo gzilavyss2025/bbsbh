@@ -1,11 +1,11 @@
 // The pitcher's Foul balls slot (#2016, the contract is in ../../CLAUDE.md): the batter card's count
 // explorer from his side, a Regular season / Postseason switch, and three season baselines with his
-// rank. The whole file is the only home of the league's cells and the ranking pool, so a whole file
+// rank. league.json is the only home of the league's cells and the ranking pool, so a league file
 // that fails to load leaves his own numbers, not an empty card (as the batter card, #1891).
 import { useEffect, useMemo, useState } from 'react'
 import '../../../../../styles/player-next/batter/fouls.css'
 import '../../../../../styles/player-next/pitcher/pfouls.css'
-import { fetchFouls, fetchFoulsFor, foulLeaders, compareFoulsInScope, leagueFoulRates, pitcherFoulLine } from '../../../../../api/fouls.js'
+import { fetchFoulLeague, fetchFoulsFor, foulLeaders, compareFoulsInScope, leagueFoulRates, pitcherFoulLine } from '../../../../../api/fouls.js'
 import { CountExplorer, Rail, Stat } from '../../parts/CountExplorer.jsx'
 import { Stack } from '../../../../../components/ui/layout/Stack.jsx'
 import { Segmented } from '../../../../../components/ui/control/Segmented.jsx'
@@ -36,7 +36,7 @@ export default function PfoulsModule({ bio, asOf, season, onEmpty, onCount }) {
         ? Promise.resolve(null)
         : Promise.all([
             fetchFoulsFor(bio.id, { seasonYear: season, strict: true }),
-            fetchFouls({ seasonYear: season }).catch(() => null),
+            fetchFoulLeague({ seasonYear: season }).catch(() => null),
           ]),
     [skip, bio.id, season],
   )

@@ -7,9 +7,7 @@
 //   1. THE SEAL PIN. Measured on origin/main before the first edit.
 //   2. THE ROOTS. Each of the six takes noticeClass({ tone: 'event' }), wears no
 //      .change--framed and keeps every other class it had.
-//   3. THE NAMESPACES. The old frame's margin moves onto .change--event
-//      and .pitcherhandoff, with what keeps the pixels the same: no wrap, and
-//      a stretched column on the handoff cards.
+//   3. THE NAMESPACES. Their rules are deleted: no screen drew them any more.
 //   4. THE OLD FRAME left the actor cards in N7 (notice-n7.test.js); the
 //      callers wear the helper, and the rule is the margin-only namespace.
 import test from 'node:test'
@@ -31,27 +29,8 @@ const decl = (body, property) =>
     .trim()
 // ---- 3. the namespaces ----
 
-// THE GAP AND THE STRETCH. ADR-0113 moved the margin onto .card--event (the
-// stamped event card's room: 34px above for the tab, 4px below for the shadow;
-// event-card-frame.test.js pins it) and dropped the wrap, because the stamped
-// card is not a .notice, which wrapped. What the namespaces keep: the bar's
-// tighter gap, and the handoff card's stretched column, which would otherwise
-// shrink the full-width table to its content.
-test('N6: .change--event keeps its gap and .pitcherhandoff its stretch; neither sets a margin', () => {
-  const sheet = css('12-sealbox.css')
-  // Slice 2 (ADR-0113): the design's gap between the photo, the sentence and the logo is 12px.
-  assert.match(sheet, /\.change--event \{\s*gap: var\(--space-3\);\s*\}/, 'the bar has the design\'s gap')
-  assert.equal(ruleBody(sheet, '.change--event').includes('margin'), false, 'the margin is .card--event\'s')
-  const handoff = ruleBody(sheet, '.pitcherhandoff')
-  assert.equal(decl(handoff, 'align-items'), 'stretch')
-  assert.equal(decl(handoff, 'margin'), undefined, 'the margin is .card--event\'s')
-})
-
-// The handoff card's gap: the Stack's "snug" step is the only gap now (the
-// Notice's own gap, which equalled it, no longer applies).
-test('N6: the handoff card keeps the 8px gap of Stack\'s "snug" step', () => {
+test("N6: Stack's \"snug\" step is 8px", () => {
   assert.equal(decl(ruleBody(css('system/stack.css'), '.stack--snug'), '--stack-gap'), 'var(--space-2)')
-  assert.equal(decl(ruleBody(css('12-sealbox.css'), '.pitcherhandoff'), 'gap'), undefined)
 })
 
 // ---- 4. the old frame left the actor cards in N7 ----

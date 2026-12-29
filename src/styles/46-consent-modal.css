@@ -120,7 +120,6 @@
 .animlab__frame .loader__plate,
 .animlab__frame .skel__ballFrames,
 .animlab__frame .delay,
-.animlab__frame .delayrain__drop,
 .animlab__frame .postponed,
 .animlab__frame .postponed__stamp,
 .animlab__frame .wcall__count-old,
@@ -142,7 +141,6 @@
 .animlab__frame .pbp__replaced > .struckline.is-drawing::after,
 .animlab__frame .defdiamond__name--out > .struckline.is-drawing::after,
 .animlab__frame .animlab-boxlines__sheet,
-.animlab__frame .entering__name--out > .struckline.is-drawing::after,
 /* The menu rail's rise (styles/motion/menurail.css), no delay of its own. */
 .animlab__frame .menurail__body--a,
 .animlab__frame .menurail__body--b,
@@ -190,18 +188,6 @@
 .animlab__frame .lineup__row {
   animation-play-state: paused;
   animation-delay: calc(var(--row-i, 0) * 30ms + var(--animlab-delay, 0s));
-}
-.animlab__frame .pbp__atbat--writing .pbp__leg {
-  animation-play-state: paused;
-  animation-delay: calc(280ms + var(--leg-i, 0) * 60ms + var(--animlab-delay, 0s));
-}
-.animlab__frame .pbp__atbat--writing .pbp__code {
-  animation-play-state: paused;
-  animation-delay: calc(480ms + var(--animlab-delay, 0s));
-}
-.animlab__frame .pbp__atbat--writing .pbp__outcircle {
-  animation-play-state: paused;
-  animation-delay: calc(560ms + var(--animlab-delay, 0s));
 }
 
 /* ==== TEAM HUB: SHELL + TAB BAR ==== */
@@ -259,24 +245,6 @@
   border-color: var(--accent-primary);
   color: var(--text-on-ink);
   box-shadow: none;
-}
-
-/* The Overview's preview door — the link that ends each preview card and
-   carries on to the tab holding the whole thing. Wraps a .door--inline (the
-   same shared "See all ›" primitive TeamLeaders' own header action and
-   the "Org leaders ›" door use), NOT a second card: the tab bar and the
-   Org index tile stay the only new chrome the IA rebuild introduces.
-   Right-aligned; a Card carries no bottom margin of its own, so the
-   door's own top margin is what keeps it from reading as glued to the
-   card/table above. */
-.thub__door {
-  display: flex;
-  flex-wrap: wrap;
-  /* Two doors on one line (the lineup page's preview card and blank sheet)
-     sit apart; a lone door is unaffected. */
-  gap: var(--space-1) var(--space-4);
-  justify-content: flex-end;
-  margin: var(--space-2) 0 var(--space-4);
 }
 
 @media (prefers-reduced-motion: reduce) {

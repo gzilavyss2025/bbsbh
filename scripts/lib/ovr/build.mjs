@@ -115,12 +115,15 @@ export function buildRatings({ bat, pit, fld, pa, birthYear, season, minors = {}
   return { bat: rateGroup(bat, rateHitter, true, 'hitting'), pit: rateGroup(pit, ratePitcher, false, 'pitching'), ...tally }
 }
 
+// The season prospect-trend.json describes. A file written before it carried `season` has only the date.
+export const trendSeason = (trend) => trend.season ?? Number(trend.dataThrough.slice(0, 4))
+
 // Reads the committed files and shapes them for buildRatings. The current season is
 // savant-percentiles.json and war.json; the prior ones are savant-history/ and
 // war-history/. war.json has no plate appearances, so the current season's PA is the
 // sum of `paEnd` in the nightly hitter-grid shard (one pitch that ends a plate
 // appearance each). `buildDir` holds the inputs the app never fetches
-// (savant-history/, milb-seasons/). No network call.
+// (savant-history/, milb-seasons/, birth-years.json). No network call.
 export function loadInputs(dataDir, buildDir) {
   const read = (path, root = dataDir) => JSON.parse(readFileSync(join(root, path), 'utf8'))
   const shards = (dir, root = dataDir) => readdirSync(join(root, dir)).filter((f) => /^\d\d\.json$/.test(f)).map((f) => read(`${dir}/${f}`, root))
@@ -150,9 +153,8 @@ export function loadInputs(dataDir, buildDir) {
     const paEnd = (o) => (o.paEnd ? o.paEnd.reduce((t, v) => t + v, 0) : Object.values(o).reduce((t, v) => t + paEnd(v), 0))
     for (const [id, e] of Object.entries(s.bat ?? {})) (pa[id] ??= {})[season] = paEnd(e.mlb ?? {})
   }
-  // Birth years: the on-this-day files list every player with a Retrosheet birth date.
-  const birthYear = {}
-  for (const f of readdirSync(join(dataDir, 'on-this-day'))) for (const e of read(`on-this-day/${f}`).born ?? []) birthYear[e.personId] = e.year
+  // Birth years from Retrosheet, players born from 1970 on (gen-bio-history.mjs).
+  const birthYear = read('birth-years.json', buildDir).born
   // Minor-league rows: the finished seasons from milb-seasons/ (packed), and this season
   // from prospect-trend.json (a primary-level percentile; sampleSize is PA or outs).
   const minors = {}
@@ -160,7 +162,7 @@ export function loadInputs(dataDir, buildDir) {
     for (const [id, rows] of Object.entries(s.players)) minors[id] = rows.map(unpackRow)
   }
   const trend = read('prospect-trend.json')
-  if (!trend.dataThrough.startsWith(season)) throw new Error(`prospect-trend.json runs through ${trend.dataThrough}, savant-percentiles is ${season}`)
+  if (trendSeason(trend) !== Number(season)) throw new Error(`prospect-trend.json is ${trendSeason(trend)}, savant-percentiles is ${season}`)
   for (const p of trend.players) {
     if (p.percentile == null) continue
     ;(minors[p.playerId] ??= []).push({ season, sport: p.sportId, group: p.group, n: p.sampleSize, pct: p.percentile })

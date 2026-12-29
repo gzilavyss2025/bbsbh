@@ -157,35 +157,6 @@
    above the seal (see api/select.js's selectPrePitchChanges). Kept visually
    distinct from the sealed content below it: a plain rule and caption, no
    seal texture, since it isn't gated by the tap. */
-/* UpNextBatters: who's due up to face the entering pitcher, before any of the
-   half is revealed — the stamped due-up card (focus/dueup-next.css). This rule
-   is only its place in `.half`: the horizontal margin keeps the card off .half's
-   own border (which carries no padding), and the top margin leaves room for the
-   name tab that hangs above a stamped card. */
-.upnext {
-  margin: var(--space-6) 14px var(--space-1);
-}
-
-.prepitch {
-  margin-bottom: 12px;
-  padding-bottom: var(--space-3);
-  border-bottom: var(--bw-hair) solid var(--border-rule);
-}
-
-.prepitch__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1h);
-}
-
-.prepitch__item {
-  padding: var(--space-1) var(--space-2);
-  font-size: var(--fs-small);
-  color: var(--text-body);
-}
 
 /* A pitcher entering the game, filling row 2's stat-box slot before the
    current half is revealed (StatBox renders nothing there otherwise, to keep
@@ -234,107 +205,9 @@
   padding: calc(var(--space-6) + var(--space-1)) var(--space-4) var(--space-4);
 }
 
-/* The two pitching-handoff cards (PitcherHandoffCard.jsx) — a departing
-   pitcher's line frozen at the moment he's pulled, and, once his inherited
-   runners resolve, his settled line. The outer frame is the stamped event card
-   (eventCardClass, ADR-0113), stacked into a column by Stack
-   (PitcherHandoffCard.jsx): the .change header row (reused as-is, nested
-   rather than applied to the outer element, since a flex row can't also hold
-   a full-width table below it) over the Arms tab's own .pitchers__grid table
-   (20-charts.css). The header row clears the name tab like any .change card;
-   the table runs to the card's edge. The namespace keeps a column that
-   stretches. */
-.pitcherhandoff {
-  align-items: stretch;
-}
-.pitcherhandoff > .change {
-  padding: calc(var(--space-6) + var(--space-1)) var(--space-4) 0;
-}
-/* .pitchers__grid's table-layout:fixed splits its 10 columns evenly, sized
-   for the Arms tab's FULL page width — nested in this narrower card on a
-   phone, that same split left too little room per numeric column (confirmed
-   against a real game: "0.1" IP butted straight against "11" P with no
-   visible gap, reading as "0.111"). Table's wrap scrolls horizontally instead
-   of letting the columns compress below a legible width; the min-width is what
-   actually forces that — without it, `width: 100%` just shrinks to fit and
-   there is nothing to scroll. */
-.pitcherhandoff .pitchers__grid {
-  margin: 0;
-  min-width: 460px;
-}
-/* The chip under a handoff card's badges ("Incomplete stat line — 2 on base" / "Final line"):
-   an inked outline in the count tag's face (ADR-0113, slice 2). */
-.pitcherhandoff__chip {
-  align-self: flex-start;
-  padding: var(--space-1) var(--space-2);
-  border: var(--bw-heavy) solid var(--border-stamped);
-  color: var(--text-heading);
-  font-family: var(--font-display-tag);
-  font-size: var(--fs-label);
-  font-weight: var(--w-semibold);
-  line-height: var(--lh-solid);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-/* The Table's own wrap scrolls the ten columns sideways; the pitcher column is pinned (Table
-   sticky). The pinned cell is opaque, so it takes the strip's ground. */
-.pitcherhandoff__strip {
-  --table-pin: var(--surface-card);
-  background: var(--surface-card);
-  border-top: var(--bw-heavy) solid var(--border-stamped);
-}
-
-/* Notification-card family, tier 2/3: mound visits, ejections, delays and the
-   baserunning/misc events. The frame is the stamped event card (eventCardClass,
-   ADR-0113); the tab names the event and the club is a logo at the row's right end
-   (slice 2). The mound visit (--mv) has a one-line tab and no photo, so its body
-   starts 24px down, not 28px. Two classes, to out-rank .change.card--event above. */
-.change--event {
-  gap: var(--space-3);
-}
-.change--mv.card--event {
-  padding-top: var(--space-6);
-}
 .change__logo {
   flex: none;
   object-fit: contain;
-}
-/* The mound visit's body: the club's name, then five square pips, then the logo. A pip is
-   18px with a 2px ink edge; used = ink, open = the card's own yellow. */
-.change__club {
-  flex: 1 1 auto;
-  min-width: 0;
-  color: var(--text-heading);
-  font-family: var(--font-display);
-  font-size: var(--fs-title-lg);
-  font-weight: var(--w-bold);
-  line-height: var(--lh-solid);
-  letter-spacing: var(--ls-caps);
-  text-transform: uppercase;
-}
-.change__pips {
-  display: flex;
-  gap: var(--space-2);
-}
-.change__pip {
-  box-sizing: border-box;
-  width: 18px; /* raw-value-exempt: the design's pip */
-  height: 18px; /* raw-value-exempt: the design's pip */
-  border: var(--bw-heavy) solid var(--border-stamped);
-  background: var(--surface-stamped-event);
-}
-.change__pip--used {
-  background: var(--border-stamped);
-}
-/* An event card's one sentence — mono, natural case (the #root exemption in
-   13-play-by-play.css), since it is a full sentence straight from the feed. */
-.change__eventtext {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  line-height: var(--lh-event);
-  color: var(--text-body);
-  min-width: 0;
-  flex: 1 1 auto;
 }
 
 /* The entering pitcher's headshot (see PitcherPhoto in StatBox.jsx) — sized
@@ -464,13 +337,6 @@
   color: var(--text-on-ink-cream);
 }
 
-/* Who the entering runner replaced and where: "For Andrew Vaughn at 1st base", First Last. */
-.change__forline {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  color: var(--text-muted);
-}
-
 /* Phone-only. `.inning` goes display:contents so `.half` (its one child now —
    the old row2/entering-reference siblings that used to share this ordering
    scheme are gone with the unfocused page) becomes a direct item of this flex
@@ -500,15 +366,6 @@
    margin, so the inset stays here. */
 .entering {
   margin: 12px 14px 0;
-}
-
-/* A batter who's been replaced: struck through in pencil, same as the defense
-   diamond's --out name. The strike is a drawn bar now rather than
-   `text-decoration` — see styles/motion/strike.css, which took the `.plink`
-   half of this rule with it by covering the wrapper instead. His number and
-   position are struck too, in plain text-decoration. */
-.entering__name--out {
-  color: var(--text-caption);
 }
 
 /* The fielding team's live alignment for the half, below the feed — the lineup
@@ -584,16 +441,6 @@
 .bs__defensecard .defdiamond {
   border-top: none;
   border-radius: 0;
-}
-/* Focus mode's Field tab: zeroing the OUTER .halfdefense like the box score
-   does would leave this card with no frame (unlike its sibling .entering),
-   so this uses .half .defdiamond's other remedy instead — drop the diamond's
-   own border/shadow so its edges stop double-drawing on top of
-   .halfdefense's own (the Card's `overflow: hidden` already joins the seam). */
-.refpanel__body .defdiamond {
-  border: none;
-  box-shadow: none;
-  background: none;
 }
 
 .stat {

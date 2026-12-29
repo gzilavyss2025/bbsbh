@@ -16,6 +16,7 @@ import {
   snapshotRow,
   movementSince,
   historyRow,
+  lastChangeDate,
 } from '../scripts/lib/prospectPercentile.mjs'
 import { combineToPool } from '../src/api/statsLevels.js'
 import { tenureFact } from '../src/api/prospects/levelTenure.js'
@@ -267,4 +268,14 @@ test('movementSince is null with no prior row or an unranked side', () => {
   assert.equal(movementSince({ percentile: 38, atLevel: true }, undefined), null)
   assert.equal(movementSince({ percentile: null, atLevel: true }, { date: 'd', payload: { percentile: 4, atLevel: true } }), null)
   assert.equal(movementSince({ percentile: 4, atLevel: true }, { date: 'd', payload: { percentile: null, atLevel: true } }), null)
+})
+
+// The file's dataThrough. The run's own date here rewrote a 1 MB file every winter night.
+test('lastChangeDate is the newest stored snapshot, not the day of the run', () => {
+  const players = [
+    { history: [{ date: '2026-09-01' }, { date: '2026-12-16' }] },
+    { history: [{ date: '2026-11-03' }] },
+  ]
+  assert.equal(lastChangeDate(players), '2026-12-16')
+  assert.equal(lastChangeDate([]), null)
 })

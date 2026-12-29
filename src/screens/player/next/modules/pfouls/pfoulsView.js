@@ -5,7 +5,7 @@ import { baseline, diffPts, pct, place, plural, signed } from '../../parts/fouls
 // The pitcher's Foul balls card, pure (#2016): the batter card's 12-count grid from his side, and
 // three season baselines (foul rate, per whiff, fouled off) against the league with his rank.
 // `line` is pitcherFoulLine in one scope; `league` is leagueFoulRates in that scope; `pool` is
-// foulLeaders(...).pitchers.byFoulPct (200+ pitches), null in the postseason or when the whole
+// foulLeaders(...).pitchers.byFoulPct (200+ pitches), null in the postseason or when the league
 // file failed. A pitcher row has no `pa`: his batters are the 0-0 reach (#1993).
 const ENDS = [['so', 'Strikeout'], ['out', 'Out in play'], ['walk', 'Walk'], ['hit', 'Hit']]
 const THIN = 30

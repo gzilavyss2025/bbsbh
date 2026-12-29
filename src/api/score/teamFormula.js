@@ -23,8 +23,7 @@ const SEASON_TANH_SCALE = 2
 // team's average opponent's actual season winning percentage and .500 into a
 // small wins-equivalent credit or debit, scaled to games played so a half
 // season can't earn a full season's credit. `SOS_WINS_PER_POINT` is a
-// calibrated product coefficient, not an empirical truth (same caveat as
-// SEASON_GRADE_ACHIEVEMENT_WEIGHT in score/seasonGrade.js): real MLB
+// calibrated product coefficient, not an empirical truth: real MLB
 // schedules rarely deviate more than 2-3 points from a .500 average
 // opponent, so the cap mostly guards against small-sample extremes early in
 // a season rather than binding on a full one.

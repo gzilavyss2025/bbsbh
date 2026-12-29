@@ -1,19 +1,13 @@
 import { test as base, expect } from '@playwright/test'
 
-// Shared test fixture. Every `page.goto()` automatically carries `?nointro` —
-// the query flag that suppresses the first-visit welcome modal (see
-// GameSelect.jsx `welcomeSuppressed`). On a fresh/cleared localStorage that
-// modal pops on the slate (`/`, `/{MMDDYYYY}`), covers the screen, and steals
-// focus, so a test that lands there without the flag flakes on an overlay it
-// never asked for. Appending it everywhere is harmless: query strings don't
-// affect routing (route.js parses the pathname only), so game/team/umpire/etc.
-// routes are unchanged.
+// Shared test fixture. Every `page.goto()` carries `?nointro`, the flag that once hid
+// the first-visit welcome modal. The modal is gone and nothing reads the flag; it stays
+// because specs pin URLs that carry it, and a query string never affects routing.
 //
 // ALWAYS import `test`/`expect` from this file, never from '@playwright/test'
-// directly, so no spec can forget the flag. `page.reload()` re-requests the
-// same `?nointro` URL, so it's covered too.
+// directly, so no spec can skip the wait below.
 //
-// The wrapper also waits for the route to be DRAWN before handing the page
+// The wrapper waits for the route to be DRAWN before handing the page
 // back — see `routeRendered` below. That is here, and not in each spec, for
 // the same reason the flag is: a spec that forgets it does not fail loudly,
 // it fails mysteriously, somewhere else, on a machine that is not yours.

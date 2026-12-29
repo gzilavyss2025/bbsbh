@@ -21,8 +21,8 @@
      --inline  the "See all ›" text link, set in the condensed caps voice, no
                box at all. Its chevron is written by ui/control/Door.jsx rather than
                passed, so a door and its arrow can never disagree. It does not
-               align itself: the host does that (.thub__door right-aligns a
-               preview card's door, .topbar__action seats one in a page head).
+               align itself: the host does that (.topbar__action seats one in a
+               page head).
 
      --block   the full-width row that closes a list — "Show 12 more" at the
                foot of the teammates table, the pager under a wire. Inset

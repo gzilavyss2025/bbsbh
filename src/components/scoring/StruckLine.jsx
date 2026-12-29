@@ -4,8 +4,7 @@ import { useBecameTrue } from '../../hooks/motion/useBecameTrue.js'
 // the reader is on the page, the pencil line being DRAWN rather than simply
 // being there on the next render.
 //
-// ONE COMPONENT FOR FOUR SURFACES. The play-by-play card (.pbp__replaced), the
-// lineup card (.entering__name--out), the defense diamond
+// ONE COMPONENT FOR EVERY SURFACE. The play-by-play card (.pbp__replaced), the defense diamond
 // (.defdiamond__name--out) and the scorecard sheet's own footer diamond all
 // mark a replaced player the same way and now draw it the same way. Each keeps
 // its own class — the settled appearance still belongs to that surface's
@@ -25,12 +24,8 @@ import { useBecameTrue } from '../../hooks/motion/useBecameTrue.js'
 //
 // THE BAR HANGS OFF AN INNER SPAN, NOT THE WRAPPER, AND THAT IS THE WHOLE
 // REASON THIS RENDERS TWO ELEMENTS. `text-decoration` hugged the GLYPHS; an
-// absolutely-positioned bar fills its containing block, and at two of the four
-// sites that block is much wider than the name inside it. `.abhero__name` and
-// `.abhero__pr` are items of a COLUMN flex container (`.abhero__who`), so they
-// stretch to its full cross size — 262px of box behind 87px of "Jake Bauers",
-// which drew the pencil line 175px out into the empty half of the card.
-// `.defdiamond__name` carries `min-width: 58px` and centres its text, because
+// absolutely-positioned bar fills its containing block, and that block can be
+// much wider than the name inside it. `.defdiamond__name` carries `min-width: 58px` and centres its text, because
 // that width is the scorebook writing line the `border-bottom` prints; a
 // six-letter surname left the bar hanging off both ends.
 //
