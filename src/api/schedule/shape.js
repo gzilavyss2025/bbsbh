@@ -62,8 +62,9 @@ const FLAG = {
 
 // Walks `rows` once, calling `onSegment(indices)` wherever `keyOf` changes.
 // A null key drops a row out of the segmentation without ending the run around
-// it — the neutral-site rule, argued in the generator's lib.
-function eachRun(rows, keyOf, onSegment) {
+// it, which is the whole of the neutral-site rule in tagTrips
+// (scripts/lib/schedule-shape.mjs, which imports this).
+export function eachRun(rows, keyOf, onSegment) {
   const live = rows.map((_, i) => i).filter((i) => keyOf(rows[i]) != null)
   let start = 0
   for (let p = 1; p <= live.length; p++) {

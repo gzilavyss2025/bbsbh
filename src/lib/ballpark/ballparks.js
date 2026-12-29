@@ -12,15 +12,7 @@
 // MLB parks are covered; extend PARK_CF_BEARING_BY_NAME with a verified
 // home-plate→center-field bearing (degrees clockwise from true north) to add one.
 
-// Normalize a venue name to a stable lookup key: lowercase, strip accents and
-// any non-alphanumerics. So "Oriole Park at Camden Yards" → "orioleparkatcamdenyards".
-function normalizeVenue(name) {
-  return (name ?? '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '') // strip combining diacritical marks
-    .toLowerCase()
-    .replace(/[^a-z0-9]/g, '')
-}
+import { venueKey } from './ballparkArt.js'
 
 // Home-plate→center-field bearing (degrees, clockwise from true north = the
 // direction the batter faces, which is exactly "which way center field points").
@@ -31,7 +23,7 @@ function normalizeVenue(name) {
 // Baseball / shade guides). The wind classifier buckets at 45°, so these are
 // plenty precise; treat them as approximate to a compass point, not survey-grade.
 //
-// Keyed by normalized venue name (see normalizeVenue), which the live feed always
+// Keyed by normalized venue name (ballparkArt.js venueKey), which the live feed always
 // provides. Parks with more than one recent name carry a key for each. A fixed
 // dome (Tropicana Field) is intentionally absent: its roof never opens, so the
 // generator reports "Roof closed" and never prints a wind direction — no bearing
@@ -77,7 +69,7 @@ const PARK_CF_BEARING_BY_NAME = {
 // The park's CF bearing if we have a verified value, else null (→ compass
 // fallback). Accepts the raw venue name off the feed.
 export function parkCfBearing(venueName) {
-  const key = normalizeVenue(venueName)
+  const key = venueKey(venueName)
   return key in PARK_CF_BEARING_BY_NAME ? PARK_CF_BEARING_BY_NAME[key] : null
 }
 

@@ -88,7 +88,7 @@ export function bothSidesMlb(row, orgIds, affilToOrg) {
 
 // One batched /people pass covering two needs: the position fallback for
 // players whose position can't be parsed out of their own transaction
-// description (see tradeDeadline.js's extractPos), and which personIds have
+// description (see transactions/cutline.js's extractPosFromDescription), and which personIds have
 // ever appeared in an MLB game (`mlbDebutDate` — rides along on the same
 // response, no extra fetch). The debut flag decides the Headshot fallback
 // chain per player (silo-only for a confirmed MLB player vs. silo-then-milb
@@ -113,8 +113,8 @@ async function fetchPositionsAndDebuts(personIds) {
   return { positions, debutedIds, bio }
 }
 
-// The description-derived position abbreviation (extractPos in
-// tradeDeadline.js) is "RHP"/"LHP" for a pitcher, while the /people fallback
+// The description-derived position abbreviation (extractPosFromDescription in
+// transactions/cutline.js) is "RHP"/"LHP" for a pitcher, while the /people fallback
 // is the plain primaryPosition code "P" — covers both so the MLB-vs-MiLB stat
 // lookup below fetches the right stat group.
 const PITCHER_POS_RE = /^(RHP|LHP|P)$/i
