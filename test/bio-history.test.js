@@ -8,10 +8,9 @@ import { fileURLToPath } from 'node:url'
 import { buildBioShards } from '../scripts/lib/open-data/bio-shards.mjs'
 import { CHADWICK_JOIN, GEONAMES_CREDIT, RETROSHEET_CREDIT } from '../scripts/lib/open-data/credits.mjs'
 import { buildGazetteer } from '../scripts/lib/open-data/gazetteer.mjs'
-import { onThisDay } from '../src/api/history/onThisDay.js'
 import { birthplaceCell, bornNear, cellsNear, milesBetween } from '../src/api/history/birthplaces.js'
 
-// "On this day" and the birthplace index (ADR-0100, ADR-0106): Retrosheet's
+// Birth years and the birthplace index (ADR-0100, ADR-0106): Retrosheet's
 // biofile0.csv, joined to MLBAM ids through the Chadwick register, birth cities
 // placed on the map with GeoNames.
 
@@ -68,28 +67,17 @@ const geo = {
 }
 const locate = buildGazetteer(geo)
 const build = () => buildBioShards({ bio, retroToMlbam, locate })
-const day = (out, mmdd) => Object.fromEntries(out.onThisDay)[mmdd]
 // The people born at one map point.
 const at = (out, lat, lon) => Object.fromEntries(out.birthplaces)[birthplaceCell(lat, lon)]?.places.find((p) => p.lat === lat && p.lon === lon)?.people
 
-test('a man born on a day is filed under that month and day, with his birth year', () => {
-  assert.deepEqual(day(build(), '02-05').born, [{ personId: 100, name: 'Hank Aaron', year: 1934 }])
+test('birth years are kept by MLBAM id for a man born from 1970 on', () => {
+  // Pujols, Toronto and Nowhere (no map point, but a birth year). Aaron and Mays are too old.
+  assert.deepEqual(build().birthYears.born, { 104: 1980, 107: 1975, 108: 1970 })
 })
 
-test('a debut is filed under its own day, with the debut year, in year order', () => {
-  const debuted = day(build(), '04-13').debuted
-  assert.deepEqual(debuted.map((e) => [e.name, e.year]), [
-    ['Hank Aaron', 1954],
-    ['Nora Cityless', 1970],
-    ['Sam Stateless', 1980],
-    ['Tom Toronto', 1998],
-  ])
-})
-
-test('a player with no birthdate keeps his debut and is not in any born list', () => {
+test('a player with no birthdate has no birth year and is counted', () => {
   const out = build()
-  assert.equal(day(out, '07-09').debuted[0].name, 'Satchel Paige')
-  assert.equal(out.onThisDay.some(([, d]) => d.born.some((e) => e.name === 'Satchel Paige')), false)
+  assert.equal(102 in out.birthYears.born, false)
   assert.equal(out.report.noBirthdate, 1)
 })
 
@@ -117,15 +105,14 @@ test('a case difference in the file still lands at one point', () => {
   assert.deepEqual(at(build(), 30.69, -88.04).map((e) => e.name), ['Mo Mobile', 'Hank Aaron', 'Satchel Paige'])
 })
 
-test('a date with no month or day is no date: the debut or birthday is left out and counted', () => {
+test('a date with no month or day is no date: the birth year is left out and counted', () => {
   const odd = [
-    row('aaroh101', 'Hank', 'Aaron', '19340200', 'Mobile', 'Alabama', 'USA', '19540000'),
-    row('mayswi01', 'Willie', 'Mays', '19310231', 'Westfield', 'Alabama', 'USA', '19510431'),
+    row('aaroh101', 'Hank', 'Aaron', '19740200', 'Mobile', 'Alabama', 'USA', '19540000'),
+    row('mayswi01', 'Willie', 'Mays', '19710231', 'Westfield', 'Alabama', 'USA', '19510431'),
   ]
   const out = buildBioShards({ bio: odd, retroToMlbam, locate })
-  assert.deepEqual(out.onThisDay, [])
+  assert.deepEqual(out.birthYears.born, {})
   assert.equal(out.report.noBirthdate, 2)
-  assert.equal(out.report.noDebutDate, 2)
 })
 
 test('a map cell is two degrees square, named by its south-west corner', () => {
@@ -152,8 +139,6 @@ test('a missing city, or a US birth with no state, is out of the index and count
   assert.equal(JSON.stringify(out.birthplaces).includes('Cityless'), false)
   assert.equal(JSON.stringify(out.birthplaces).includes('Stateless'), false)
   assert.equal(out.report.noPlace, 2)
-  // Their birthdays still stand.
-  assert.equal(day(out, '01-01').born[0].name, 'Nora Cityless')
 })
 
 test('the birthplace shards are the map cells that hold a birth', () => {
@@ -162,12 +147,11 @@ test('the birthplace shards are the map cells that hold a birth', () => {
 
 test('a shard carries its credits and no clock; shards are sorted; input order is free', () => {
   const out = build()
-  for (const [, body] of out.onThisDay) assert.deepEqual(body.credit, [RETROSHEET_CREDIT, CHADWICK_JOIN])
+  assert.deepEqual(out.birthYears.credit, [RETROSHEET_CREDIT, CHADWICK_JOIN])
   for (const [, body] of out.birthplaces) assert.deepEqual(body.credit, [RETROSHEET_CREDIT, CHADWICK_JOIN, GEONAMES_CREDIT])
-  for (const [, body] of [...out.onThisDay, ...out.birthplaces]) assert.equal('generatedAt' in body, false)
-  assert.deepEqual(out.onThisDay.map(([k]) => k), ['01-01', '01-16', '02-05', '02-13', '04-03', '04-04', '04-13', '05-05', '05-06', '05-25', '07-07', '07-09', '12-31'])
+  for (const body of [out.birthYears, ...out.birthplaces.map(([, b]) => b)]) assert.equal('generatedAt' in body, false)
   const rev = buildBioShards({ bio: [...bio].reverse(), retroToMlbam, locate })
-  assert.equal(JSON.stringify(rev.onThisDay), JSON.stringify(out.onThisDay))
+  assert.equal(JSON.stringify(rev.birthYears), JSON.stringify(out.birthYears))
   assert.equal(JSON.stringify(rev.birthplaces), JSON.stringify(out.birthplaces))
 })
 
@@ -188,14 +172,14 @@ test('the generator writes both datasets, prints the report, and writes the same
   await writeFile(join(inDir, 'countryInfo.txt'), geo.countries)
   const geoFiles = ['cities500.txt', 'admin1CodesASCII.txt', 'countryInfo.txt'].map((n) => join(inDir, n))
   const run = async () => {
-    const otd = await mkdtemp(join(tmpdir(), 'otd-out-'))
+    const years = await mkdtemp(join(tmpdir(), 'years-out-'))
     const bp = await mkdtemp(join(tmpdir(), 'bp-out-'))
     const printed = execFileSync(
       'node',
-      [join(root, 'scripts', 'gen-bio-history.mjs'), join(inDir, 'biofile0.csv'), join(inDir, 'people-0.csv'), ...geoFiles, '--out', otd, '--out-places', bp],
+      [join(root, 'scripts', 'gen-bio-history.mjs'), join(inDir, 'biofile0.csv'), join(inDir, 'people-0.csv'), ...geoFiles, '--out-years', join(years, 'birth-years.json'), '--out-places', bp],
       { encoding: 'utf8' },
     )
-    return { printed, otd, bp }
+    return { printed, years, bp }
   }
   const a = await run()
   const b = await run()
@@ -203,7 +187,7 @@ test('the generator writes both datasets, prints the report, and writes the same
   assert.match(a.printed, /no MLBAM id: 1/)
   assert.match(a.printed, /not on the map: 1\b/)
   assert.match(a.printed, /not on the map, most players: Nowhereville, Alabama \(1\)/)
-  for (const key of ['otd', 'bp']) {
+  for (const key of ['years', 'bp']) {
     const names = await readdir(a[key])
     assert.deepEqual(names, await readdir(b[key]))
     assert.ok(names.length > 0)
@@ -226,15 +210,6 @@ const withFetch = async (shards, fn) => {
     globalThis.fetch = realFetch
   }
 }
-
-test('onThisDay(month, day) reads the file for that day and returns { born, debuted }; an empty day is empty', async () => {
-  const shard = { credit: [], born: [{ personId: 100, name: 'Hank Aaron', year: 1934 }], debuted: [] }
-  await withFetch({ '/data/on-this-day/02-05.json': shard }, async (urls) => {
-    assert.deepEqual(await onThisDay(2, 5), { born: shard.born, debuted: [] })
-    assert.deepEqual(await onThisDay(3, 1), { born: [], debuted: [] }) // 404
-    assert.deepEqual(urls, ['/data/on-this-day/02-05.json', '/data/on-this-day/03-01.json'])
-  })
-})
 
 // Nationals Park, from the feed's venue.location.defaultCoordinates.
 const NATIONALS_PARK = { lat: 38.872861, lon: -77.007501 }

@@ -3,7 +3,7 @@
 // player"; #1720). Inputs are files already in the repo, so there is NO network call:
 // savant-percentiles.json and war.json (the current season, nightly), savant-history/
 // and war-history/ (2023-2025), hitter-grid/ (the current season's plate appearances),
-// on-this-day/ (birth years for the age shift). The math is in lib/ovr/build.mjs.
+// birth-years.json (for the age shift). The math is in lib/ovr/build.mjs.
 //
 // HAND-RUN, NOT a cron: rerun by hand after the nightly files move on, and when the
 // prior-season stores are rebuilt each autumn. Sharded on `personId % 100`, both
