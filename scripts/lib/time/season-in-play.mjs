@@ -24,6 +24,7 @@
 // The pure half is seasonInPlay(); fetchSeasonInPlay() adds the one statsapi
 // read. A generator that takes --season keeps it: the helper is only its
 // default.
+import { readJsonOr } from '../io.js'
 import { getJson } from '../statsapi.mjs'
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/
@@ -42,6 +43,14 @@ export function seasonInPlay(todayIso, row) {
   const start = Number(row?.seasonId) === year ? row?.regularSeasonStartDate : null
   if (typeof start === 'string' && ISO.test(start)) return todayIso < start ? year - 1 : year
   return todayIso.slice(5) < FALLBACK_TURN ? year - 1 : year
+}
+
+// Whether the file at `path` already holds a later season than `season`. A failed row read
+// between Opening Day and April 1 answers last season, whose board is complete, so an empty
+// check does not stop it: a generator on that answer must keep the newer file. It leaves the
+// stamp alone, so the data-freshness check reports the night.
+export async function fileIsNewer(path, season) {
+  return (await readJsonOr(path, {})).season > season
 }
 
 // THE SEASON THAT IS OVER — issue #2778, ADR-0074's rule for scripts.

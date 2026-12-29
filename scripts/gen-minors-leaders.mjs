@@ -32,13 +32,17 @@ import { mapConcurrent } from './lib/concurrency.mjs'
 import { levelSpan, seasonWindows } from './lib/level-path.mjs'
 import { getJson } from './lib/statsapi.mjs'
 import { writeJsonAtomic } from './lib/io.js'
-import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
+import { fetchSeasonInPlay, fileIsNewer } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'minors-leaders.json')
 const teamsFile = join(here, '..', 'public', 'data', 'teams.json')
 // Not the calendar year (#1465), and Triple-A's Opening Day, not MLB's: it is the first level to play.
 const season = await fetchSeasonInPlay(new Date(), { sportId: 11 })
+if (await fileIsNewer(out, season)) {
+  console.log(`skipped ${out} — it holds a later season than ${season}`)
+  process.exit(0)
+}
 
 // Same "leader shows its MLB parent affiliate's mark, not its own farm club's"
 // resolution TeamLeaders.jsx's live scopes get from api/statsLevels.js's
