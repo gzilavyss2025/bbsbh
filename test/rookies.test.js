@@ -1,5 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import {
   fetchRookieRecord,
   fetchRookiesData,
@@ -165,17 +166,25 @@ test('rookiesForGameSeason compares to the status file\'s own season stamp, not 
   assert.equal(rookiesForGameSeason(stamped, '1927', 2027), null)
 })
 
-// --- status.json holds only players who can still be on a roster ----------------
+// --- status.json holds everyone a game the app can open may list ----------------
 // It carried every debut on record, and a game page downloads all of it for two pills.
 test('rookieStatusOf drops debuts before the cutoff and keeps the open/closed flag for the rest', async () => {
   const { rookieStatusOf } = await import('../scripts/lib/rookie-shards.mjs')
   assert.deepEqual(
     rookieStatusOf({
-      1: { debutDate: '1999-09-30', rookieUntil: null },
-      2: { debutDate: '2000-04-03', rookieUntil: '2000-07-01' },
+      1: { debutDate: '1974-09-30', rookieUntil: null },
+      2: { debutDate: '1999-09-03', rookieUntil: '2000-07-01' },
       3: { debutDate: '2026-04-05', rookieUntil: null },
       4: { rookieUntil: null },
     }),
     { 2: 0, 3: 1, 4: 1 },
   )
+})
+
+// A MiLB game of any season reads the status file as it is (useGameData.js gates only MLB
+// games by season), and MiLB games are on file from 2004. Each of these had debuted long before.
+test('the committed status file still answers for the oldest minor-league games', () => {
+  const status = JSON.parse(readFileSync(new URL('../public/data/rookies/status.json', import.meta.url), 'utf8'))
+  assert.equal(hasDebuted(status, 235194), true, 'Gookie Dawkins, debut 1999, in gamePk 267798 (2010 AAA)')
+  assert.equal(hasDebuted(status, 123619), true, 'Fernando Valenzuela, debut 1980, in 2006 winter ball')
 })

@@ -173,7 +173,7 @@ for each generator; the reader modules:
   generator's MASTER record and is never fetched by the app. From it,
   `scripts/lib/rookie-shards.mjs` derives what is:
   `public/data/rookies/status.json` — the compact whole-league answer the pills
-  need (`{personId: 1 | 0}`, open or closed, for debuts since 2000, ~70 KB) — and
+  need (`{personId: 1 | 0}`, open or closed, for debuts since 1975, ~113 KB) — and
   `public/data/rookies/records/{NN}.json`, the full records bucketed on
   `personId % 100` for the player page's one-player lookup (`rookieShardKey`).
   The status map cannot be id-sharded: a game asks about ~80 scattered

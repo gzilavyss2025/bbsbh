@@ -23,9 +23,10 @@ import { join } from 'node:path'
 import { writeJsonAtomic } from './io.js'
 import { rookieShardKey } from '../../src/api/prospects/rookies.js'
 
-// The pills ask only about this season's rosters. The earliest debut of anyone active at any
-// level in 2025 or 2026, winter ball included, is 2004 (checked 2026-12-29).
-const STATUS_SINCE = '2000'
+// A MiLB game of any season reads this file, and the Stats API has MiLB games from 2004. The
+// earliest debut of anyone listed at a minor or winter level from 2004 to 2026 is 1980-09-15
+// (Fernando Valenzuela, 2006 winter ball; every season checked 2026-12-29).
+const STATUS_SINCE = '1975'
 export const rookieStatusOf = (players) =>
   Object.fromEntries(
     Object.entries(players)

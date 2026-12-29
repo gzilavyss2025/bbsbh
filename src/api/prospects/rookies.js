@@ -17,7 +17,7 @@ import { staticJson, staticJsonBy } from '../staticJson.js'
 //   /data/rookies/records/{NN}.json   { players: {id: {debutDate, rookieUntil}} }
 //
 // `status.json` is the compact ANSWER the pills need — 1 = rookie window still
-// open, 0 = closed — and nothing else, for everyone who debuted since 2000 (70 KB).
+// open, 0 = closed — and nothing else, for everyone who debuted since 1975 (113 KB).
 // It is not cut to one club's ids, because both pills ask about arbitrary players: any
 // personId on either club's roster (showRookiePill) or on a MiLB roster
 // (hasDebuted). An id-keyed shard cannot serve that — a game's ~80 scattered
@@ -73,9 +73,9 @@ export function isActiveRookie(data, personId) {
 }
 
 // Any record at all — open or closed rookie window — means this personId has
-// appeared in an MLB game before. Over status.json that means a debut since 2000,
-// which is every player on a roster today (rookieStatusOf, scripts/lib/rookie-shards.mjs),
-// so this doubles as a "has this active player debuted" check. Used by DebutPill.
+// appeared in an MLB game before. Over status.json that means a debut since 1975,
+// which covers every player in a minor-league game on file (STATUS_SINCE,
+// scripts/lib/rookie-shards.mjs), so it is DebutPill's check for a game of any season.
 export function hasDebuted(data, personId) {
   return rookieStatus(data, personId) !== null
 }

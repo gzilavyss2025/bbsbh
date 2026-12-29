@@ -26,6 +26,9 @@ test('latestOdds keeps the newest date of the newest season, in the full file’
   assert.deepEqual(latest.seasons, {
     2026: { byTeamId: { 158: { '2026-09-27': snap('2026-09-27', 100) }, 112: { '2026-09-27': snap('2026-09-27', 0) } } },
   })
+  // From January the run asks for a season with no standings, and files it empty.
+  const january = { ...FULL, seasons: { ...FULL.seasons, 2027: { byTeamId: {} } } }
+  assert.deepEqual(latestOdds(january).seasons, latest.seasons)
   assert.deepEqual(latestOdds({ version: 1, generatedAt: null, seasons: {} }).seasons, {})
 })
 

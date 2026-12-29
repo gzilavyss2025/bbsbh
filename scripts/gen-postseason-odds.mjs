@@ -219,10 +219,11 @@ function buildStrength(standings, teamScores, season, cutoff) {
   return strength
 }
 
-// The newest date of the newest season, in the whole file's shape.
+// The newest date of the newest season with odds, in the whole file's shape. From January to
+// Opening Day the run files the new season empty, so the highest year is not always the one.
 export function latestOdds(data) {
-  const season = Object.keys(data.seasons).sort().at(-1)
-  if (!season) return data
+  const season = Object.keys(data.seasons).filter((y) => Object.keys(data.seasons[y].byTeamId).length).sort().at(-1)
+  if (!season) return { ...data, seasons: {} }
   const { byTeamId } = data.seasons[season]
   const date = Object.values(byTeamId).flatMap(Object.keys).sort().at(-1)
   const newest = Object.entries(byTeamId).filter(([, dates]) => dates[date]).map(([id, dates]) => [id, { [date]: dates[date] }])
