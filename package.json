@@ -37,7 +37,7 @@
     "gen:sitemap": "node scripts/gen-sitemap.mjs"
   },
   "dependencies": {
-    "@clerk/backend": "^3.40.0",
+    "@clerk/backend": "^3.41.0",
     "@clerk/clerk-react": "^5.61.9",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/big-shoulders-display": "^5.3.1",
@@ -57,18 +57,18 @@
     "@duckdb/node-api": "^2.0.0-r.1",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.66.1",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "d3-geo": "3.1.2",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "pdfjs-dist": "^6.5.438",
     "postcss": "^8.5.35",
     "sharp": "^0.35.6",
     "topojson-client": "3.1.0",
     "topojson-simplify": "3.0.3",
-    "vite": "^8.4.4",
+    "vite": "^8.4.6",
     "vite-plugin-pwa": "^2.0.0"
   },
   "overrides": {
