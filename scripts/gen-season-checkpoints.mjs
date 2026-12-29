@@ -26,7 +26,9 @@
 //
 // HAND-RUN, once a year after the regular season ends: a completed season's game logs
 // do not change, and the current season is not pooled. A season already on file is not
-// fetched again; `--refresh` refetches every season in the window.
+// fetched again; `--refresh` refetches every season in the window. The raw store is in
+// the bbsbh-state repo (ADR-0128): run `npm run state:pull` first, or this run refetches
+// all ten seasons, and `node scripts/repo/state.mjs push` after.
 //   node scripts/gen-season-checkpoints.mjs [--refresh] [--last=2026]
 // The pure half (the window, the tails) is lib/season-checkpoints/tails.mjs.
 //

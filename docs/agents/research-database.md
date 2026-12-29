@@ -412,6 +412,9 @@ question is until someone reads it, which is why reading it comes first.
   (#3119, ADR-0128). `npm run state:pull` fills them in from `bbsbh-state`. A PR does
   not carry edits there: `node scripts/repo/state.mjs push` does, and it needs
   `bbsbh-state` attached to the session with push access, so ask Gary first.
+  Six single panels are held the same way: `SCRATCH_FILES` in `scripts/repo/state.mjs`
+  names them (`prospect-value/`, `service-clock/`, `service-clock-pedigree/`, `contracts/`,
+  `contracts-extensions/`). The scripts and findings beside them are in git.
 - `test-state/research-db-catalog.test.js` (run by `npm run test:state` after `npm run state:pull`) keeps this document true: every registered
   path and every skip is named here, every view built has one catalog row, every
   view returns a row, and a rebuild leaves no stale view. It does not fail when a

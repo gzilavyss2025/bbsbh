@@ -1695,7 +1695,8 @@ Re-run only to fold in a new season.
   `node scripts/gen-eliminated.mjs --to=<season>`. App reads it via
   `src/api/eliminated/eliminated.js` (`/eliminated`).
 - `gen-season-checkpoints.mjs` → `public/data/season-checkpoints/tails.json` (shipped)
-  and `scripts/data/season-checkpoints/{season}.json` (raw, not shipped) — the player
+  and `scripts/data/season-checkpoints/{season}.json` (raw, not shipped; in `bbsbh-state`,
+  so run `npm run state:pull` first and `state.mjs push` after, ADR-0128) — the player
   page's hot and cold callouts (#1855). The raw store keeps each MLB player-season's
   cumulative regular-season line at every 10 games (hitters) or 10 innings (pitchers),
   plus his final line. The tails file keeps, for each checkpoint, the pool size and 101

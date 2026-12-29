@@ -25,9 +25,9 @@ tables is the reason this layer exists, so wire it in rather than adding
 another bespoke JSON merge. Uses `node:sqlite` (Node ≥22.5) rather than `better-sqlite3` — the workflows run generators with no
 `npm install` step, and a built-in avoids adding install latency.
 A `bySeason` group keeps every season, one frozen dump per old season (ADR-0086).
-**The dumps and `data/callouts-archive/` are not in this repo** (ADR-0128): they live in
-the private `bbsbh-state` repo, as do `.scratch/level-benchmarks/`, `team-success/` and
-`prospect-traits/` (#3119). Run `npm run state:pull` before a generator or test that reads them.
+**The dumps, `data/callouts-archive/` and `data/season-checkpoints/` are not in this repo**
+(ADR-0128): they live in the private `bbsbh-state` repo, as do `.scratch/level-benchmarks/`,
+`team-success/`, `prospect-traits/` (#3119) and six research panels (`state.mjs` lists them). Run `npm run state:pull` before a generator or test that reads them.
 
 ## Generator rules
 

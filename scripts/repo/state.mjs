@@ -1,6 +1,6 @@
 // Generator working state lives in a separate private repo (#2886):
-// gzilavyss2025/bbsbh-state holds scripts/data/*.sql and
-// scripts/data/callouts-archive/ at the same relative paths. The app never
+// gzilavyss2025/bbsbh-state holds scripts/data/*.sql, scripts/data/callouts-archive/
+// and scripts/data/season-checkpoints/ at the same relative paths. The app never
 // reads them. Keeping them out of this repo spares every clone ~215 MB.
 //
 //   node scripts/repo/state.mjs pull   clone or update .state/, then copy it into scripts/data/
@@ -9,12 +9,12 @@
 // `npm run state:pull` before running a generator by hand or `npm run test:state`.
 // The nightly checks .state/ out with GH_BOT_TOKEN, pulls, and pushes before it
 // commits here, so this repo never points at state the state repo doesn't have.
-// .gitignore lists the same two patterns as isState() below; keep them together.
+// .gitignore lists the same patterns as isState() below; keep them together.
 //
-// It also holds three research folders that were tracked at .scratch/ (#3119),
-// under scratch/ there. Pull fills in the files .scratch/<name>/ lacks and never
+// It also holds three research folders (#3119) and six research panels that were
+// tracked at .scratch/, under scratch/ there. Pull fills in the files .scratch/<name>/ lacks and never
 // deletes or overwrites local work; push sends local edits up. .gitignore lists
-// SCRATCH too; keep them together.
+// SCRATCH and SCRATCH_FILES too; keep them together.
 import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -24,11 +24,21 @@ const dataDir = join(root, 'scripts', 'data')
 const stateDir = join(root, '.state')
 const url = process.env.STATE_REPO_URL ?? 'https://github.com/gzilavyss2025/bbsbh-state'
 
-// A top-level dump, or anything in the call-out archive.
-const isState = (rel) => (!rel.includes('/') && rel.endsWith('.sql')) || rel.startsWith('callouts-archive/')
+// A top-level dump, or anything in the call-out archive or the raw season checkpoints.
+const isState = (rel) =>
+  (!rel.includes('/') && rel.endsWith('.sql')) || rel.startsWith('callouts-archive/') || rel.startsWith('season-checkpoints/')
 
 // The big .scratch research folders (#3119).
 const SCRATCH = ['level-benchmarks', 'team-success', 'prospect-traits']
+// Single large panels. The scripts, findings and notes beside them stay in this repo.
+const SCRATCH_FILES = [
+  'contracts/arbitration-warp-panel.json',
+  'contracts-extensions/extension-outcomes.json',
+  'prospect-value/panel.json',
+  'service-clock/debuts.json',
+  'service-clock/panel.json',
+  'service-clock-pedigree/panel.json',
+]
 const scratchDir = join(root, '.scratch')
 const stateScratchDir = join(stateDir, 'scratch')
 // A file over GitHub's 50 MB warning line stays local: the rebuildable caches
@@ -58,7 +68,10 @@ function mirror(from, to) {
   return want.size
 }
 
-const listScratch = (dir) => SCRATCH.flatMap((d) => list(join(dir, d), `${d}/`))
+const listScratch = (dir) => [
+  ...SCRATCH.flatMap((d) => list(join(dir, d), `${d}/`)),
+  ...SCRATCH_FILES.filter((f) => existsSync(join(dir, f))),
+]
 
 // Copy only what is missing locally: a session's unpushed research must survive a
 // second pull. A local copy that differs is kept and named.
@@ -79,13 +92,16 @@ function pullScratch() {
 }
 
 // Make scratch/ hold the local folders, less any file over MAX_BYTES. A checkout
-// without the folders (pull was never run) must not wipe them from the state repo.
+// without the folders (pull was never run) must not wipe them from the state repo, and
+// a panel in SCRATCH_FILES is never removed there: those are named one by one.
 function pushScratch() {
   const local = listScratch(scratchDir)
   if (local.length === 0) return
   const big = local.filter((rel) => statSync(join(scratchDir, rel)).size > MAX_BYTES)
   const want = new Set(local.filter((rel) => !big.includes(rel)))
-  for (const rel of listScratch(stateScratchDir)) if (!want.has(rel)) rmSync(join(stateScratchDir, rel))
+  for (const rel of listScratch(stateScratchDir)) {
+    if (!want.has(rel) && !SCRATCH_FILES.includes(rel)) rmSync(join(stateScratchDir, rel))
+  }
   for (const rel of want) {
     mkdirSync(dirname(join(stateScratchDir, rel)), { recursive: true })
     cpSync(join(scratchDir, rel), join(stateScratchDir, rel))

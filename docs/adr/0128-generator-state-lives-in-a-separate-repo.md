@@ -49,3 +49,15 @@ caches), and it skips the folders entirely when they are not on disk. A PR does 
 there; `state.mjs push` does. The two tests that
 read them moved, unchanged, to `test-state/`. The smaller `.scratch/` notes stay here. Git
 history still holds the old copies; this change shrinks the checkout, as before.
+
+## Addendum: research panels and season checkpoints (2026-12-29)
+
+Six single research panels under `.scratch/` (15.1 MB, `SCRATCH_FILES` in `state.mjs`) and the
+raw `scripts/data/season-checkpoints/` files (4.5 MB) moved to `bbsbh-state` too. Only research
+scripts and one hand-run generator read them. The scripts, findings and notes beside the panels
+stay here. `push` never deletes a panel from the state repo: each one is named, so a missing
+local copy means the session did not pull it.
+
+Two files stay here on purpose, because `npm test` compares each with files in this repo, and
+a split would let one side move without the other: `scripts/data/contracts/identity/` (against
+the contract CSVs) and `scripts/data/from/players.json` (against `public/data/from/`).
