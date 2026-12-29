@@ -57,10 +57,13 @@ raw `scripts/data/season-checkpoints/` files (4.5 MB) moved to `bbsbh-state` too
 scripts and one hand-run generator read them. The scripts, findings and notes beside the panels
 stay here.
 
-Both are **kept, not mirrored**: `pull` copies only what is missing, so unpushed hand-run work
-survives, and `push` never removes one because the checkout lacks it. The same guard now covers
-each #3119 folder on its own. `push` names every file it replaces, and after a rejected push it
-copies the other run's newer files back, so a second push cannot undo them.
+**One rule replaced the mirror** for every state file, the dumps included. `.state/` holds each
+file as this checkout last synced it. A local file equal to that is an old copy, so `pull` takes
+the newer one, deletes included. A local file that differs was edited here, so `pull` keeps and
+names it, and `push` sends it. `push` never deletes: a file is removed for good in the state repo
+itself. No generator deletes a dump or an archive file, so nothing relied on the old deletes. A
+file changed both here and by another run stops the push. The mirror could not tell an old copy
+from an edit, so a push from a stale or partial checkout could drop or revert files.
 `test/state-repo.test.js` pins this against a throwaway repo.
 
 Two files stay here on purpose, because `npm test` compares each with files in this repo, and
