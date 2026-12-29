@@ -3,7 +3,7 @@
 // Inputs (all read-only):
 //   .scratch/level-benchmarks/perf-pool.json   full population, sportId 11/12/13, 2009-2023
 //   $OVR_CACHE/pool-extra.json                 sportId 14/16, 2009-2019 (pull-pools.mjs)
-//   public/data/rookies.json                   debut date + rookieUntil for every MLB debutant to 2026
+//   scripts/data/build-only/rookies.json                   debut date + rookieUntil for every MLB debutant to 2026
 // Reach (A) = any MLB game on or after season s.  Reach (B) = also crossed the real rookie
 // threshold (130 AB / 50 IP), the cohort rule in docs/level-tenure-benchmark.md.
 // Seasons 2009-2019 only: the file ends 2026-10, so every row has 7+ years to arrive.
@@ -17,7 +17,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 const root = join(here, '..', '..')
 const cache = process.env.OVR_CACHE || join(tmpdir(), 'ovr-cache')
 const pool = { ...JSON.parse(readFileSync(join(root, '.scratch/level-benchmarks/perf-pool.json'), 'utf8')), ...JSON.parse(readFileSync(join(cache, 'pool-extra.json'), 'utf8')) }
-const rookies = JSON.parse(readFileSync(join(root, 'public/data/rookies.json'), 'utf8')).players
+const rookies = JSON.parse(readFileSync(join(root, 'scripts/data/build-only/rookies.json'), 'utf8')).players
 export const LEVEL = { 11: 'AAA', 12: 'AA', 13: 'High-A', 14: 'A', 16: 'Rk', '16us': 'Rk-complex' }
 // OVR_MAX_SEASON=2015 re-runs with 11+ years of follow-up (default 2019 = 7+ years): a check on right-censoring.
 const MAX_SEASON = Number(process.env.OVR_MAX_SEASON) || 2019

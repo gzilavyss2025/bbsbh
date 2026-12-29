@@ -14,7 +14,7 @@ import { mean, pearson, spearman } from './stats.mjs'
 const data = join(import.meta.dirname, '..', '..', 'public', 'data')
 const lines = JSON.parse(readFileSync(join(process.env.OVR_CACHE || join(tmpdir(), 'ovr-cache'), 'mlb-lines.json'), 'utf8'))
 const war = JSON.parse(readFileSync(join(data, 'war.json'), 'utf8'))
-const inp = loadInputs(data)
+const inp = loadInputs(data, join(data, '../../scripts/data/build-only'))
 const only = (m) => Object.fromEntries(Object.entries(m).map(([id, by]) => [id, Object.fromEntries(Object.entries(by).filter(([y]) => y == inp.season))]))
 const final = buildRatings(inp)
 const solo = buildRatings({ ...inp, bat: only(inp.bat), pit: only(inp.pit), fld: only(inp.fld) })
