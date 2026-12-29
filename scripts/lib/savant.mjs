@@ -36,6 +36,9 @@ export function num(v) {
 // `oz_swing_percent` is the chase rate here; `iz_swing_percent` and `obp` are
 // both accepted and both come back EMPTY (verified 2026-08-20). Verify any new
 // id against a live response before adding it.
+//
+// `allowEmpty` (here and in fetchArsenalBoard) takes a board with a header and no rows as no
+// rows. It then requires the player_id column, so an error page is not read as an empty board.
 export async function fetchCustomBoard(type, { season, selections, min = 25, attempts = 4, allowEmpty = false }) {
   const url =
     `https://baseballsavant.mlb.com/leaderboard/custom` +
@@ -43,7 +46,7 @@ export async function fetchCustomBoard(type, { season, selections, min = 25, att
     `&selections=${selections.join(',')}` +
     `&chart=false&x=k_percent&y=k_percent&r=no&chartType=beeswarm` +
     `&sort=k_percent&sortDir=desc&csv=true`
-  return fetchSavantCsv(`Savant custom ${type}`, url, { attempts, allowEmpty, columns: ['player_id'] })
+  return fetchSavantCsv(`Savant custom ${type}`, url, { attempts, allowEmpty, columns: allowEmpty ? ['player_id'] : [] })
 }
 
 // Any Savant CSV leaderboard by full URL; the boards above and below are calls to it. The caller owns the URL, so it owns the trap
@@ -86,7 +89,7 @@ export async function fetchArsenalBoard(type, { season, min = 10, attempts = 4, 
   const url =
     `https://baseballsavant.mlb.com/leaderboard/pitch-arsenal-stats` +
     `?type=${type}&pitchType=&year=${season}&team=&min=${min}&csv=true`
-  return fetchSavantCsv(`Savant arsenal ${type}`, url, { attempts, allowEmpty, columns: ['player_id'] })
+  return fetchSavantCsv(`Savant arsenal ${type}`, url, { attempts, allowEmpty, columns: allowEmpty ? ['player_id'] : [] })
 }
 
 // Mean and population SD of one numeric column, over the rows that have it.
