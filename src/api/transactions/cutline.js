@@ -29,7 +29,7 @@ import {
 // first (every observed description embeds it verbatim right before the
 // verb), falling back to the batched /people lookup (ctx.positions) the
 // generator supplies — cheap, and avoids a per-player fetch.
-function extractPosFromDescription(description, fullName) {
+export function extractPosFromDescription(description, fullName) {
   if (!description || !fullName) return null
   const idx = description.indexOf(fullName)
   if (idx <= 0) return null
