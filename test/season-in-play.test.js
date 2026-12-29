@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { fetchSeasonInPlay, fileIsNewer, inFirstDays, seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
+import { emptySeasonExit, fetchSeasonInPlay, fileIsNewer, inFirstDays, seasonInPlay } from '../scripts/lib/time/season-in-play.mjs'
 
 // statsapi's 2027 row has regularSeasonStartDate in late March; this is the
 // shape the helper reads (fields=seasons,seasonId,regularSeasonStartDate).
@@ -110,4 +110,23 @@ test('inFirstDays runs from Opening Day for the days it is given, and is false w
   assert.equal(inFirstDays('2027-01-02', row2027, 35), false)
   assert.equal(inFirstDays('2027-04-01', null, 35), false, 'no row: a failure stays a failure')
   assert.equal(inFirstDays('2027-04-01', row2026, 35), false, 'a row for another year')
+})
+
+// Opening Day morning, 2027-03-24: the season in play has turned and nobody has played. Both
+// steps wrote 0 batters and 0 pitchers over the finished season's file, and exited clean.
+test('emptySeasonExit: write with players, keep the file without, and only Opening Day is no failure', () => {
+  const some = { 1: 0.4 }
+  assert.equal(emptySeasonExit({ bat: some, pit: some, openingDay: false }), null)
+  assert.equal(emptySeasonExit({ bat: some, pit: some, openingDay: true }), null)
+  assert.equal(emptySeasonExit({ bat: {}, pit: {}, openingDay: true }), 0)
+  assert.equal(emptySeasonExit({ bat: {}, pit: {}, openingDay: false }), 1)
+  assert.equal(emptySeasonExit({ bat: some, pit: {}, openingDay: false }), 1, 'one side blank is no season either')
+})
+
+test('the WAR and percentile steps check for an empty season before they write', () => {
+  for (const f of ['gen-war', 'gen-savant-percentiles']) {
+    const src = readFileSync(new URL(`../scripts/${f}.mjs`, import.meta.url), 'utf8')
+    const check = src.indexOf('await keepFileIfEmpty(out, season, bat, pit)')
+    assert.ok(check > 0 && check < src.indexOf('await writeJsonAtomic(out'), f)
+  }
 })

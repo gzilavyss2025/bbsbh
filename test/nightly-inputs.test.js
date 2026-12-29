@@ -78,3 +78,9 @@ test('freshness exempts savant-matchup.json in the early window, and nothing els
   const winter = { upcoming: false, finals: false, finalsAaa: false }
   assert.deepEqual(freshnessExempt(winter, { earlySeason: false }), skippedDatasets(winter))
 })
+
+test('freshness exempts the WAR and percentile files on Opening Day only', () => {
+  const open = { upcoming: true, finals: true, finalsAaa: true }
+  assert.deepEqual(freshnessExempt(open, { earlySeason: false, openingDay: true }), ['war.json', 'savant-percentiles.json'])
+  assert.deepEqual(freshnessExempt(open, { earlySeason: true, openingDay: false }), ['savant-matchup.json'])
+})

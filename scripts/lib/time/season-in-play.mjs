@@ -59,6 +59,22 @@ export async function fetchInFirstDays(days, today = new Date()) {
   return inFirstDays(todayIso, await fetchSeasonRow(todayIso.slice(0, 4)), days)
 }
 
+// What a season file's step does with what it fetched: null to write it, or the exit code for
+// keeping the file on disk because the season has no batters or no pitchers. On Opening Day
+// morning that is expected (0). On any other day the source is broken (1).
+export function emptySeasonExit({ bat, pit, openingDay }) {
+  if (Object.keys(bat).length && Object.keys(pit).length) return null
+  return openingDay ? 0 : 1
+}
+
+// Ends the run, without a write, when emptySeasonExit says to keep the file at `path`.
+export async function keepFileIfEmpty(path, season, bat, pit) {
+  if (emptySeasonExit({ bat, pit, openingDay: false }) == null) return
+  const code = emptySeasonExit({ bat, pit, openingDay: await fetchInFirstDays(1) })
+  console[code ? 'error' : 'log'](`skipped ${path} — ${season} has no batters or no pitchers, keeping the file already on disk`)
+  process.exit(code)
+}
+
 // Whether the file at `path` already holds a later season than `season`. A failed row read
 // between Opening Day and April 1 answers last season, whose board is complete, so an empty
 // check does not stop it: a generator on that answer must keep the newer file. It leaves the

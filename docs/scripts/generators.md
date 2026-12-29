@@ -83,7 +83,8 @@ don't run these by hand.
   first-party, same domain the rest of the app depends on; needs
   `playerPool=ALL` or it silently drops everyone below the qualified-only
   threshold), plus parallel `wrc` (wRC+) and `fld` (season fielding runs) maps
-  on the same keys. This is MLB Advanced Media's OWN calculation — not a mirror
+  on the same keys. A season with no batters or no pitchers is never written
+  (`keepFileIfEmpty`): a clean exit on Opening Day morning, a failure on any other. This is MLB Advanced Media's OWN calculation — not a mirror
   of FanGraphs' fWAR or Baseball-Reference's bWAR, though a full-league diff
   against the prior FanGraphs-scraped file found correlation 0.998 and mean
   absolute difference ~0.04 WAR. Label it "WAR (MLB calc)" in the UI. The two
@@ -1304,6 +1305,7 @@ don't run these by hand.
   Statcast percentile ranks per player (`bat`/`pit`), keyed by personId, from
   Baseball Savant's CORS-open percentile-rankings CSV. Savant does the percentile
   math AND the qualification filtering itself, so this script does none of either.
+  An empty season is not written, by the same `keepFileIfEmpty` rule as `gen-war.mjs`.
   TWO leaderboards, not one: that board reports percentiles ONLY — every column
   in it is already a 0–100 rank — so the RAW season rates the player page's radar
   prints beside each spoke come from a second call to Savant's `custom` board

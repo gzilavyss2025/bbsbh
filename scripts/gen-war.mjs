@@ -57,7 +57,7 @@ import { join } from 'node:path'
 import { writeJsonAtomic } from './lib/io.js'
 import { teamWarSplits } from './lib/war-splits.mjs'
 import { getJson } from './lib/statsapi.mjs'
-import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
+import { fetchSeasonInPlay, keepFileIfEmpty } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'war.json')
@@ -122,6 +122,7 @@ const { byTeam: pitByTeam, carried: pitCarried } = await teamWarSplits(pitTraded
   previous: previous.pitByTeam ?? {},
 })
 
+await keepFileIfEmpty(out, season, bat, pit)
 await writeJsonAtomic(out, {
   season,
   generatedAt: new Date().toISOString(),
