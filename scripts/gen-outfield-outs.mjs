@@ -197,7 +197,7 @@ async function main() {
   else if (fromSeason && toSeason) for (let s = fromSeason; s <= toSeason; s++) seasons.push(s)
   else seasons.push(await fetchSeasonInPlay())
 
-  const scanFile = await readScan(scanPath, rescan)
+  const scanFile = await readScan(scanPath)
   console.log(`Outfield outs: ${seasons.join(', ')} (${today})`)
   for (const season of seasons) await runSeason(season, scanFile)
   console.log('Done.')

@@ -74,7 +74,7 @@ async function scanGame(g) {
 async function main() {
   // The season in play (scripts/CLAUDE.md): the finished one until the next Opening Day.
   const season = onlySeason ?? (await fetchSeasonInPlay())
-  const scanFile = await readScan(scanPath, rescan)
+  const scanFile = await readScan(scanPath)
   const scan = (scanFile[season] ??= { games: {} })
   const games = await finals(season)
   const todo = games.filter((g) => rescan || !scan.games[g.gamePk])

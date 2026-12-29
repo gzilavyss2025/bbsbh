@@ -25,7 +25,7 @@
 //   node scripts/gen-rookies-backfill.mjs                       # full 1901–present
 //   node scripts/gen-rookies-backfill.mjs --since=2015 --until=2020
 import { readFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { join } from 'node:path'
 import { getJson } from './lib/statsapi.mjs'
 import { mapConcurrent } from './lib/concurrency.mjs'
 import { writeJsonAtomic } from './lib/io.js'
@@ -34,6 +34,7 @@ import { findCrossingSeason, crossingDateFromGameLog } from './lib/rookie-crossi
 
 const here = import.meta.dirname
 const out = join(here, '..', 'scripts', 'data', 'build-only', 'rookies.json')
+const publicData = join(here, '..', 'public', 'data') // the shards are the app's; the master is not
 
 // Strict on purpose: a bare `--flag` is ignored, so a mistyped value flag falls
 // back to its default. The shared parseArgs in lib/args.mjs would make it `true`.
@@ -139,7 +140,7 @@ await writeJsonAtomic(out, existing)
 // Keep the app-read shards in step with the master (see gen-rookies.mjs and
 // scripts/lib/rookie-shards.mjs) — a backfill that only wrote the master would
 // leave the pills and the player page reading yesterday's league.
-const shards = await writeRookieShards(dirname(out), existing)
+const shards = await writeRookieShards(publicData, existing)
 console.log(
   `wrote ${out} (${Object.keys(existing.players).length} players total, ${toCompute.length} newly computed this run, seasons ${startYear}-${endYear})`,
 )

@@ -70,18 +70,14 @@ test('push keeps season checkpoints that are missing locally', () => {
   assert.deepEqual(remote(), { ...SEED, 'a.sql': 'a2' })
 })
 
-test('push keeps a research folder that is missing locally, and still sends a real delete', () => {
+test('push keeps research files that are missing locally, and sends the new ones', () => {
   const { checkout, remote } = setup()
   const c = checkout('c')
   c.run('pull')
-  for (const d of ['level-benchmarks', 'prospect-traits']) rmSync(join(c.root, '.scratch', d), { recursive: true })
-  rmSync(join(c.root, '.scratch/prospect-value/panel.json'))
+  for (const d of ['level-benchmarks', 'prospect-traits', 'team-success/t.json', 'prospect-value/panel.json']) rmSync(join(c.root, '.scratch', d), { recursive: true })
   put(c.root, '.scratch/team-success/new.json', 'n')
-  rmSync(join(c.root, '.scratch/team-success/t.json'))
   c.run('push')
-  const want = { ...SEED, 'scratch/team-success/new.json': 'n' }
-  delete want['scratch/team-success/t.json']
-  assert.deepEqual(remote(), want)
+  assert.deepEqual(remote(), { ...SEED, 'scratch/team-success/new.json': 'n' })
 })
 
 test('pull keeps unpushed season checkpoints and names the ones that differ', () => {
@@ -93,7 +89,7 @@ test('pull keeps unpushed season checkpoints and names the ones that differ', ()
   assert.match(c.run('pull'), /season-checkpoints\/2026\.json/)
   assert.equal(c.read('scripts/data/season-checkpoints/2027.json'), 'c27')
   assert.equal(c.read('scripts/data/season-checkpoints/2026.json'), 'c26-new')
-  assert.match(c.run('push'), /replac[^]*season-checkpoints\/2026\.json/)
+  assert.match(c.run('push'), /sent[^]*season-checkpoints\/2026\.json/)
   assert.equal(remote()['season-checkpoints/2027.json'], 'c27')
 })
 
@@ -113,35 +109,89 @@ test('after a rejected push the newer files come back, so a second push does not
   assert.deepEqual(remote(), { ...SEED, 'a.sql': 'a2', 'b.sql': 'b2', 'scratch/service-clock/panel.json': 'sc2', 'season-checkpoints/2027.json': 'c27' })
 })
 
-test('a scan file: pull refreshes it, and neither side drops one the other lacks', () => {
-  const { checkout, remote } = setup()
+test('pull takes a newer file over an old copy that was not edited here, deletes included', () => {
+  const { checkout, remote, seed, publish } = setup()
   const c = checkout('c')
   c.run('pull')
-  put(c.root, 'scripts/data/wild-rides-scan.json', 'stale')
-  put(c.root, 'scripts/data/new-scan.json', 'n1')
-  c.run('pull')
-  assert.equal(c.read('scripts/data/wild-rides-scan.json'), 'w1')
-  assert.equal(c.read('scripts/data/new-scan.json'), 'n1')
-  rmSync(join(c.root, 'scripts/data/wild-rides-scan.json'))
+  put(seed, 'scratch/service-clock/panel.json', 'sc2')
+  put(seed, 'season-checkpoints/2026.json', 'c26-2')
+  rmSync(join(seed, 'callouts-archive/x.json'))
+  publish()
+  assert.doesNotMatch(c.run('pull'), /kept/)
+  assert.equal(c.read('.scratch/service-clock/panel.json'), 'sc2')
+  assert.equal(existsSync(join(c.root, 'scripts/data/callouts-archive/x.json')), false)
+  put(c.root, 'scripts/data/a.sql', 'a2')
   c.run('push')
-  assert.deepEqual(remote(), { ...SEED, 'new-scan.json': 'n1' })
+  const want = { ...SEED, 'a.sql': 'a2', 'scratch/service-clock/panel.json': 'sc2', 'season-checkpoints/2026.json': 'c26-2' }
+  delete want['callouts-archive/x.json']
+  assert.deepEqual(remote(), want)
 })
 
-test('scan files alone do not pass for dumps: push still refuses', () => {
-  const { checkout, remote } = setup()
+test('a file another run deleted does not come back after a rejected push', () => {
+  const { checkout, remote, seed, publish } = setup()
   const c = checkout('c')
   c.run('pull')
-  for (const f of ['a.sql', 'b.sql', 'callouts-archive']) rmSync(join(c.root, 'scripts/data', f), { recursive: true })
-  assert.throws(() => c.run('push'), /refusing to push/)
-  assert.deepEqual(remote(), SEED)
+  rmSync(join(seed, 'scratch/team-success/t.json'))
+  publish()
+  put(c.root, 'scripts/data/a.sql', 'a2')
+  c.run('push')
+  put(c.root, 'scripts/data/a.sql', 'a3')
+  c.run('push')
+  const want = { ...SEED, 'a.sql': 'a3' }
+  delete want['scratch/team-success/t.json']
+  assert.deepEqual(remote(), want)
 })
 
-test('push refuses when scripts/data/ holds no dumps', () => {
+test('a local file over 50 MB is never sent and never overwritten', () => {
+  const { checkout, remote, seed, publish } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  const big = 'x'.repeat(50 * 1024 * 1024 + 1)
+  put(c.root, '.scratch/team-success/t.json', big)
+  put(seed, 'scratch/team-success/t.json', 'ts2')
+  publish()
+  put(c.root, 'scripts/data/a.sql', 'a2')
+  assert.match(c.run('push'), /50 MB/)
+  assert.equal(c.read('.scratch/team-success/t.json').length, big.length)
+  assert.deepEqual(remote(), { ...SEED, 'a.sql': 'a2', 'scratch/team-success/t.json': 'ts2' })
+})
+
+test('a file edited here and by another run stops the push, and both copies survive', () => {
+  const { checkout, remote, seed, publish } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(seed, 'a.sql', 'theirs')
+  publish()
+  put(c.root, 'scripts/data/a.sql', 'mine')
+  assert.throws(() => c.run('push'), /a\.sql/)
+  assert.equal(c.read('scripts/data/a.sql'), 'mine')
+  assert.equal(remote()['a.sql'], 'theirs')
+  assert.equal(git(join(c.root, '.state'), 'status', '--porcelain'), '')
+})
+
+test('push from a checkout with no state files changes nothing', () => {
   const { checkout, remote } = setup()
   const c = checkout('c')
   c.run('pull')
   rmSync(join(c.root, 'scripts/data'), { recursive: true })
-  assert.throws(() => c.run('push'), /refusing to push/)
+  rmSync(join(c.root, '.scratch'), { recursive: true })
+  assert.match(c.run('push'), /no changes/)
   assert.deepEqual(remote(), SEED)
-  assert.ok(existsSync(join(c.root, '.state')))
+})
+
+test('a scan file follows the same rule: refreshed, kept when edited here, never dropped', () => {
+  const { checkout, remote, seed, publish } = setup()
+  const c = checkout('c')
+  c.run('pull')
+  put(seed, 'wild-rides-scan.json', 'w2')
+  publish()
+  c.run('pull')
+  assert.equal(c.read('scripts/data/wild-rides-scan.json'), 'w2')
+  put(c.root, 'scripts/data/wild-rides-scan.json', 'backfill')
+  assert.match(c.run('pull'), /kept[^]*wild-rides-scan\.json/)
+  assert.equal(c.read('scripts/data/wild-rides-scan.json'), 'backfill')
+  rmSync(join(c.root, 'scripts/data/wild-rides-scan.json'))
+  put(c.root, 'scripts/data/new-scan.json', 'n1')
+  c.run('push')
+  assert.deepEqual(remote(), { ...SEED, 'wild-rides-scan.json': 'w2', 'new-scan.json': 'n1' })
 })

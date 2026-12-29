@@ -33,11 +33,12 @@ export async function readJsonOr(path, fallback) {
 
 // A generator's scripts/data/*-scan.json store. These live in the bbsbh-state repo
 // (ADR-0128), so a missing file means the state was never pulled: stop, rather than read
-// thousands of games again. `rescan` (the caller's own flag) starts an empty store instead.
-export async function readScan(path, rescan) {
+// thousands of games again or publish from a partial store. A rescan needs the file too: it
+// covers one season, and the store holds the others. A NEW store starts as a file holding {}.
+export async function readScan(path) {
   const scan = await readJsonOr(path, null)
-  if (scan || rescan) return scan ?? {}
-  throw new Error(`${basename(path)} is missing: run \`npm run state:pull\` first (ADR-0128), or rescan to start a new store`)
+  if (scan) return scan
+  throw new Error(`${basename(path)} is missing: run \`npm run state:pull\` first (ADR-0128). For a new store, create the file with {}`)
 }
 
 // Atomically write `data` as JSON to `path`. Ensures the parent dir exists,

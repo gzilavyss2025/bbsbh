@@ -80,7 +80,7 @@ const MARK_LIFT = 15
 // slate card's logo). A team/game with no posted assignment (MiLB, not yet
 // posted) renders 'main', same as every game before this feature existed.
 //
-// The band fill/pinstripe resolution (WPA_PLOT_SIZE, BAND_COLOR_OVERRIDES,
+// The band fill/pinstripe resolution (BAND_COLOR_OVERRIDES,
 // WPA_TREATMENT_BAND_COLOR_OVERRIDES, wpaBandColor, wpaBandPinstripeColor,
 // chipColorsFor) lives in lib/wpa/wpaBandColors.js — pure data/functions kept out
 // of this file so it can stay component-only for Fast Refresh; the two dev

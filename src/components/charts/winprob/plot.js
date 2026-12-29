@@ -1,7 +1,6 @@
 // The win-probability chart's viewBox geometry, shared by WinProbChart and its
 // band layer. No axis labels to clear room for, just a small inset. The readout
-// sits above the <svg>, and lib/wpa/wpaBandColors.js's WPA_PLOT_SIZE repeats
-// W and H. The bands run the full width, edge to edge with the card
+// sits above the <svg>. The bands run the full width, edge to edge with the card
 // (.winprob__svg bleeds past the card's padding). Only the plays sit inside
 // PAD_L/PAD_R, so a numbered marker or the cursor at the first or last play is
 // not cut off; the line runs flat out to each edge.

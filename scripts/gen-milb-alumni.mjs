@@ -180,8 +180,7 @@ const affiliates = await currentAffiliates()
 const ranked = await careerWar()
 console.log(`pool: ${ranked.length} active players, WAR ${ranked[0].war} → ${ranked[ranked.length - 1].war}`)
 
-// --rescan: start a new store when scripts/data/milb-alumni-scan.json is missing.
-const cache = await readScan(cachePath, process.argv.includes('--rescan'))
+const cache = await readScan(cachePath)
 const today = new Date().toISOString().slice(0, 10)
 const latestFinal = await latestMinorLeagueFinal(cache, today)
 console.log(`latest minor-league Final: ${latestFinal ?? 'unknown (re-walking every recent player)'}`)

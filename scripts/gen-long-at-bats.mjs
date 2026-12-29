@@ -125,7 +125,7 @@ async function main() {
   const season = onlySeason ?? noteSeasonFor(offseasonPhase(today, await seasonRow(year)), year)
   console.log(`Long at-bats: ${season} season, ${THRESHOLD}+ pitches (${today})`)
 
-  const scanFile = await readScan(scanPath, rescan)
+  const scanFile = await readScan(scanPath)
   const key = String(season)
   const scan = scanFile[key] ?? { games: {} }
   scanFile[key] = scan

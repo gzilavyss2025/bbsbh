@@ -24,6 +24,14 @@ export function poolSeasonFor(phase, year) {
   return phase?.seasonEnded ?? year - 1
 }
 
+// Is the pool on disk still good, so only its reason lines are re-derived? It needs a roster
+// in the scan for EACH game: a scan older than the pool (state not pulled, ADR-0128) would
+// drop every game and write an empty pool.
+export function poolIsFresh(existing, scan, { season, size }) {
+  const games = existing?.games ?? []
+  return existing?.season === season && games.length >= size && games.every((g) => scan.games[g.pk])
+}
+
 // A fixed shuffle, so a rebuild deals the same pool. mulberry32 — the same
 // generator probe 1b used to make its sample reproducible.
 function mulberry32(a) {

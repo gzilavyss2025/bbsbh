@@ -102,16 +102,3 @@ export function foulPath(K, batSide) {
   const pos = (t) => [K[0] + d[0] * s * t, K[1] + d[1] * s * t, K[2] + d[2] * s * t - 0.5 * G * t * t]
   return { pos, exitSec: exitOf(pos) }
 }
-
-// The side view's scale (§7.1): 0 to 450 ft along the ground, the same scale up, from a baseline at y = 80.
-export const SIDE_X = (ft) => 16 + (ft * 304) / 450
-const SIDE_Y = (ft) => 80 - (ft * 304) / 450
-
-// The same flight in the 336 x 100 strip: pos(t) = [x, y] in strip units, `apex` = { x, y, ft }
-// or null (a grounder, or no launch angle). Null with no exit speed.
-export function sideViewPath(hit) {
-  if (hit?.exitVelo == null) return null
-  const { T, at, apex } = fit(hit, 3)
-  const pos = (t) => ((p) => [SIDE_X(p[0]), SIDE_Y(p[1])])(at(t))
-  return { T, pos, apex: apex && { x: SIDE_X(apex[0]), y: SIDE_Y(apex[1]), ft: apex[1] } }
-}

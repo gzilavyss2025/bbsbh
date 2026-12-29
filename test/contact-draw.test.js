@@ -39,6 +39,13 @@ test('swingScene: null for a take, a swing for a hit, a bunt flagged, a tag from
   assert.equal(swingScene({ ...p, hit: null }, { contactMs: 900 }).tag, undefined)
 })
 
+test('swingScene: measured only with an attack angle', () => {
+  const p = { swing: 'inplay', batSide: 'L', contact: { K: [0, 2.2, 2.5] }, mph: '95', hit: null }
+  assert.equal(swingScene(p, { contactMs: 1 }, undefined).measured, false)
+  assert.equal(swingScene(p, { contactMs: 1 }, { batSpeed: 70, attackDeg: null }).measured, false)
+  assert.equal(swingScene(p, { contactMs: 1 }, { attackDeg: 17.2 }).measured, true)
+})
+
 test('batShape: eight polygon points, a cap at the barrel end', () => {
   const { points, cap } = batShape(SW.at(0))
   assert.equal(points.split(' ').length, 8)

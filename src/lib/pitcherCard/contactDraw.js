@@ -5,7 +5,7 @@
 // Ported from .scratch/contact-replay/prototype.html `render`, `batPolygon` and `drawBat`.
 import { clamp } from '../math/number.js'
 import { easeOut } from '../motion/curves.js'
-import { SIDE_X, battedPath, foulPath, isBunt, sideViewPath } from './batted.js'
+import { battedPath, foulPath, isBunt } from './batted.js'
 import { SCENE_W, proj } from './scene.js'
 import { ringStrength, squaredUp, swingSeconds } from './quality.js'
 import { FOLLOW, swingModel } from './swing.js'
@@ -232,27 +232,3 @@ export function drawContact(mk, p, b, m, tau, slow, rest) {
   const ball = whiff ? proj(...flight.at(Math.min(tReal, mt) / T)) : dtC > 0 ? (flying ? proj(...path.pos(dtC)) : null) : undefined
   return { progress: Math.min(tReal, whiff ? T : tc) / T, ball }
 }
-
-// The side view's two label rules (§7.1), pure so `npm test` can pin them. Strip units, 336 x 100.
-// An apex in the top 46 units would meet the title, so its label goes under the arc, right of the drop.
-const APEX_TOP = -26 // the label never rises into the title row (a 150 ft pop-up's apex sits at about -22)
-const APEX_HALF = 72 // units: about half the label's width
-export function apexLabel(ax, ay, ft) {
-  // Above the apex, centred and kept inside the strip. It used to go under the arc for a high apex, where
-  // the descending side ran through the text (design critique, #1771); the strip's top band has the room.
-  return { x: clamp(ax, 8 + APEX_HALF, 328 - APEX_HALF), y: Math.max(ay - 5, APEX_TOP), anchor: 'middle', text: `apex ≈ ${Math.round(ft)} ft · drawn` }
-}
-
-// A ball landing past 370 ft would put its distance on the fence post, so the label takes the axis row,
-// right-aligned, and the 400 ft tick label hides.
-export function distanceLabel(ft, wallFt = 400) {
-  // The park's own post can stand anywhere, so near it counts too (a label to the right of the landing would run into it).
-  const far = ft > 370 || Math.abs(ft - wallFt) < 30 || (ft < wallFt && wallFt - ft < 80)
-  // Else it sits to the RIGHT of the landing, on the ground line: the ball comes down from the left, so a label
-  // centred above the landing had the descending arc running through it (a steep pop-up, design review, #1771).
-  return { x: far ? 332 : SIDE_X(ft) + 8, y: far ? 96 : 74, anchor: far ? 'end' : 'start', text: `${Math.round(ft)} ft`, hideTick400: far }
-}
-
-// The side view's path for a pitch: a ball in play WITH a contact point. Without one `pitchBeats` has
-// no side beats (a take's { totalMs }), so there is nothing to time a path by.
-export const sidePathFor = (p, beats) => (p.swing === 'inplay' && beats.sideStartMs != null ? sideViewPath(p.hit) : null)
