@@ -1,6 +1,7 @@
 // Regenerates public/data/ovr/{NN}.json — an OVR rating (0-100) per MLB hitter and
 // pitcher who passes the minimum-data rule (docs/ovr-rating.md, "OVR for an MLB
-// player"; #1720). Inputs are files already in the repo, so there is NO network call:
+// player"; #1720). Inputs are files already in the repo, so there is NO network call (one,
+// for the minors' Opening Day, when the prospect file is a season behind):
 // savant-percentiles.json and war.json (the current season, nightly), savant-history/
 // and war-history/ (2023-2025), hitter-grid/ (the current season's plate appearances),
 // birth-years.json (for the age shift). The math is in lib/ovr/build.mjs.
@@ -9,14 +10,26 @@
 // prior-season stores are rebuilt each autumn. Sharded on `personId % 100`, both
 // player types in one shard, so a player page opens ONE file (src/api/ovr/ovrData.js).
 // Run by hand: node scripts/gen-ovr.mjs
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { writeShards } from './lib/io.js'
-import { FLD_MIN_PA, buildRatings, loadInputs } from './lib/ovr/build.mjs'
+import { FLD_MIN_PA, buildRatings, loadInputs, minorsNotOpen, trendSeason } from './lib/ovr/build.mjs'
+import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
 import { CONSTANTS } from '../src/api/ovr/rating.js'
 import { shardKey100 } from '../src/lib/shardKey.js'
 
 const dataDir = join(import.meta.dirname, '..', 'public', 'data')
 const MAX_SHARD_BYTES = 8 * 1024 // the sizing rule's stop-and-ask line (src/api/CLAUDE.md)
+
+// Between MLB's and Triple-A's Opening Days the inputs name two seasons, and the new one has no
+// hitter-grid folder on its first morning: keep the ratings on disk. Any other mismatch throws below.
+const read = (file) => JSON.parse(readFileSync(join(dataDir, file), 'utf8'))
+const savant = read('savant-percentiles.json').season
+const trend = trendSeason(read('prospect-trend.json'))
+if (savant !== trend && minorsNotOpen({ savant, trend, minorsSeason: await fetchSeasonInPlay(new Date(Date.now() - 864e5), { sportId: 11 }) })) {
+  console.log(`skipped ovr/ — Triple-A has not opened ${savant} yet, keeping the ratings already on disk`)
+  process.exit(0)
+}
 
 const inputs = loadInputs(dataDir, join(import.meta.dirname, 'data', 'build-only'))
 const out = buildRatings(inputs)

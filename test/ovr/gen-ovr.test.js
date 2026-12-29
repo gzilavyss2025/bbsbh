@@ -3,7 +3,7 @@
 // guard. Inputs are literal season maps, no file reads.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { FLD_MIN_PA, buildRatings, percentileAmong, trendSeason } from '../../scripts/lib/ovr/build.mjs'
+import { FLD_MIN_PA, buildRatings, minorsNotOpen, percentileAmong, trendSeason } from '../../scripts/lib/ovr/build.mjs'
 import { blendCareer } from '../../src/api/ovr/career.js'
 import { careerOvr, minorRating } from '../../src/api/ovr/minor.js'
 import { potRating } from '../../src/api/ovr/pot.js'
@@ -163,4 +163,14 @@ test('a hitter with 3 MLB seasons keeps his MLB rating whatever his minor-league
 test('trendSeason reads the season the file names, so a row stored in January still belongs to last season', () => {
   assert.equal(trendSeason({ season: 2026, dataThrough: '2027-01-14' }), 2026)
   assert.equal(trendSeason({ dataThrough: '2026-12-29' }), 2026, 'a file from before the field')
+})
+
+// MLB opens two days before Triple-A in 2027 (March 24 and 26), and the prospect file turns with
+// Triple-A. `minorsSeason` is the minors season in play the day before the run.
+test('minorsNotOpen excuses the prospect file only while Triple-A has not played', () => {
+  assert.equal(minorsNotOpen({ savant: 2027, trend: 2026, minorsSeason: 2026 }), true)
+  assert.equal(minorsNotOpen({ savant: 2027, trend: 2026, minorsSeason: 2027 }), false, 'Triple-A has played: the file is stuck')
+  assert.equal(minorsNotOpen({ savant: 2027, trend: 2025, minorsSeason: 2026 }), false, 'two seasons behind')
+  assert.equal(minorsNotOpen({ savant: 2026, trend: 2027, minorsSeason: 2027 }), false, 'the Savant file is the stale one')
+  assert.equal(minorsNotOpen({ savant: 2027, trend: 2027, minorsSeason: 2027 }), false, 'nothing to excuse')
 })
