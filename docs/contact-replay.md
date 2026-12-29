@@ -1,5 +1,10 @@
 # Contact replay: handoff spec (#1771)
 
+> **The at-bat replay is deleted (#2747), and its leftover models are too** (`replaySteps.js`,
+> `sideWall.js`, `attackAngle.js`, the side view and the quality line's figures; git history has them).
+> The swing, contact and exit drawing stay live in `PitchScene`'s `atBat` look, which the winter
+> long at-bat card uses. This page is the design record.
+
 This spec tells a builder how to add the swing, the contact and the batted ball
 to the at-bat replay (PR #1521), and how to add the quality line under it. The
 research and the data facts are in issue #1771. Do not repeat that research.
@@ -403,7 +408,7 @@ ring; attack label (phase C); trajectory tag; honesty tag.
   counts (every MLB park); a minor-league park's outline is checked against the posted signs only, so
   it keeps the generic post (rendered: Gwinnett, no layout; Norfolk, estimated). Otherwise the
   post is a generic 400 ft, 10 ft fence and the title reads `SIDE VIEW · GREEN POST
-  IS THE FENCE`. Say which in the card's (i) note. Code: `lib/pitcherCard/sideWall.js`.
+  IS THE FENCE`. Say which in the card's (i) note. (Code deleted.)
 - **Flight.** It starts 140 ms after the ball leaves the scene. It lasts
   `clamp(T * 500, 700, 2800)` ms, where `T` is the hang time in seconds: the
   same pace as the Contact card (`contactFlight.js`). The trace draws on behind

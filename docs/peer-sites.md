@@ -194,7 +194,7 @@ These notes say where the numbers behind the ideas above come from.
   One game, so one sample. Game: gamePk 849815 (CLE @ TB, game date 2026-10-19,
   MLB). Final-out time: 03:03:39 UTC (the last play's `about.endTime` in
   `feed/live`). A poll every 20 minutes (a few 22 to 24 minutes apart) with the
-  app's phase C query (`statcastUrl` in `src/api/savant/attackAngle.js`: the
+  app's phase C query (`statcastUrl` in `src/api/savant/attackAngle.js`, which was deleted: the
   game date and `game_pk`; every row's `game_pk` matched). Polls at 03:12,
   03:34, 03:55, 04:16, 04:38, 05:00, 05:22, 05:43, 06:08, 06:30, 06:54 and
   07:17 UTC all returned 0 rows. The poll at 07:39:04 UTC was the first with rows:

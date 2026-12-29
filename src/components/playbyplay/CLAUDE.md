@@ -35,5 +35,5 @@ look and `styles/motion/arrival.css` the motion (`docs/motion.md`). The band is 
 `PitchScene` draws through refs from a rAF loop — never React state per frame — stops off
 screen, and stays still under reduced motion.
 
-The pure models behind the deleted at-bat replay (`lib/pitcherCard/atBat.js`, `replaySteps.js`,
-`sideWall.js`, `contactDraw.js`, `quality.js`) keep their tests; `docs/contact-replay.md` is the design.
+`PitchScene`'s `atBat` look (the winter long at-bat card) draws from `lib/pitcherCard/atBat.js`,
+`contactDraw.js` and `quality.js`; `docs/contact-replay.md` is the design. The at-bat replay is deleted.

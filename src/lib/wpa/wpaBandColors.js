@@ -15,20 +15,6 @@ import { byTeam, byTreatment } from '../tuningStore.js'
 import { WPA_TUNING_STORE } from './wpaLogo.js'
 import { DEFAULT_PINSTRIPE_COLOR } from './wpaDefaults.js'
 
-// The real chart's own band area, in the SAME px units as its desktop
-// render (the <svg> has no responsive scaling of its own beyond the
-// container — see .winprob__svg) — exported so Team Identity Lab's WPA preview
-// (screens/identity-lab/) can render its tile pattern at TRUE size
-// instead of a shrunken thumbnail, the same size a size/rotate/offset tweak
-// would actually look like in the app.
-const W = 328
-const H = 220
-const PAD_T = 5
-const PAD_B = 5
-// The bands run the full width; only the plotted plays sit inside the
-// chart's side insets (WinProbChart.jsx).
-export const WPA_PLOT_SIZE = { width: W, height: H - PAD_B - PAD_T }
-
 // A handful of clubs' band background is better off as something OTHER than
 // their TEAM_COLOR_PAIRS primary (teams.js) — a lighter secondary shade that
 // reads better as a big fill. Falls through to the team's normal chip
