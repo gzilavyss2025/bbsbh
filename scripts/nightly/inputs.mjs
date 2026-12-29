@@ -20,7 +20,9 @@
 // Run by .github/workflows/update-nightly-data.yml; writes upcoming=, finals=
 // and skipped= to $GITHUB_OUTPUT. By hand: node scripts/nightly/inputs.mjs
 import { appendFileSync, readFileSync } from 'node:fs'
+import { MATCHUP_FLOOR_DAYS } from '../lib/savant.mjs'
 import { getJson } from '../lib/statsapi.mjs'
+import { fetchInFirstDays } from '../lib/time/season-in-play.mjs'
 
 export const UPCOMING_DAYS = 14 // gen-vs-team-splits.mjs reads the next 14 days
 
@@ -78,6 +80,14 @@ export function decideGates({ upcoming, recent, recentAaa, runAll = false }) {
 export const skippedDatasets = (open) =>
   Object.values(GATES).filter((g) => !open[g.when]).flatMap((g) => g.datasets)
 
+// What check-data-freshness.mjs must not read as a dead generator tonight: the skipped steps'
+// datasets, and savant-matchup.json while its playing-time floors cannot be met yet. That step
+// still runs then, and keeps last season's file (gen-savant-matchup.mjs).
+export const freshnessExempt = (open, { earlySeason }) => [
+  ...skippedDatasets(open),
+  ...(earlySeason ? ['savant-matchup.json'] : []),
+]
+
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10)
 
 async function readOrNull(path) {
@@ -103,7 +113,7 @@ async function main() {
     readOrNull(`/api/v1/schedule?sportId=11&startDate=${since}&endDate=${iso(now)}`),
   ])
   const open = decideGates({ upcoming, recent, recentAaa, runAll: process.env.RUN_ALL === 'true' })
-  const skipped = skippedDatasets(open)
+  const skipped = freshnessExempt(open, { earlySeason: await fetchInFirstDays(MATCHUP_FLOOR_DAYS, new Date(now)) })
   console.log(`upcoming=${open.upcoming} finals=${open.finals} finalsAaa=${open.finalsAaa} (Finals since ${since}); skipping ${skipped.length} datasets`)
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(process.env.GITHUB_OUTPUT, `upcoming=${open.upcoming}\nfinals=${open.finals}\nfinalsAaa=${open.finalsAaa}\nskipped=${skipped.join(',')}\n`)

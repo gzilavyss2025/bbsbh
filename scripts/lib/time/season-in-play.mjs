@@ -45,6 +45,20 @@ export function seasonInPlay(todayIso, row) {
   return todayIso.slice(5) < FALLBACK_TURN ? year - 1 : year
 }
 
+// Whether `todayIso` is one of the first `days` days of a season, Opening Day included. False
+// without a usable row, so a caller that excuses an early miss never excuses one by accident.
+export function inFirstDays(todayIso, row, days) {
+  const start = Number(row?.seasonId) === Number(todayIso.slice(0, 4)) ? row?.regularSeasonStartDate : null
+  if (typeof start !== 'string' || !ISO.test(start) || todayIso < start) return false
+  return (Date.parse(todayIso) - Date.parse(start)) / 864e5 < days
+}
+
+// inFirstDays for the MLB season of `today` (a Date; now by default).
+export async function fetchInFirstDays(days, today = new Date()) {
+  const todayIso = today.toISOString().slice(0, 10)
+  return inFirstDays(todayIso, await fetchSeasonRow(todayIso.slice(0, 4)), days)
+}
+
 // Whether the file at `path` already holds a later season than `season`. A failed row read
 // between Opening Day and April 1 answers last season, whose board is complete, so an empty
 // check does not stop it: a generator on that answer must keep the newer file. It leaves the
