@@ -454,7 +454,7 @@ async function main() {
   }
   // No xBA lattice: every ball swept now stores a null xBA, and the ledger keeps it that way.
   const xba = readXwobaTable(season, 'xba-table')
-  if (!xba) console.warn(`no public/data/xba-table/${season}.json: xBA is stored null for this run`)
+  if (!xba) console.warn(`no scripts/data/build-only/xba-table/${season}.json: xBA is stored null for this run`)
   console.log(`carried ${rebuild ? 0 : read.carried} batters and ${ingested.size} ingested games for ${season}`)
 
   // Regular season at both levels, plus the postseason at MLB. Same

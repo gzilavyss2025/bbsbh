@@ -72,7 +72,7 @@ export function fitTable(balls) {
 export const xwobaOf = (table, ev, la) => table.rows[ci(ev)][cj(la)] / 1000
 
 export const tablePath = (season, dir = 'xwoba-table') =>
-  join(import.meta.dirname, '..', '..', '..', 'public', 'data', dir, `${season}.json`)
+  join(import.meta.dirname, '..', '..', 'data', 'build-only', dir, `${season}.json`)
 
 // The season's table (`dir`: 'xwoba-table' or 'xba-table'), or null when none is on
 // file. Read once per season and dir.

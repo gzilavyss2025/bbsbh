@@ -168,7 +168,7 @@ for each generator; the reader modules:
   showing up in a MiLB game (rehab, option) gets `hasDebuted`/DebutPill there
   instead, not a second ROOKIE claim. `fetchRookieRecord(id)` feeds
   `rookieUntil` into `transactionTimelineView` (`person.js`) via `src/api/player/history.js`.
-  **Three files, split by role.** `public/data/rookies.json`
+  **Three files, split by role.** `scripts/data/build-only/rookies.json`
   (`{personId: {debutDate, rookieUntil}}`, ~1.3 MB and growing) is the
   generator's MASTER record and is never fetched by the app. From it,
   `scripts/lib/rookie-shards.mjs` derives what is:
@@ -321,7 +321,7 @@ for each generator; the reader modules:
   opens hours before the night's generator run, and a card offering a game from
   the wrong season is worse than no card.
 - `milb/seasons.js` — a player's minor-league season lines, 2021-2025, AAA to A
-  (`public/data/milb-seasons/{NN}.json`, bucketed on `personId % 100`, hand-run by
+  (`scripts/data/build-only/milb-seasons/{NN}.json`, bucketed on `personId % 100`, hand-run by
   `gen-milb-seasons.mjs`). The rows are
   `{ season, sport, group, n, v, pct }` (`unpackRow`; no reader function in `src/` yet): the season total at one level, `n` plate
   appearances or outs, `v` OPS or ERA (null on a dash), `pct` the percentile in that
@@ -582,7 +582,7 @@ for each generator; the reader modules:
   mismatch reads as no contact columns, never shifted ones. `decodeSprayBalls` gives each ball
   `launchAngle`, `distance`, `xba` (0-1), `gamePk` and `barrel` (`isBarrel`, derived from exit
   velocity and angle; a fit of Savant's zone, not Savant's own count), all null when unknown.
-  xBA comes from `public/data/xba-table/{season}.json` (`readXwobaTable(season, 'xba-table')`).
+  xBA comes from `scripts/data/build-only/xba-table/{season}.json` (`readXwobaTable(season, 'xba-table')`).
   **The postseason is a `post` map beside `bat`** (ADR-0103): same entry shape,
   MLB only, never blended. `sprayView` returns the regular card and adds
   `scoped.P` and `scoped.A` (Postseason, All) only for a batter with an October
@@ -603,7 +603,7 @@ for each generator; the reader modules:
   rating built from quality-of-contact percentiles and fielding runs, on open surfaces
   (ADR-0034). No SealBox. No UI reads it yet (#1703). The pure steps before it are
   `ovr/rating.js`, `ovr/career.js`, `ovr/minor.js` (a minor leaguer's rating and the
-  minor-league half of the blend) and `ovr/pot.js`; the prior-season input is `public/data/savant-history/` (its reader, `ovr/savantHistory.js`, was deleted in #2845).
+  minor-league half of the blend) and `ovr/pot.js`; the prior-season input is `scripts/data/build-only/savant-history/` (its reader, `ovr/savantHistory.js`, was deleted in #2845).
 - `ovr/ovrData.js` `fetchOvrHistory(personId, 'hitting' | 'pitching')` and `ovr/history.js`
   — a player's rating history, from `public/data/ovr-history/{NN}.json` (`gen-ovr.mjs`,
   same `personId % 100` shard key as `ovr/`). `fetchOvrHistory` gives
@@ -675,17 +675,6 @@ for each generator; the reader modules:
   latest revealed inning, within one pitch type; null at untracked MiLB
   parks). Folded into Margin Notes (`pitcher/callouts.js`'s `buildMarginNotes`,
   see below and `docs/callouts.md`), not rendered directly.
-- `score/season.js` — the MLB Team Page's Season Surprise Score, from
-  `public/data/season-score.json`. The nightly generator stores snapshots by
-  season, team, and completed date rather than one mutable current row;
-  the reader selects the latest snapshot at or before the Team Page's
-  standings cutoff (`latestAtOrBefore`). The static reader degrades to no badge before the first
-  generated file exists. See `docs/season-score.md` and ADR-0018.
-- `score/team.js` + `score/seasonGrade.js` — dated Quality/Current Form readers
-  and the Team Page's headroom-aware Season Grade. Grade combines Quality with
-  the same-cutoff Season Surprise snapshot; both drivers remain visible and a
-  club enters the league Grade pool only when both exist. See
-  `docs/season-grade.md` and ADR-0020.
 - `comebackWins.js` — the Team Page's "Comeback wins" card, from
   `public/data/comeback-wins.json` (`gen-comeback-wins.mjs`). Per-team,
   per-season comeback WINS (`sub10/20/30`) over ATTEMPTS (`att10/20/30`, times
@@ -1051,8 +1040,7 @@ for each generator; the reader modules:
   not dated). Never throws. Cutoff-gated; no UI importer yet.
 - `postseason/odds.js` — MLB postseason odds (overall / division / bye
   probability + projected wins) from `public/data/postseason-odds.json`, the
-  Team hub's odds pill. DATE-KEYED, exactly like `score/season.js` and
-  `score/team.js`: `postseasonOddsFor(data, teamId, season, cutoff)` picks the
+  Team hub's odds pill. DATE-KEYED: `postseasonOddsFor(data, teamId, season, cutoff)` picks the
   latest snapshot at or before the page's as-of cutoff, so a dated Team Page
   never renders odds computed with knowledge of games past that date. That
   select-the-latest-eligible-snapshot shape is also how the file rots INVISIBLY

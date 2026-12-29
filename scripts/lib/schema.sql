@@ -3,12 +3,12 @@
 -- in-memory database on every generator run, before the committed dump
 -- (scripts/data/bbsbh.sql) replays its INSERT statements on top.
 
--- Collapses team-score.json's and season-score.json's parallel
--- season -> team -> date structures into one table. `metric` distinguishes
--- the three snapshot kinds that used to live in two separate files:
+-- team-score.json's season -> team -> date structure as one table. `metric`
+-- distinguishes the snapshot kinds:
 --   'quality'      - gen-team-score.mjs's season-to-date Quality summary
 --   'current_form' - gen-team-score.mjs's last-10-games diagnostic
---   'surprise'     - gen-season-score.mjs's Season Surprise Score
+--   'surprise'     - retired Season Surprise Score (2026-12); old rows stay in the
+--                    dump, nothing writes or reads them
 -- `payload_json` carries each generator's existing snapshot shape verbatim
 -- (see score/teamFormula.js / buildSnapshots) rather than exploding every
 -- field into its own column, so a formula tweak doesn't require a migration.
@@ -101,15 +101,6 @@ CREATE TABLE IF NOT EXISTS postseason_pitching_totals (
   strikeouts     INTEGER NOT NULL DEFAULT 0
 );
 
--- Available for future generation-time features that want a Quality+Surprise
--- pair without hand-rolling the lookup. Deliberately NOT wired in to replace
--- src/api/score/team.js's leagueSeasonGradesFor: that function computes the
--- grade at a dynamic, PER-PAGE spoiler-safe cutoff (whichever game a reader
--- is viewing), and score/seasonGrade.js's seasonGradeFromScores also runs
--- live for the Team Page's interactive "how this is calculated" explainer —
--- both need the raw dated snapshots and the pure formula in the browser, so
--- a build-time-precomputed grade would either miss historical cutoffs or
--- break the explainer. See docs/adr/0021.
 -- Season-long foul-ball aggregates (gen-fouls.mjs, docs/.scratch/metric-engines/
 -- foul-tracker.md — engines F1-F5). A completed game's fouls are immutable, so
 -- like postseason_* these tables accumulate via incrementing upserts as each
@@ -827,19 +818,6 @@ CREATE TABLE IF NOT EXISTS postseason_record_pitcher_roles (
   games_started INTEGER NOT NULL,
   PRIMARY KEY (person_id, season, sport_id)
 );
-
-CREATE VIEW IF NOT EXISTS season_grade AS
-SELECT
-  q.season, q.team_id, q.date,
-  q.payload_json AS quality_json,
-  (
-    SELECT s.payload_json FROM team_snapshots s
-    WHERE s.season = q.season AND s.team_id = q.team_id
-      AND s.metric = 'surprise' AND s.date <= q.date
-    ORDER BY s.date DESC LIMIT 1
-  ) AS surprise_json
-FROM team_snapshots q
-WHERE q.metric = 'quality';
 
 -- ABS CHALLENGES (gen-abs-challenges.mjs -> public/data/abs-challenges.json).
 -- One row per Automated Ball-Strike challenge, at every level that runs the

@@ -1,6 +1,6 @@
 # Season Grade — one verdict with two visible drivers
 
-> **Retired 2026-11-17.** Season Grade's only surface, the Grade column on /standings, was removed, and `src/api/score/seasonGrade.js` was deleted with it. The nightly `team-score.json` is still written. This page is kept as the record of how the grade worked.
+> **Retired 2026-11-17.** Season Grade's only surface, the Grade column on /standings, was removed, and `src/api/score/seasonGrade.js` was deleted with it. The nightly `team-score.json` is still written, because the postseason odds read it. The Vs. expectation half (Season Surprise: `season-score.json`, `gen-season-score.mjs`, `docs/season-score.md`) was removed in December 2026; git history has it. This page is kept as the record of how the grade worked.
 
 Season Grade answers: **how impressive has this team's season been, considering
 both its play and the assignment it entered the year with?** It is an MLB-only,

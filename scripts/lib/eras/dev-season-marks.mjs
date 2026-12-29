@@ -43,9 +43,9 @@ const AA_TEXT = 4.5
 const HEX = /^#[0-9a-f]{6}$/i
 const COLOUR_FIELDS = ['bar', 'accent', 'onBar']
 
-// `119-1945-1957.svg`, or `.png` for the art fetch.mjs already placed.
+// `119-1945-1957.svg`, a `.png` upload, or a `.webp` (the fetched art, converted to save bytes).
 export function resolveEraFile(name) {
-  if (typeof name !== 'string' || !/^[1-9]\d*-\d{4}-\d{4}\.(svg|png)$/.test(name)) {
+  if (typeof name !== 'string' || !/^[1-9]\d*-\d{4}-\d{4}\.(svg|png|webp)$/.test(name)) {
     throw new Error(`era art name is not writable: ${name}`)
   }
   const abs = path.resolve(REPO_ROOT, ART_DIR, name)

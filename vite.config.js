@@ -527,7 +527,7 @@ export default defineConfig({
         // files at a time, plus the link-preview card,
         // each with its own reason below.
         globIgnores: [
-          // Gameday's big-play celebration art (~6.5 MB), also the Animation
+          // Gameday's big-play celebration art (~2.3 MB), also the Animation
           // Lab's. Each role loads after the reveal tap that earns it; an
           // install must not precache every atlas.
           '**/art/ballpark/**',
@@ -553,7 +553,7 @@ export default defineConfig({
           // renders it. Precaching it put 85 KB on every install to serve a
           // request that can never come from a page this worker controls.
           '**/og-image.png',
-          // Historical club marks (~4.4 MB, 52 files; a team page shows one
+          // Historical club marks (~1.4 MB, 52 files; a team page shows one
           // era at a time). Loaded per page and kept offline by the runtime
           // rule below. /logos/home-run-derby-2026.svg stays precached (the
           // slate's DerbyCard draws it), and so does postseason-marks/: it
@@ -638,9 +638,9 @@ export default defineConfig({
             // it: an LRU cap sized for a page-snapshot cache would evict a
             // visited page's data on the next player tap.
             urlPattern: ({ url }) =>
-              // Career WAR, Savant history, OVR ratings and their history, minor-league seasons, coaching history, coaching staffs and contracts, all bucketed
+              // Career WAR, OVR ratings and their history, coaching history, coaching staffs and contracts, all bucketed
               // on personId % 100 like the rookie records.
-              /^\/data\/(?:war-history|savant-history|ovr|ovr-history|milb-seasons|manager-history|manager-staff|player-contracts)\/\d{2}\.json$/.test(
+              /^\/data\/(?:war-history|ovr|ovr-history|manager-history|manager-staff|player-contracts)\/\d{2}\.json$/.test(
                 url.pathname,
               ) ||
               // A season store (ADR-0086): its seasons.json and one season's

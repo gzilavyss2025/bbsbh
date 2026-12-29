@@ -26,7 +26,7 @@ batter board:
 ## Decision
 
 1. **One table per season, never pooled.** `gen-xwoba-table.mjs` writes
-   `public/data/xwoba-table/{season}.json`: a 126 x 181 lattice (0 to 125 mph,
+   `scripts/data/build-only/xwoba-table/{season}.json`: a 126 x 181 lattice (0 to 125 mph,
    -90 to 90 degrees) in thousandths. Each cell is the mean of Savant's
    estimate over the smallest box around the cell that holds 3 balls. The
    estimator and the lookup are in `scripts/lib/pitch/xwoba.mjs`.
@@ -92,7 +92,7 @@ batter board:
 
 ## Addendum (2026-10-13): an xBA lattice beside it (#1912)
 
-`gen-xwoba-table.mjs` also writes `public/data/xba-table/{season}.json`, in the same shape. It
+`gen-xwoba-table.mjs` also writes `scripts/data/build-only/xba-table/{season}.json`, in the same shape. It
 fits Savant's `estimated_ba_using_speedangle` with the same `fitTable` on the same day files, so
 one run builds both tables. The xBA table is checked before it is written: a lattice lookup per
 ball against Savant's own estimate, over the season's balls in play (`XBA_GATE` in

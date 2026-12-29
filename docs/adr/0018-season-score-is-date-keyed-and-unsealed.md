@@ -1,5 +1,7 @@
 # Season Surprise Score is unsealed only at the Team Page's standings cutoff
 
+> **Retired December 2026.** The score lost its last reader on 2026-11-17 and was removed: file, generator and formula. The date contract below still governs the postseason odds.
+
 The Team Page already shows a club's record and division standings unsealed.
 Season Surprise Score is a transformation of that same season-level result,
 not a result of the game a user may be scoring. It may therefore render outside

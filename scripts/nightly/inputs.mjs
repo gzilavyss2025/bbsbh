@@ -24,7 +24,7 @@ import { getJson } from '../lib/statsapi.mjs'
 
 export const UPCOMING_DAYS = 14 // gen-vs-team-splits.mjs reads the next 14 days
 
-// step id -> which gate it waits on, and the public/data datasets it writes (by
+// step id -> which gate it waits on, and the datasets it writes (by
 // check-data-freshness.mjs's names: a file, or a directory with a trailing /).
 export const GATES = {
   'game-notes': { when: 'upcoming', datasets: ['game-notes/'] },
@@ -43,7 +43,6 @@ export const GATES = {
   workload: { when: 'finals', datasets: ['workload.json', 'workload-summary.json'] },
   'run-value': { when: 'finals', datasets: ['run-value.json'] },
   'club-defense-running': { when: 'finals', datasets: ['club-defense-running.json'] },
-  'season-score': { when: 'finals', datasets: ['season-score.json'] },
   'team-score': { when: 'finals', datasets: ['team-score.json'] },
   'comeback-wins': { when: 'finals', datasets: ['comeback-wins.json'] },
   'abs-challenges': { when: 'finalsAaa', datasets: ['abs/'] },

@@ -1,4 +1,4 @@
-// One-time historical sweep for public/data/rookies.json — every player who
+// One-time historical sweep for scripts/data/build-only/rookies.json — every player who
 // has ever debuted in MLB, with the exact date (if any) his career crossed
 // the rookie limit: 130 at-bats OR 50 innings pitched (cumulative, MLB only).
 // NOT the full official MLB rookie rule — that also has a 45-active-roster-
@@ -33,7 +33,7 @@ import { writeRookieShards } from './lib/rookie-shards.mjs'
 import { findCrossingSeason, crossingDateFromGameLog } from './lib/rookie-crossing.mjs'
 
 const here = import.meta.dirname
-const out = join(here, '..', 'public', 'data', 'rookies.json')
+const out = join(here, '..', 'scripts', 'data', 'build-only', 'rookies.json')
 
 // Strict on purpose: a bare `--flag` is ignored, so a mistyped value flag falls
 // back to its default. The shared parseArgs in lib/args.mjs would make it `true`.

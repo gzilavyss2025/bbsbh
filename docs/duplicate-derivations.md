@@ -70,9 +70,8 @@ Bucket codes: **A** = actual disagreement, **D** = deliberate difference,
 
 | # | Quantity | Homes (file: function) | Where they split | Why it is on purpose |
 | --- | --- | --- | --- | --- |
-| D1 | Expected wins from runs | `src/api/standings.js`: `expectedRecord` (MLB `xWinLoss`, else PythagenPat, exponent ((RS+RA)/G)^0.287); `scripts/gen-season-score.mjs`: `pythagoreanPace` (same, times 162); `src/api/score/teamFormula.js`: `pythagoreanPct` (fixed 1.83, park-adjusted runs) | Every club, most in an extreme park | Standings show MLB's own figure. Team Score judges a club apart from its park. Only the Team Score side says so. |
+| D1 | Expected wins from runs | `src/api/standings.js`: `expectedRecord` (MLB `xWinLoss`, else PythagenPat, exponent ((RS+RA)/G)^0.287); `src/api/score/teamFormula.js`: `pythagoreanPct` (fixed 1.83, park-adjusted runs) | Every club, most in an extreme park | Standings show MLB's own figure. Team Score judges a club apart from its park. Only the Team Score side says so. |
 | D2 | Standard deviation | Divide by n: `src/lib/statTiers.js`: `meanAndSd`; `scripts/gen-workload.mjs`: `meanSd`; `scripts/lib/savant.mjs`: `meanSd`. Divide by n−1: `scripts/gen-gate.mjs`: `stdev`; `src/lib/euz.js`: `silverman` | Small pools | A whole league pool is a population. A season in progress, or a bandwidth estimate, is a sample. `savant.mjs` does not say which it uses. |
-| D3 | Home win probability of one game | `scripts/gen-season-score.mjs`: `expectedHomeWinProbability` (club home factor, clamp 0.25–0.75 on wins/162); `scripts/gen-postseason-odds.mjs`: `homeWinProbability` (league `HOME_WIN_PROBABILITY`, clamp 0.05–0.95 on rates) | Every club with a home factor far from 0.54 | Different inputs (wins against rates). The odds file does not say why it uses the league edge and not the club edge. |
 | D4 | Starter or reliever | 0.5 of games: `src/api/person/identity.js`: `pitcherRole`; `scripts/gen-workload.mjs` (role). 0.4 of games: `scripts/lib/salaries.mjs`: `pitcherRole`; `scripts/lib/contract-pay-rank.mjs`: `pitcherGroup` | A pitcher with 40–49% starts | The money pages ask which pay market a swingman is in. The player page picks a tile set. Only the 0.4 side says so. |
 | D5 | "In the zone" | Ball touches the zone (edges widened by `BALL_R`): `src/api/derive.js`: `isMissedCall`; `src/api/umpireFavor.js`; `scripts/gen-umpire-accuracy.mjs`. Centre inside the zone: `src/lib/zone/zoneGeometry.js`: `inZone` (command grid) | A pitch on the black | Accuracy asks if a call was right. Command asks where the pitcher put the ball. |
 | D6 | Times through the order: the trip number | Distinct innings faced: `src/api/callout-notes/tto.js`: `enteringStarterTrip`. Every PA in the game: `scripts/gen-callouts.mjs`: `ttoSplits` | A batter who bats twice in one inning against the starter | The live card can only fire later than the generator's bucket, never earlier. But the generator's comment cites a live `timesFacingPitcher` walk that no longer exists and says the two match. Fix the comment. |
@@ -149,15 +148,6 @@ named. The text is exact.
 // Population SD (divide by n), like statTiers.js's meanAndSd: the column is the
 // whole board, not a sample of it. gen-gate.mjs's stdev divides by n-1 because
 // its rows stand in for a season that is still being played.
-```
-
-**`scripts/gen-postseason-odds.mjs`, above `homeWinProbability` (D3):**
-
-```js
-// The LEAGUE home edge for every game, not each home club's own factor
-// (teamHomeFieldFactor, which gen-season-score.mjs passes). The clamps differ
-// from that file's too (0.05-0.95 on rates here, 0.25-0.75 on wins/162 there)
-// because the inputs are team-score.json's neutral-site rates.
 ```
 
 **`src/api/person/identity.js`, above `pitcherRole`, and `scripts/gen-workload.mjs`, above the role block (D4):**

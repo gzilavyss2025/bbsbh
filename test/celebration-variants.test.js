@@ -7,7 +7,7 @@ import { celebrationForPlay } from '../src/screens/gameday/next/cutscene/integra
 import { isolateFrames } from '../src/screens/gameday/next/cutscene/ballpark/atlas.js'
 
 test('all five generated actions decode to six complete, isolated playback cells', async () => {
-  const source = sharp(new URL('../public/art/ballpark/celebrations.png', import.meta.url).pathname)
+  const source = sharp(new URL('../public/art/ballpark/celebrations.webp', import.meta.url).pathname)
   for (const id of ['rbi', 'grandSlam', 'multiRbi', 'homeRun', 'strikeout']) {
     const { character } = BALLPARK_SCENES[id]
     assert.equal(character.sourceCells.length, 6)

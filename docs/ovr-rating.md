@@ -47,7 +47,7 @@ How part B derived them:
 - **Pools.** Part B added the denominator from the full level pools, 2009-2019:
   every player with a season line at the level (hitters 100 PA or more, pitchers 30
   IP or more) who had no MLB game before that season. A player counts as arrived
-  when he later crosses the rookie threshold (`public/data/rookies.json`). The Rk
+  when he later crosses the rookie threshold (`scripts/data/build-only/rookies.json`). The Rk
   row uses the Arizona and Gulf Coast leagues only, and it stands on that pool
   alone.
 - **Shares (data).** AAA 33.1%, AA 30.3%, High-A 21.7%, A 16.5%, Rk complex 8.6%.
@@ -254,9 +254,9 @@ not swing a rating. It includes minor-league career history.
 
 - **Recency decay (start values).** Marcel-style weights of 5/4/3 on the last three
   seasons, plus a smaller tail for earlier ones. The weights and the tail are
-  guesses to tune. `docs/season-score.md` already uses a Marcel-style baseline
+  guesses to tune. The retired Season Surprise Score used a Marcel-style baseline
   (prior three seasons weighted 3/2/1, regressed with 50 games of .500 baseball),
-  so the idea has precedent here. Its weights differ from these.
+  so the idea had precedent here. Its weights differ from these.
 - **Age term (decided form).** The fit is in `.scratch/ovr/age-shift/`
   (`findings-age-shift.md`, with the tables and scripts). It uses Savant percentile
   boards for 2015-2025 and birth dates from the stats API. Version one:
@@ -280,7 +280,7 @@ not swing a rating. It includes minor-league career history.
   swing length exist from 2023 only.
 - **Minor-league seasons.** They enter through the level ceilings above, at a
   discount. Minor-league years have no Statcast (part A), so they use the
-  level-relative stats percentile (`public/data/milb-seasons/` for 2021-2025,
+  level-relative stats percentile (`scripts/data/build-only/milb-seasons/` for 2021-2025,
   `prospect-trend.json` for the current season). A row weighs recency x level weight
   x playing time (`LEVEL_WEIGHT` in `src/api/milb/seasons.js`; 400 PA or 150 IP is
   full). **Decided (2026-10-08, #1803):** only a player with fewer than 3 MLB seasons

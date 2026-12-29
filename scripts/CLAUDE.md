@@ -9,8 +9,8 @@ is immutable. Each generator's READER module is documented in
 
 ## The SQLite data layer (`scripts/lib/schema.sql`, `scripts/lib/db.js`)
 
-The generators that call `openDb()` (for example `gen-team-score.mjs`,
-`gen-season-score.mjs`, and `gen-postseason-leaders.mjs`) write into a shared SQLite database instead of hand-rolling their own JSON
+The generators that call `openDb()` (for example `gen-team-score.mjs`
+and `gen-postseason-leaders.mjs`) write into a shared SQLite database instead of hand-rolling their own JSON
 read-merge-write cycle, then export the same JSON shapes the reader modules
 already expect — see `docs/adr/0021`. `openDb()` reconstitutes an in-memory
 database from committed TEXT dumps (`scripts/data/*.sql`, plain `INSERT`

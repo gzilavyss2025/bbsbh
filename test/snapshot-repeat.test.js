@@ -1,6 +1,6 @@
 // The nightly score generators skip a team_snapshots row that repeats the
 // team's previous one (only `asOf` moved). Without that, every offseason night
-// added a 162-game copy of each club's final line to season-score.json,
+// added a 162-game copy of each club's final line to
 // team-score.json and scripts/data/team-snapshots.sql.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'

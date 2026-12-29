@@ -5,7 +5,7 @@
 // gen-team-score.mjs) rather than a separate projection system, so the odds
 // stay in lockstep with the Team Score badge already on the Team Page.
 //
-// The file stores date-keyed snapshots, same shape as season-score.json, so a
+// The file stores date-keyed snapshots, same shape as team-score.json, so a
 // historical Team Page can render the odds AS THEY STOOD entering its
 // spoiler-safe cutoff rather than today's live number. Normal nightly use
 // appends yesterday's snapshot; --date=YYYY-MM-DD rebuilds one date, and
@@ -25,7 +25,7 @@ import { writeJsonAtomic } from './lib/io.js'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'postseason-odds.json')
-const teamScorePath = join(here, '..', 'public', 'data', 'team-score.json')
+const teamScorePath = join(here, '..', 'scripts', 'data', 'build-only', 'team-score.json')
 const MLB_LEAGUES = [103, 104]
 const HOME_WIN_PROBABILITY = 0.54
 const DEFAULT_SIMS = 5000
@@ -41,9 +41,8 @@ const addDays = (date, n) => {
 }
 const previousUtcDay = () => addDays(isoDay(new Date()), -1)
 
-// Same log-odds combiner as gen-season-score.mjs's expectedHomeWinProbability,
-// but on WIN PROBABILITIES directly rather than wins/162 — the strength inputs
-// here are already rates (team-score.json's weightedWins/games).
+// A log-odds combiner on WIN PROBABILITIES — the strength inputs here are
+// already rates (team-score.json's weightedWins/games).
 export function homeWinProbability(homeStrength, awayStrength) {
   const logit = (p) => Math.log(p / (1 - p))
   const logistic = (x) => 1 / (1 + Math.exp(-x))

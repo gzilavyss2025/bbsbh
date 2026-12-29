@@ -1,4 +1,4 @@
-// Regenerates public/data/rookies.json — every player's rookie window (debut
+// Regenerates scripts/data/build-only/rookies.json — every player's rookie window (debut
 // date + the date, if any, his career crossed the rookie limit: 130 at-bats OR
 // 50 innings pitched, cumulative, MLB only). Feeds RookiePill (a "still
 // rookie-eligible" pill on the roster/lineup surfaces) and the player page's
@@ -45,7 +45,7 @@ import { mapConcurrent } from './lib/concurrency.mjs'
 import { findCrossingSeason, crossingDateFromGameLog } from './lib/rookie-crossing.mjs'
 
 const here = import.meta.dirname
-const out = join(here, '..', 'public', 'data', 'rookies.json')
+const out = join(here, '..', 'scripts', 'data', 'build-only', 'rookies.json')
 
 // Run an async mapper across items with a small concurrency cap (be polite to
 // statsapi). Mirrors gen-milestones.mjs's helper.

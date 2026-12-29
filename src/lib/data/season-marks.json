@@ -17,7 +17,7 @@
         "to": 2010,
         "name": "West Tennessee Diamond Jaxx",
         "abbr": "WTN",
-        "file": "104-1998-2010.png"
+        "file": "104-1998-2010.webp"
       }
     ],
     "108": [
@@ -99,7 +99,7 @@
         "to": 2006,
         "name": "Arizona Diamondbacks",
         "abbr": "ARI",
-        "file": "109-1998-2006.png",
+        "file": "109-1998-2006.webp",
         "source": "Gary's Drive folder 'eras logos'"
       },
       {
@@ -107,7 +107,7 @@
         "to": 2023,
         "name": "Arizona Diamondbacks",
         "abbr": "ARI",
-        "file": "109-2007-2023.png",
+        "file": "109-2007-2023.webp",
         "source": "Gary's Drive folder 'eras logos'"
       }
     ],
@@ -124,7 +124,7 @@
         "to": 1913,
         "name": "Brooklyn Dodgers",
         "abbr": "BRO",
-        "file": "119-1910-1913.png",
+        "file": "119-1910-1913.webp",
         "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Dodgers_1910-1913_logo.png",
         "license": "Public domain",
         "restriction": "trademarked"
@@ -151,7 +151,7 @@
         "to": 1957,
         "name": "Brooklyn Dodgers",
         "abbr": "BRO",
-        "file": "119-1945-1957.png",
+        "file": "119-1945-1957.webp",
         "source": "https://commons.wikimedia.org/wiki/File%3ABrooklyn_Dodgers_Primary_Logo_(1945_to_1957).png",
         "license": "Public domain",
         "restriction": "trademarked"
@@ -425,7 +425,7 @@
         "to": 1980,
         "name": "Atlanta Braves",
         "abbr": "ATL",
-        "file": "144-1972-1980.png",
+        "file": "144-1972-1980.webp",
         "source": "Gary's Drive folder 'eras logos'"
       }
     ],
@@ -459,7 +459,7 @@
         "to": 1993,
         "name": "Milwaukee Brewers",
         "abbr": "MIL",
-        "file": "158-1978-1993.png",
+        "file": "158-1978-1993.webp",
         "source": "Gary's Drive folder 'eras logos'"
       },
       {
@@ -467,7 +467,7 @@
         "to": 1999,
         "name": "Milwaukee Brewers",
         "abbr": "MIL",
-        "file": "158-1994-1999.png",
+        "file": "158-1994-1999.webp",
         "source": "Gary's Drive folder 'eras logos'"
       },
       {
@@ -475,7 +475,7 @@
         "to": 2019,
         "name": "Milwaukee Brewers",
         "abbr": "MIL",
-        "file": "158-2000-2019.png",
+        "file": "158-2000-2019.webp",
         "source": "Gary's Drive folder 'eras logos'"
       }
     ],
@@ -485,7 +485,7 @@
         "to": 1993,
         "name": "Charleston Rainbows",
         "abbr": "CHS",
-        "file": "233-1985-1993.png"
+        "file": "233-1985-1993.webp"
       }
     ],
     "237": [
@@ -524,7 +524,7 @@
         "to": 2002,
         "name": "Calgary Cannons",
         "abbr": "CAL",
-        "file": "342-1985-2002.png"
+        "file": "342-1985-2002.webp"
       }
     ],
     "400": [
@@ -533,7 +533,7 @@
         "to": 2018,
         "name": "Las Vegas 51s",
         "abbr": "LV",
-        "file": "400-2001-2018.png"
+        "file": "400-2001-2018.webp"
       }
     ],
     "401": [
@@ -542,7 +542,7 @@
         "to": 2002,
         "name": "San Bernardino Stampede",
         "abbr": "SB",
-        "file": "401-1996-2002.png"
+        "file": "401-1996-2002.webp"
       }
     ],
     "402": [
@@ -551,7 +551,7 @@
         "to": 2013,
         "name": "Akron Aeros",
         "abbr": "AKR",
-        "file": "402-1997-2013.png"
+        "file": "402-1997-2013.webp"
       }
     ],
     "414": [
@@ -570,7 +570,7 @@
         "to": 2024,
         "name": "Bowie Baysox",
         "abbr": "BOW",
-        "file": "418-1993-2024.png"
+        "file": "418-1993-2024.webp"
       }
     ],
     "420": [
@@ -605,7 +605,7 @@
         "to": 1994,
         "name": "Bakersfield Dodgers",
         "abbr": "BAK",
-        "file": "423-1985-1994.png",
+        "file": "423-1985-1994.webp",
         "like": 119
       }
     ],
@@ -615,7 +615,7 @@
         "to": 2020,
         "name": "Lakewood BlueClaws",
         "abbr": "LWD",
-        "file": "427-2001-2020.png"
+        "file": "427-2001-2020.webp"
       }
     ],
     "428": [
@@ -624,7 +624,7 @@
         "to": 2005,
         "name": "Greenville Bombers",
         "abbr": "GVL",
-        "file": "428-2005-2005.png"
+        "file": "428-2005-2005.webp"
       }
     ],
     "431": [
@@ -633,7 +633,7 @@
         "to": 2008,
         "name": "Richmond Braves",
         "abbr": "RIC",
-        "file": "431-1985-2008.png",
+        "file": "431-1985-2008.webp",
         "like": 144
       },
       {
@@ -641,7 +641,7 @@
         "to": 2017,
         "name": "Gwinnett Braves",
         "abbr": "GWN",
-        "file": "431-2009-2017.png",
+        "file": "431-2009-2017.webp",
         "like": 144
       }
     ],
@@ -711,7 +711,7 @@
         "to": 2002,
         "name": "Michigan Battle Cats",
         "abbr": "MIC",
-        "file": "456-1995-2002.png"
+        "file": "456-1995-2002.webp"
       },
       {
         "from": 2003,
@@ -738,14 +738,14 @@
         "to": 1993,
         "name": "Greensboro Hornets",
         "abbr": "GBO",
-        "file": "477-1985-1993.png"
+        "file": "477-1985-1993.webp"
       },
       {
         "from": 1994,
         "to": 2004,
         "name": "Greensboro Bats",
         "abbr": "GBO",
-        "file": "477-1994-2004.png"
+        "file": "477-1994-2004.webp"
       }
     ],
     "478": [
@@ -754,7 +754,7 @@
         "to": 1993,
         "name": "Augusta Pirates",
         "abbr": "AUG",
-        "file": "478-1988-1993.png",
+        "file": "478-1988-1993.webp",
         "like": 134
       }
     ],
@@ -780,7 +780,7 @@
         "to": 2024,
         "name": "Lynchburg Hillcats",
         "abbr": "LYN",
-        "file": "481-1995-2024.png"
+        "file": "481-1995-2024.webp"
       }
     ],
     "482": [
@@ -797,14 +797,14 @@
         "to": 1999,
         "name": "Jackson Generals",
         "abbr": "JAC",
-        "file": "482-1991-1999.png"
+        "file": "482-1991-1999.webp"
       },
       {
         "from": 2000,
         "to": 2004,
         "name": "Round Rock Express",
         "abbr": "RR",
-        "file": "482-2000-2004.png"
+        "file": "482-2000-2004.webp"
       }
     ],
     "485": [
@@ -821,7 +821,7 @@
         "to": 2011,
         "name": "Kinston Indians",
         "abbr": "KIN",
-        "file": "485-1987-2011.png"
+        "file": "485-1987-2011.webp"
       }
     ],
     "487": [
@@ -838,7 +838,7 @@
         "to": 2019,
         "name": "Kannapolis Intimidators",
         "abbr": "KAN",
-        "file": "487-2001-2019.png"
+        "file": "487-2001-2019.webp"
       }
     ],
     "492": [
@@ -847,7 +847,7 @@
         "to": 1992,
         "name": "Cedar Rapids Reds",
         "abbr": "CR",
-        "file": "492-1985-1992.png",
+        "file": "492-1985-1992.webp",
         "like": 113
       }
     ],
@@ -857,7 +857,7 @@
         "to": 1987,
         "name": "Charlotte O's",
         "abbr": "CLT",
-        "file": "494-1985-1987.png",
+        "file": "494-1985-1987.webp",
         "like": 110
       }
     ],
@@ -875,7 +875,7 @@
         "to": 2004,
         "name": "Clinton Lumber Kings",
         "abbr": "CLI",
-        "file": "500-1994-2004.png"
+        "file": "500-1994-2004.webp"
       }
     ],
     "503": [
@@ -884,7 +884,7 @@
         "to": 2016,
         "name": "Brevard County Manatees",
         "abbr": "BRV",
-        "file": "503-1994-2016.png"
+        "file": "503-1994-2016.webp"
       }
     ],
     "505": [
@@ -903,7 +903,7 @@
         "to": 2019,
         "name": "Fort Myers Miracle",
         "abbr": "FTM",
-        "file": "509-1992-2019.png"
+        "file": "509-1992-2019.webp"
       }
     ],
     "510": [
@@ -922,7 +922,7 @@
         "to": 2005,
         "name": "Norwich Navigators",
         "abbr": "NOR",
-        "file": "514-1995-2005.png"
+        "file": "514-1995-2005.webp"
       }
     ],
     "516": [
@@ -997,7 +997,7 @@
         "to": 2015,
         "name": "New Britain Rock Cats",
         "abbr": "NBR",
-        "file": "538-1997-2015.png"
+        "file": "538-1997-2015.webp"
       }
     ],
     "541": [
@@ -1069,7 +1069,7 @@
         "to": 2021,
         "name": "Beloit Snappers",
         "abbr": "BEL",
-        "file": "554-1995-2021.png"
+        "file": "554-1995-2021.webp"
       }
     ],
     "559": [
@@ -1087,7 +1087,7 @@
         "to": 2016,
         "name": "Jacksonville Suns",
         "abbr": "JAX",
-        "file": "564-1991-2016.png"
+        "file": "564-1991-2016.webp"
       }
     ],
     "565": [
@@ -1116,7 +1116,7 @@
         "to": 2006,
         "name": "Lakeland Tigers",
         "abbr": "LAK",
-        "file": "570-1985-2006.png",
+        "file": "570-1985-2006.webp",
         "like": 116
       }
     ],
@@ -1126,7 +1126,7 @@
         "to": 2008,
         "name": "Fort Wayne Wizards",
         "abbr": "FW",
-        "file": "584-1993-2008.png"
+        "file": "584-1993-2008.webp"
       }
     ],
     "587": [
@@ -1145,7 +1145,7 @@
         "to": 1987,
         "name": "Fort Myers Royals",
         "abbr": "FTM",
-        "file": "3701-1985-1987.png",
+        "file": "3701-1985-1987.webp",
         "like": 118
       }
     ],
@@ -1163,7 +1163,7 @@
         "to": 2004,
         "name": "Capital City Bombers",
         "abbr": "CAP",
-        "file": "3705-1993-2004.png"
+        "file": "3705-1993-2004.webp"
       }
     ],
     "3711": [
@@ -1182,7 +1182,7 @@
         "to": 2018,
         "name": "Buies Creek Astros",
         "abbr": "BC",
-        "file": "3712-2017-2018.png",
+        "file": "3712-2017-2018.webp",
         "like": 117
       }
     ],

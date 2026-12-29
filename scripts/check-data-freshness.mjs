@@ -31,6 +31,8 @@ import path from 'node:path'
 
 const ROOT = path.join(import.meta.dirname, '..')
 const DATA_DIR = path.join(ROOT, 'public/data')
+// Generator output the app never fetches, so it is not deployed. Same guard.
+const BUILD_ONLY_DIR = path.join(ROOT, 'scripts/data/build-only')
 
 // HOURS, not days, and that distinction is the whole guard. This check runs at
 // the END of the nightly job, so a dataset written tonight is minutes old and
@@ -179,9 +181,10 @@ function readStamp(file, name) {
   return null
 }
 
-// Every dataset under public/data: a top-level .json file, or a directory,
+// Every dataset under public/data and scripts/data/build-only: a top-level .json file, or a directory,
 // which stamps itself through an index.json if it has one.
-export function collectDatasets(dataDir = DATA_DIR) {
+export function collectDatasets(dataDir) {
+  if (!dataDir) return [DATA_DIR, BUILD_ONLY_DIR].flatMap((d) => collectDatasets(d))
   const out = []
   for (const entry of readdirSync(dataDir).sort()) {
     const full = path.join(dataDir, entry)

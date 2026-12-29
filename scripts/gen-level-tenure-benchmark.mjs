@@ -13,7 +13,7 @@
 // window or the reconstruction rule below.
 //
 // THE COHORT. Every MLB debutant whose career crossed the REAL rookie
-// threshold (public/data/rookies.json's own `rookieUntil` — 130 AB or 50 IP,
+// threshold (scripts/data/build-only/rookies.json's own `rookieUntil` — 130 AB or 50 IP,
 // cumulative), reused rather than reinvented so a cup-of-coffee call-up never
 // counts as a graduation. The debut window slides with `today`: the most
 // recent DEBUT_WINDOW_YEARS classes ending YEARS_TO_RESOLVE years ago, so a
@@ -45,7 +45,7 @@ import { mapConcurrent } from './lib/concurrency.mjs'
 import { readJsonOr, writeJsonAtomic } from './lib/io.js'
 
 const here = import.meta.dirname
-const rookiesPath = join(here, '..', 'public', 'data', 'rookies.json')
+const rookiesPath = join(here, '..', 'scripts', 'data', 'build-only', 'rookies.json')
 const out = join(here, '..', 'public', 'data', 'level-tenure-benchmark.json')
 
 const MILB_SPORT_IDS = [11, 12, 13, 14]

@@ -17,8 +17,8 @@
 // already happened once with separate JSON-committing crons. Splitting by
 // group means each workflow's commit only ever touches the file(s) it owns,
 // restoring the same per-file isolation the all-JSON setup had. openDb()
-// still loads every group's dump so cross-table queries (e.g. the
-// season_grade view) see the full picture; only dumpGroup() is scoped.
+// still loads every group's dump so cross-table queries
+// see the full picture; only dumpGroup() is scoped.
 //
 // Uses node:sqlite (built into Node >=22.5, stable since Node 26) rather
 // than better-sqlite3 specifically because the nightly workflows run `node
