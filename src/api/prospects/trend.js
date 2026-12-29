@@ -7,6 +7,8 @@
 // ProspectTrendPill (src/components/badges/ProspectTrendPill.jsx) is the
 // only consumer, wired onto /prospects.
 
+import { staticJson } from '../staticJson.js'
+
 const SNAPSHOT_URL = '/data/prospect-trend.json'
 const EMPTY_SNAPSHOT = { generatedAt: null, dataThrough: null, players: [] }
 
@@ -75,6 +77,15 @@ export function fetchProspectTrend() {
   }
   return trendPromise
 }
+
+// The same rows without `history`, in their own file: 9 KB gzipped, not 187. Only the Prospect
+// Card's trend chart draws the history, so a surface that shows today's standing (/prospects,
+// the team page's Farm band) reads this one. Plain rows; there is nothing left to pack.
+export const trendNow = (snapshot) => ({
+  ...snapshot,
+  players: snapshot.players.map(({ history: _history, ...row }) => row),
+})
+export const fetchProspectTrendNow = staticJson('/data/prospect-trend-now.json', { fallback: EMPTY_SNAPSHOT })
 
 // A player's trend row, or null when he has no current-level line (not a
 // prospect in the source snapshot, or a two-way edge case gen-prospect-trend

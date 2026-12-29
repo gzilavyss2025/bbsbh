@@ -1,4 +1,5 @@
-// Regenerates public/data/prospect-trend.json — a stats-based, level-relative
+// Regenerates public/data/prospect-trend.json, and prospect-trend-now.json (the same rows
+// without `history`, for the surfaces that draw no chart) — a stats-based, level-relative
 // percentile signal for prospects in public/data/top-prospects.json, meant to
 // complement (not replace) the weekly-refreshed Pipeline rank: a prospect's
 // underlying performance can drift between re-ranks, and this reflects that
@@ -45,7 +46,7 @@
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fetchLevelSeasonStats, combineToPool } from '../src/api/statsLevels.js'
-import { packProspectTrend } from '../src/api/prospects/trend.js'
+import { packProspectTrend, trendNow } from '../src/api/prospects/trend.js'
 import { buildPopulations, snapshotRow, movementSince, historyRow } from './lib/prospectPercentile.mjs'
 import { fetchLevelAverageAges } from './lib/prospectAgeBenchmark.mjs'
 import { openDb, dumpGroup, repeatsPrevious } from './lib/db.js'
@@ -54,6 +55,7 @@ import { writeJsonAtomic } from './lib/io.js'
 const here = import.meta.dirname
 const topProspectsFile = join(here, '..', 'public', 'data', 'top-prospects.json')
 const out = join(here, '..', 'public', 'data', 'prospect-trend.json')
+const outNow = join(here, '..', 'public', 'data', 'prospect-trend-now.json')
 const SOURCE = 'prospect-trend'
 const MOVEMENT_WINDOW_DAYS = 14
 
@@ -184,7 +186,9 @@ async function main() {
   rows.sort((a, b) => a.player_id - b.player_id)
   await dumpGroup(db, 'player-snapshots')
 
-  await writeJsonAtomic(out, packProspectTrend(exportJson(db, rows, levelAverageAge, asOf, today)))
+  const snapshot = exportJson(db, rows, levelAverageAge, asOf, today)
+  await writeJsonAtomic(out, packProspectTrend(snapshot))
+  await writeJsonAtomic(outNow, trendNow(snapshot))
   console.log(`${repeats} of ${rows.length} rows unchanged since the last snapshot, not stored`)
   db.close()
   console.log(`wrote ${out} (${pool.length} prospects with a current-level line, ${qualifiedCount} qualified)`)

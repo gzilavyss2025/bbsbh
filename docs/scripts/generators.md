@@ -1535,7 +1535,8 @@ don't run these by hand.
   written only after the scrape's validation gates pass; frozen-append, no back-fill
   (#2970). Pure half: `scripts/lib/milb/top100-history.mjs`. Reader:
   `src/api/prospects/top100History.js`. Detail: `docs/top-prospects.md`.
-- `gen-prospect-trend.mjs` → `public/data/prospect-trend.json` — a nightly,
+- `gen-prospect-trend.mjs` → `public/data/prospect-trend.json` + `prospect-trend-now.json`
+  (the same rows without `history`, `trendNow`) — a nightly,
   level-relative OPS/ERA percentile for every prospect in
   `top-prospects.json`, computed straight from statsapi's own season splits
   (`fetchLevelSeasonStats`/`combineToPool`, `src/api/statsLevels.js`) — no

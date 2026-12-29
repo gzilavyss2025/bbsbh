@@ -15,6 +15,8 @@ import {
   prospectCardView,
   prospectCardFor,
   packProspectTrend,
+  trendNow,
+  fetchProspectTrendNow,
   unpackProspectTrend,
 } from '../src/api/prospects/trend.js'
 
@@ -483,4 +485,35 @@ test('unpack tolerates null, {} and a packed snapshot with no players', () => {
   assert.deepEqual(unpackProspectTrend({}), {})
   const empty = { ...PLAIN, players: [] }
   assert.deepEqual(unpackProspectTrend(packProspectTrend(empty)), empty)
+})
+
+// ---------------------------------------------------------------------------
+// prospect-trend-now.json — the same rows without `history`, for the surfaces that show
+// today's standing. The history is 95% of the full file, and only the trend chart draws it.
+// ---------------------------------------------------------------------------
+test('trendNow is every row and field of the full file but history, and leaves its input alone', () => {
+  const full = structuredClone(PLAIN)
+  const now = trendNow(full)
+  assert.deepEqual(full, PLAIN)
+  assert.equal(now.generatedAt, PLAIN.generatedAt)
+  for (const p of PLAIN.players) {
+    const { history: _history, ...rest } = p
+    assert.deepEqual(prospectTrendById(now, p.playerId), rest)
+  }
+  assert.equal(now.players.length, PLAIN.players.length)
+})
+
+test('fetchProspectTrendNow reads the small file, and a failure is an empty board', async () => {
+  const real = globalThis.fetch
+  const urls = []
+  globalThis.fetch = async (url) => {
+    urls.push(String(url))
+    return { ok: false, status: 404 }
+  }
+  try {
+    assert.deepEqual((await fetchProspectTrendNow()).players, [])
+    assert.deepEqual(urls, ['/data/prospect-trend-now.json'])
+  } finally {
+    globalThis.fetch = real
+  }
 })
