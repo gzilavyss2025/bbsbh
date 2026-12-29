@@ -6,8 +6,6 @@ import { isolateFrames } from './atlas.js'
 const decoded = new Map()
 const palettes = new Map()
 export const STADIUM_URL = '/art/ballpark/night.webp'
-const ATLAS_URL = '/art/ballpark/home-run.webp'
-export const HOME_RUN_ART = { url: ATLAS_URL, columns: 4, rows: 3, height: 420, centerX: 0.62, top: 12 }
 export const DEFENSE_ART = { url: '/art/ballpark/catch.webp', columns: 4, rows: 3, height: 410, centerX: 0.64, top: 16 }
 
 function loadImage(url) {
@@ -32,11 +30,11 @@ function rgb(css) {
 }
 
 // The art prepareArt already finished for these colours, or null. Synchronous.
-export function preparedArt(helmet, trim, character = HOME_RUN_ART, backdrop = STADIUM_URL) {
+export function preparedArt(helmet, trim, character, backdrop = STADIUM_URL) {
   return palettes.get(`${JSON.stringify(character)}:${backdrop}:${helmet}:${trim}`)?.art ?? null
 }
 
-export function prepareArt(helmet, trim, character = HOME_RUN_ART, backdrop = STADIUM_URL) {
+export function prepareArt(helmet, trim, character, backdrop = STADIUM_URL) {
   const key = `${JSON.stringify(character)}:${backdrop}:${helmet}:${trim}`
   if (palettes.has(key)) return palettes.get(key)
   const ready = Promise.all([loadImage(character.url), loadImage(backdrop)]).then(([source, stadium]) => {

@@ -1,5 +1,4 @@
 import { HOME_RUN, momentAt } from './choreography.js'
-import { HOME_RUN_ART } from './assets.js'
 import { ballAt } from './flight.js'
 import { drawEffects, hopOffset } from './effects.js'
 
@@ -24,7 +23,7 @@ export function drawBallpark(g, art, time, { track = HOME_RUN, still = false, co
     g.fillStyle = colors.chalk
     g.fillRect(bx - 3, by - 1, 7, 3); g.fillRect(bx - 1, by - 3, 3, 7)
   }
-  const character = art.character ?? HOME_RUN_ART
+  const { character } = art
   const cellW = art.atlas.width / character.columns, cellH = art.atlas.height / character.rows
   const height = character.height, width = height * cellW / cellH
   const x = Math.round(WIDTH * character.centerX - width / 2), y = character.top + hopOffset(m.t, track.hop)

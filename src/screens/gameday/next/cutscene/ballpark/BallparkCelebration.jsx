@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Button } from '../../../../../components/ui/control/Button.jsx'
 import { motionIsReduced } from '../../../../../hooks/preferences/motionIsReduced.js'
-import { HOME_RUN_ART, STADIUM_URL, prepareArt, preparedArt } from './assets.js'
+import { STADIUM_URL, prepareArt, preparedArt } from './assets.js'
 import { HOME_RUN, advanceTime, momentAt } from './choreography.js'
 import { HEIGHT, WIDTH, drawBallpark } from './drawBallpark.js'
 import '../../../../../styles/gameday-next/ballpark.css'
@@ -15,7 +15,7 @@ let focusSkipOnMount = false
 
 export function BallparkCelebration({
   headline = 'Home run', name = '', helmet, trim, track = HOME_RUN,
-  character = HOME_RUN_ART, backdrop = STADIUM_URL,
+  character, backdrop = STADIUM_URL,
   time, playing = false, rate = 1, reduced = false, onTime, onDone, onSkip, onReplay, onError,
 }) {
   const canvas = useRef(null), host = useRef(null), skip = useRef(null), again = useRef(null), skipFocused = useRef(false)

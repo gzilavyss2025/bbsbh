@@ -527,7 +527,7 @@ export default defineConfig({
         // files at a time, plus the link-preview card,
         // each with its own reason below.
         globIgnores: [
-          // Gameday's big-play celebration art (~3.7 MB), also the Animation
+          // Gameday's big-play celebration art (~2.3 MB), also the Animation
           // Lab's. Each role loads after the reveal tap that earns it; an
           // install must not precache every atlas.
           '**/art/ballpark/**',

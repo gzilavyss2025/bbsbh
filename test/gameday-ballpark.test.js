@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { HOME_RUN, advanceTime, clampTime, momentAt, stepTime } from '../src/screens/gameday/next/cutscene/ballpark/choreography.js'
+import { DEFENSE_ART } from '../src/screens/gameday/next/cutscene/ballpark/assets.js'
 import { drawBallpark, WIDTH, HEIGHT } from '../src/screens/gameday/next/cutscene/ballpark/drawBallpark.js'
 import { materialFor } from '../src/screens/gameday/next/cutscene/ballpark/materials.js'
 import { BALLPARK_SCENES } from '../src/screens/gameday/next/cutscene/ballpark/scenes.js'
@@ -42,7 +43,7 @@ test('a different event can supply independent choreography without changing the
 })
 
 test('renderer selects isolated atlas cells; a still fixes camera motion', () => {
-  const calls = [], art = { atlas: { width: 1448, height: 1086 }, stadium: {} }
+  const calls = [], art = { atlas: { width: 1448, height: 1086 }, stadium: {}, character: DEFENSE_ART }
   const g = { clearRect: (...a) => calls.push(a), drawImage: (...a) => calls.push(a) }
   drawBallpark(g, art, 0.86, { still: true })
   assert.equal(g.imageSmoothingEnabled, false)

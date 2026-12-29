@@ -139,8 +139,6 @@ the modern study. The original generated images remain in the session's
   five rows of six poses (fist pump, confetti win, hop, bat salute, pitcher pump).
   `variants.js` records the source rectangles; no third-party art is used.
 - `public/art/ballpark/night.webp`: 1672 × 941 RGB, separate generic night ballpark.
-- `public/art/ballpark/home-run.webp`: 1448 × 1086 RGBA, a 4 × 3 grid of 362-pixel
-  cells. One character per cell, helmet through thigh. Transparent backdrop.
 - `public/art/ballpark/catch.webp`: 1448 × 1086 RGBA, 4 × 3 cells, a full-body
   fielding sequence. No appearance or handedness claim about a named player.
 
