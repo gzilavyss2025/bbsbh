@@ -1,42 +1,62 @@
 // Generator working state lives in a separate private repo (#2886):
-// gzilavyss2025/bbsbh-state holds scripts/data/*.sql and
-// scripts/data/callouts-archive/ at the same relative paths. The app never
+// gzilavyss2025/bbsbh-state holds scripts/data/*.sql, scripts/data/callouts-archive/
+// and scripts/data/season-checkpoints/ at the same relative paths. The app never
 // reads them. Keeping them out of this repo spares every clone ~215 MB.
 //
-//   node scripts/repo/state.mjs pull   clone or update .state/, then copy it into scripts/data/
-//   node scripts/repo/state.mjs push   copy scripts/data/'s state files into .state/, commit, push
+//   node scripts/repo/state.mjs pull   clone or update .state/, then bring its files in here
+//   node scripts/repo/state.mjs push   send the state files changed here, commit, push
+//
+// ONE RULE for both: SYNCED records each file's hash as this checkout last synced it (its
+// base). Only a finished pull or push writes it, so one that stops halfway loses nothing.
+//   - A local file equal to its base is an old copy: pull takes the newer one, deletes included.
+//   - A local file that differs was edited here: pull keeps it and names it; push sends it.
+//   - push never deletes. To remove a file for good: git -C .state rm <file>, commit and
+//     push there, then pull here.
 //
 // `npm run state:pull` before running a generator by hand or `npm run test:state`.
 // The nightly checks .state/ out with GH_BOT_TOKEN, pulls, and pushes before it
 // commits here, so this repo never points at state the state repo doesn't have.
-// .gitignore lists the same two patterns as isState() below; keep them together.
 //
-// It also holds three research folders that were tracked at .scratch/ (#3119),
-// under scratch/ there. Pull fills in the files .scratch/<name>/ lacks and never
-// deletes or overwrites local work; push sends local edits up. .gitignore lists
-// SCRATCH too; keep them together.
+// scratch/ there holds three research folders (#3119) and six research panels that were
+// tracked at .scratch/. .gitignore lists everything isState() matches; keep them together.
 import { execFileSync } from 'node:child_process'
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 const root = join(import.meta.dirname, '..', '..')
 const dataDir = join(root, 'scripts', 'data')
+const scratchDir = join(root, '.scratch')
 const stateDir = join(root, '.state')
+const SYNCED = join(stateDir, '.git', 'bbsbh-synced.json')
 const url = process.env.STATE_REPO_URL ?? 'https://github.com/gzilavyss2025/bbsbh-state'
-
-// A top-level dump, or anything in the call-out archive.
-const isState = (rel) => (!rel.includes('/') && rel.endsWith('.sql')) || rel.startsWith('callouts-archive/')
 
 // The big .scratch research folders (#3119).
 const SCRATCH = ['level-benchmarks', 'team-success', 'prospect-traits']
-const scratchDir = join(root, '.scratch')
-const stateScratchDir = join(stateDir, 'scratch')
-// A file over GitHub's 50 MB warning line stays local: the rebuildable caches
-// (txn-cache.json, october-texture*.json) are 50-70 MB, and one over 100 MB
-// would make the push, and so the nightly, fail.
+// Single large panels. The scripts, findings and notes beside them stay in this repo.
+const SCRATCH_FILES = [
+  'contracts/arbitration-warp-panel.json',
+  'contracts-extensions/extension-outcomes.json',
+  'prospect-value/panel.json',
+  'service-clock/debuts.json',
+  'service-clock/panel.json',
+  'service-clock-pedigree/panel.json',
+]
+// By path in the state repo: a top-level dump, the call-out archive, the raw season
+// checkpoints, or the research files above.
+const isState = (rel) =>
+  /^[^/]+\.sql$|^(callouts-archive|season-checkpoints)\//.test(rel) ||
+  SCRATCH.some((d) => rel.startsWith(`scratch/${d}/`)) ||
+  SCRATCH_FILES.some((f) => rel === `scratch/${f}`)
+const localPath = (rel) => (rel.startsWith('scratch/') ? join(scratchDir, rel.slice('scratch/'.length)) : join(dataDir, rel))
+
+// A research file over GitHub's 50 MB warning line stays local: the rebuildable caches
+// (txn-cache.json, october-texture*.json) are 50-70 MB, and one over 100 MB would make the
+// push, and so the nightly, fail. A dump is never skipped: it is sent, or the push fails.
 const MAX_BYTES = 50 * 1024 * 1024
 
 const git = (...args) => execFileSync('git', ['-C', stateDir, ...args], { stdio: 'inherit' })
+const gitOut = (...args) => execFileSync('git', ['-C', stateDir, ...args], { encoding: 'utf8', maxBuffer: 1 << 28 }).trim()
 
 function list(dir, prefix = '') {
   if (!existsSync(dir)) return []
@@ -46,81 +66,86 @@ function list(dir, prefix = '') {
     return e.isDirectory() ? list(join(dir, e.name), `${rel}/`) : [rel]
   })
 }
+const hash = (path) => (existsSync(path) ? createHash('sha1').update(readFileSync(path)).digest('hex') : undefined)
+// { state path -> hash } of the state files in .state/. Hashed off the disk, not git's
+// index, so a checkout that converts line endings still compares like with like.
+const stateHashes = () => new Map(list(stateDir).filter(isState).map((rel) => [rel, hash(join(stateDir, rel))]))
+// A .state/ from before SYNCED existed: its files are what this checkout last synced.
+const readBase = () => (existsSync(SYNCED) ? new Map(JSON.parse(readFileSync(SYNCED, 'utf8'))) : stateHashes())
+const writeBase = (hashes) => writeFileSync(SYNCED, JSON.stringify([...hashes]))
+const localFiles = () => [...list(dataDir), ...list(scratchDir, 'scratch/')].filter(isState)
 
-// Make `to` hold exactly the state files of `from`.
-function mirror(from, to) {
-  const want = new Set(list(from).filter(isState))
-  for (const rel of list(to).filter(isState)) if (!want.has(rel)) rmSync(join(to, rel))
-  for (const rel of want) {
-    mkdirSync(dirname(join(to, rel)), { recursive: true })
-    cpSync(join(from, rel), join(to, rel))
-  }
-  return want.size
+function copy(from, to) {
+  mkdirSync(dirname(to), { recursive: true })
+  cpSync(from, to)
 }
+const names = (rels) => rels.slice(0, 40).map((rel) => `\n  ${rel}`).join('') + (rels.length > 40 ? `\n  and ${rels.length - 40} more` : '')
 
-const listScratch = (dir) => SCRATCH.flatMap((d) => list(join(dir, d), `${d}/`))
-
-// Copy only what is missing locally: a session's unpushed research must survive a
-// second pull. A local copy that differs is kept and named.
-function pullScratch() {
-  let copied = 0
+// Update .state/ and bring its files in. Returns the files changed both here and there.
+function pull() {
+  let base = new Map()
+  if (existsSync(join(stateDir, '.git'))) {
+    // Drop what a stopped push left in .state/. Its edits are still here, and still differ from the base.
+    git('reset', '--hard', '--quiet', '@{upstream}')
+    base = readBase()
+    git('pull', '--ff-only', '--quiet')
+  } else execFileSync('git', ['clone', '--depth', '1', '--quiet', url, stateDir], { stdio: 'inherit' })
+  const now = stateHashes()
   const kept = []
-  for (const rel of listScratch(stateScratchDir)) {
-    const from = join(stateScratchDir, rel)
-    const to = join(scratchDir, rel)
-    if (!existsSync(to)) {
-      mkdirSync(dirname(to), { recursive: true })
-      cpSync(from, to)
-      copied++
-    } else if (!readFileSync(to).equals(readFileSync(from))) kept.push(rel)
+  let taken = 0
+  for (const rel of new Set([...base.keys(), ...now.keys()])) {
+    const here = hash(localPath(rel))
+    if (here === now.get(rel)) continue
+    if (here !== undefined && here !== base.get(rel)) {
+      kept.push(rel)
+      continue
+    }
+    if (now.has(rel)) copy(join(stateDir, rel), localPath(rel))
+    else rmSync(localPath(rel))
+    taken++
   }
-  console.log(`state: ${copied} files copied into .scratch/`)
-  if (kept.length) console.log(`state: kept ${kept.length} local .scratch/ files that differ (delete one to take the state repo's):\n  ${kept.join('\n  ')}`)
+  writeBase(now)
+  console.log(`state: ${now.size} files in the state repo, ${taken} updated here`)
+  if (kept.length) console.log(`state: kept ${kept.length} files edited here (delete one to take the state repo's):${names(kept)}`)
+  return kept.filter((rel) => now.get(rel) !== base.get(rel))
 }
 
-// Make scratch/ hold the local folders, less any file over MAX_BYTES. A checkout
-// without the folders (pull was never run) must not wipe them from the state repo.
-function pushScratch() {
-  const local = listScratch(scratchDir)
-  if (local.length === 0) return
-  const big = local.filter((rel) => statSync(join(scratchDir, rel)).size > MAX_BYTES)
-  const want = new Set(local.filter((rel) => !big.includes(rel)))
-  for (const rel of listScratch(stateScratchDir)) if (!want.has(rel)) rmSync(join(stateScratchDir, rel))
-  for (const rel of want) {
-    mkdirSync(dirname(join(stateScratchDir, rel)), { recursive: true })
-    cpSync(join(scratchDir, rel), join(stateScratchDir, rel))
+function push() {
+  for (let i = 1; ; i++) {
+    const base = readBase()
+    const edited = localFiles().filter((rel) => hash(localPath(rel)) !== base.get(rel))
+    const big = edited.filter((rel) => rel.startsWith('scratch/') && statSync(localPath(rel)).size > MAX_BYTES)
+    const send = edited.filter((rel) => !big.includes(rel))
+    if (big.length) console.log(`state: left ${big.length} files over 50 MB local:${names(big)}`)
+    const start = gitOut('rev-parse', 'HEAD')
+    try {
+      for (const rel of send) copy(localPath(rel), join(stateDir, rel))
+      git('add', '-A')
+      if (gitOut('diff', '--cached', '--name-only')) {
+        git('commit', '--quiet', '-m', `Update generator state${process.env.GITHUB_RUN_ID ? ` (run ${process.env.GITHUB_RUN_ID})` : ''}`)
+      }
+      // Also true for a commit that a stopped push never sent.
+      const ahead = gitOut('rev-list', '@{upstream}..HEAD') !== ''
+      if (ahead) git('push', '--quiet')
+      for (const rel of send) base.set(rel, hash(localPath(rel)))
+      writeBase(base)
+      return console.log(ahead ? `state: sent ${send.length} files:${names(send)}` : 'state: no changes')
+    } catch (err) {
+      const committed = gitOut('rev-parse', 'HEAD') !== start
+      git('reset', '--hard', '--quiet', start)
+      if (!committed || i === 3) throw err
+      // Another run pushed first: take its files and try again.
+      const both = pull().filter((rel) => send.includes(rel))
+      if (both.length) throw new Error(`changed here and in the state repo, so nothing was sent. Delete the local copy and pull to take the state repo's, or push again to replace it:${names(both)}`)
+    }
   }
-  if (big.length) console.log(`state: left ${big.length} .scratch/ files over 50 MB local: ${big.join(', ')}`)
 }
 
 const cmd = process.argv[2]
-if (cmd === 'pull') {
-  if (existsSync(join(stateDir, '.git'))) git('pull', '--ff-only', '--quiet')
-  else execFileSync('git', ['clone', '--depth', '1', '--quiet', url, stateDir], { stdio: 'inherit' })
-  console.log(`state: ${mirror(stateDir, dataDir)} files copied into scripts/data/`)
-  pullScratch()
-} else if (cmd === 'push') {
+if (cmd === 'pull') pull()
+else if (cmd === 'push') {
   if (!existsSync(join(stateDir, '.git'))) throw new Error('no .state/ checkout: run `node scripts/repo/state.mjs pull` first')
-  const n = mirror(dataDir, stateDir)
-  if (n === 0) throw new Error('scripts/data/ holds no state files: refusing to push an empty state repo')
-  pushScratch()
-  git('add', '-A')
-  try {
-    execFileSync('git', ['-C', stateDir, 'diff', '--cached', '--quiet'])
-    console.log('state: no changes')
-  } catch {
-    git('commit', '--quiet', '-m', `Update generator state${process.env.GITHUB_RUN_ID ? ` (run ${process.env.GITHUB_RUN_ID})` : ''}`)
-    // Only the nightly writes here, so a rejected push is a second run in flight: rebase and retry.
-    for (let i = 1; ; i++) {
-      try {
-        git('push', '--quiet')
-        break
-      } catch (err) {
-        if (i === 3) throw err
-        git('pull', '--rebase', '--quiet')
-      }
-    }
-  }
+  push()
 } else {
   console.error('usage: node scripts/repo/state.mjs pull|push')
   process.exit(1)

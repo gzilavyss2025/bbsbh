@@ -108,7 +108,7 @@ undefined/
 # transaction wire 2005-2025 (47MB) and the games-per-date sweep. Both rebuild
 # from statsapi via `node .scratch/service-clock/pull.mjs` and
 # `pull-schedule.mjs` in about two minutes, and the pull skips anything already
-# cached. The derived panel and every findings file ARE committed.
+# cached. The findings files are committed; the derived panel is in bbsbh-state.
 .scratch/service-clock/transactions.json
 .scratch/service-clock/schedule-days.json
 
@@ -144,9 +144,17 @@ undefined/
 /.state/
 /scripts/data/*.sql
 /scripts/data/callouts-archive/
+/scripts/data/season-checkpoints/
 
 # three big research folders (~104 MB) live in bbsbh-state under scratch/ (#3119).
 # `npm run state:pull` copies them here; scripts/repo/state.mjs SCRATCH lists them.
 .scratch/level-benchmarks/
 .scratch/team-success/
 .scratch/prospect-traits/
+# Six research panels (15 MB) live there too; SCRATCH_FILES in state.mjs lists them.
+.scratch/contracts/arbitration-warp-panel.json
+.scratch/contracts-extensions/extension-outcomes.json
+.scratch/prospect-value/panel.json
+.scratch/service-clock/debuts.json
+.scratch/service-clock/panel.json
+.scratch/service-clock-pedigree/panel.json

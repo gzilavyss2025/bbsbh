@@ -49,3 +49,26 @@ caches), and it skips the folders entirely when they are not on disk. A PR does 
 there; `state.mjs push` does. The two tests that
 read them moved, unchanged, to `test-state/`. The smaller `.scratch/` notes stay here. Git
 history still holds the old copies; this change shrinks the checkout, as before.
+
+## Addendum: research panels and season checkpoints (2026-12-29)
+
+Six single research panels under `.scratch/` (15.1 MB, `SCRATCH_FILES` in `state.mjs`) and the
+raw `scripts/data/season-checkpoints/` files (4.5 MB) moved to `bbsbh-state` too. Only research
+scripts and one hand-run generator read them. The scripts, findings and notes beside the panels
+stay here.
+
+**One rule replaced the mirror** for every state file, the dumps included. A record in
+`.state/.git/` holds each file's hash as this checkout last synced it, written only when a pull or
+push has finished. A local file equal to that is an old copy, so `pull` takes
+the newer one, deletes included. A local file that differs was edited here, so `pull` keeps and
+names it, and `push` sends it. `push` never deletes. No generator deletes a dump.
+`gen-callouts.mjs` replaces an archived date's folder when it re-runs that date, so a file the new
+folder lacks stays in the state repo. To remove one for good, run `git -C .state rm <file>`,
+commit and push there, then pull here. A dump of any size is sent, or the push fails; only
+research files over 50 MB stay local. A file changed both here and by another run stops the push. The mirror could not tell an old copy
+from an edit, so a push from a stale or partial checkout could drop or revert files.
+`test/state-repo.test.js` pins this against a throwaway repo.
+
+Two files stay here on purpose, because `npm test` compares each with files in this repo, and
+a split would let one side move without the other: `scripts/data/contracts/identity/` (against
+the contract CSVs) and `scripts/data/from/players.json` (against `public/data/from/`).
