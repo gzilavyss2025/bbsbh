@@ -3,7 +3,7 @@
 const columns = [0, 257, 480, 688, 896, 1117, 1374]
 const rows = [0, 239, 474, 707, 951, 1145]
 const art = (row) => ({
-  url: '/art/ballpark/celebrations.png', columns: 6, rows: 1,
+  url: '/art/ballpark/celebrations.webp', columns: 6, rows: 1,
   height: row === 2 ? 360 : 440, centerX: 0.64, top: row === 2 ? 52 : 0,
   sourceCells: columns.slice(0, -1).map((x, i) => [x + 4, rows[row] + 4, columns[i + 1] - x - 8, rows[row + 1] - rows[row] - 8]),
 })

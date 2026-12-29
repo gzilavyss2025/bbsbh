@@ -16,7 +16,7 @@ test('seasonMark: a club or season outside the table is not covered', () => {
 
 test('seasonMark: a 1956 Dodgers game wears the Brooklyn mark, from a date or a year', () => {
   assert.equal(seasonMark(119, 1956).name, 'Brooklyn Dodgers')
-  assert.equal(seasonMark(119, '1956-10-08').url, '/logos/historical/119-1945-1957.png')
+  assert.equal(seasonMark(119, '1956-10-08').url, '/logos/historical/119-1945-1957.webp')
 })
 
 test('seasonMark: a covered era with no art answers a null url, never today\'s mark', () => {
@@ -154,7 +154,7 @@ test('seasonTile: the ink on every no-art coloured era tile clears AA against it
 test('seasonMark: a MiLB rename is covered by era, and only for those seasons', () => {
   assert.equal(seasonMark(431, 2012).name, 'Gwinnett Braves')
   // Art is optional: no file yet draws the abbreviation (url null), a filed one is named by its era.
-  assert.match(seasonMark(431, 2012).url ?? '/logos/historical/431-2009-2017.png', /^\/logos\/historical\/431-2009-2017\.(png|svg)$/)
+  assert.match(seasonMark(431, 2012).url ?? '/logos/historical/431-2009-2017.webp', /^\/logos\/historical\/431-2009-2017\.(png|svg|webp)$/)
   assert.equal(seasonMark(431, 2018), null)
   assert.equal(seasonMark(559, 2000).abbr, 'HVL')
   assert.equal(seasonMark(538, '2010-06-01').abbr, 'NBR')

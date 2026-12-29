@@ -60,6 +60,7 @@ test('a delete drops the era and the club key when it was the last one', () => {
 test('the art destination is rebuilt from the file name, and refuses anything else', () => {
   const resolved = resolveEraFile('119-1945-1957.svg').split('\\').join('/')
   assert.match(resolved, /\/public\/logos\/historical\/119-1945-1957\.svg$/)
+  assert.match(resolveEraFile('119-1945-1957.webp'), /119-1945-1957\.webp$/, 'the converted art can still be replaced or deleted')
   assert.throws(() => resolveEraFile('../../evil.svg'), /not writable/)
   assert.throws(() => resolveEraFile('119-1945-1957.exe'), /not writable/)
   assert.throws(() => resolveEraFile('a/119-1945-1957.svg'), /not writable/)

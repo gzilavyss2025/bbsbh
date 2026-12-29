@@ -7,7 +7,7 @@ The left cell is the right-handed hitter; the right cell is the mirrored left-ha
 It is independent of the celebration atlases and has no animation track.
 
 Generated with the built-in imagegen tool on 2026-10-27, using the existing
-`public/art/ballpark/home-run.png` only for the cream/navy/gold pixel-art style.
+`public/art/ballpark/home-run.webp` only for the cream/navy/gold pixel-art style.
 The owner requested a tighter stance matching MLB Gameday. The official
 [upper-body reference](https://prod-gameday.mlbstatic.com/responsive-gameday-assets/1.3.0/images/batters/2024/right/119_jersey_4_2024.png)
 and [leg reference](https://prod-gameday.mlbstatic.com/responsive-gameday-assets/1.3.0/images/batters/2026/right/119_pants_1_2026.png)
