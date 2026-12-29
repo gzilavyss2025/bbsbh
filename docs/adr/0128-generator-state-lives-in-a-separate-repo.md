@@ -55,8 +55,13 @@ history still holds the old copies; this change shrinks the checkout, as before.
 Six single research panels under `.scratch/` (15.1 MB, `SCRATCH_FILES` in `state.mjs`) and the
 raw `scripts/data/season-checkpoints/` files (4.5 MB) moved to `bbsbh-state` too. Only research
 scripts and one hand-run generator read them. The scripts, findings and notes beside the panels
-stay here. `push` never deletes a panel from the state repo: each one is named, so a missing
-local copy means the session did not pull it.
+stay here.
+
+Both are **kept, not mirrored**: `pull` copies only what is missing, so unpushed hand-run work
+survives, and `push` never removes one because the checkout lacks it. The same guard now covers
+each #3119 folder on its own. `push` names every file it replaces, and after a rejected push it
+copies the other run's newer files back, so a second push cannot undo them.
+`test/state-repo.test.js` pins this against a throwaway repo.
 
 Two files stay here on purpose, because `npm test` compares each with files in this repo, and
 a split would let one side move without the other: `scripts/data/contracts/identity/` (against
