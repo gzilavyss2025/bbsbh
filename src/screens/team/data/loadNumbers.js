@@ -113,7 +113,7 @@ export async function loadStandings(id, asOf, src = DIRECT) {
     schedule,
   ] = await Promise.all([
     team.league?.id ? src.fetchStandings(team.league.id, season, standingsDate) : Promise.resolve([]),
-    sportId === 1 ? fetchPostseasonOdds() : Promise.resolve(null),
+    sportId === 1 ? fetchPostseasonOdds(season, scoreCutoff) : Promise.resolve(null),
     sportId === 1 ? fetchComebackWins() : Promise.resolve(null),
     fetchTeamRecords(id, season),
     sportId === 1 ? fetchScheduleShape(id) : Promise.resolve(null),

@@ -1445,7 +1445,8 @@ don't run these by hand.
   below via `scripts/lib/highlights.mjs`. App reads it via
   `src/api/game/teamHighlights.js`. Full write-up: `.scratch/highlights-cascade/`.
 
-- `gen-postseason-odds.mjs` → `public/data/postseason-odds.json` — date-keyed
+- `gen-postseason-odds.mjs` → `public/data/postseason-odds.json` +
+  `postseason-odds-latest.json` (its newest date alone, `latestOdds`) — date-keyed
   MLB postseason odds (overall / division / bye probability + projected wins),
   from a 5,000-run Monte Carlo of the rest of each season. Team strength comes
   from `team-score.json`, not a separate projection system, so the odds stay in
