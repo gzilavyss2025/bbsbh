@@ -1,6 +1,7 @@
 // gen-bio-history.mjs -- Retrosheet's biofile0.csv, joined to MLBAM ids through the
 // Chadwick register, written as TWO datasets (ADR-0100):
-//   public/data/on-this-day/{MM-DD}.json     players born and debuted on each calendar day
+//   scripts/data/build-only/birth-years.json   { credit, born: { [personId]: year } }, for the OVR
+//                                            age shift (gen-ovr.mjs); the app never reads it
 //   public/data/birthplaces/{cell}.json     players grouped by birth city's map point (ADR-0106)
 //
 // HAND-RUN, NOT ON A CRON, and it stays that way. The file is history; a re-run is
@@ -18,15 +19,15 @@
 //   2. node scripts/gen-bio-history.mjs <biofile0.csv> <people-*.csv ...> \
 //        <cities500.txt> <admin1CodesASCII.txt> <countryInfo.txt>
 //
-// Files are told apart by name: biofile0.csv, people-*.csv and the three GeoNames names. `--out <dir>` and
+// Files are told apart by name: biofile0.csv, people-*.csv and the three GeoNames names. `--out-years <file>` and
 // `--out-places <dir>` write somewhere else (the test uses them). There is no clock,
 // so a re-run with the same input rewrites the same bytes. The report it prints is
 // the one the PR quotes.
 import { readFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import { parseCsv } from './lib/csv.mjs'
-import { writeShards } from './lib/io.js'
-import { buildBioShards } from './lib/open-data/bio-shards.mjs'
+import { writeJsonAtomic, writeShards } from './lib/io.js'
+import { FIRST_BIRTH_YEAR, buildBioShards } from './lib/open-data/bio-shards.mjs'
 import { buildGazetteer } from './lib/open-data/gazetteer.mjs'
 import { buildRetroBridge } from './lib/open-data/retro-bridge.mjs'
 
@@ -36,7 +37,7 @@ const flag = (name, fallback) => {
   const at = args.indexOf(name)
   return at >= 0 ? args.splice(at, 2)[1] : fallback
 }
-const out = flag('--out', join(root, 'public', 'data', 'on-this-day'))
+const outYears = flag('--out-years', join(root, 'scripts', 'data', 'build-only', 'birth-years.json'))
 const outPlaces = flag('--out-places', join(root, 'public', 'data', 'birthplaces'))
 
 const bioFiles = args.filter((p) => basename(p) === 'biofile0.csv')
@@ -55,12 +56,12 @@ const bio = await read(bioFiles[0])
 const register = (await Promise.all(registerFiles.map(read))).flat()
 
 const bridge = buildRetroBridge(register)
-const { onThisDay, birthplaces, report } = buildBioShards({ bio, retroToMlbam: bridge.retroToMlbam, locate: buildGazetteer({ cities, admin1, countries }) })
+const { birthYears, birthplaces, report } = buildBioShards({ bio, retroToMlbam: bridge.retroToMlbam, locate: buildGazetteer({ cities, admin1, countries }) })
 // writeShards sweeps every old shard, so a bad input must stop BEFORE it writes.
 if (!report.players || report.players === report.noMlbam || !report.places) {
   throw new Error(`no placed players (read ${report.players}, ${report.noMlbam} with no MLBAM id, ${report.places} on the map); refusing to overwrite the shards`)
 }
-const days = await writeShards(out, onThisDay)
+await writeJsonAtomic(outYears, birthYears)
 const places = await writeShards(outPlaces, birthplaces)
 
 const size = (shards) => Math.max(...shards.map(([, body]) => JSON.stringify(body).length))
@@ -68,7 +69,7 @@ console.log(`register rows: ${bridge.rows}, bridged ${bridge.matched}, no match 
 console.log(`people read: ${report.people}`)
 console.log(`players (debut date in the file): ${report.players}`)
 console.log(`no MLBAM id: ${report.noMlbam}`)
-console.log(`kept: ${report.players - report.noMlbam}; left out of debuts, no debut day: ${report.noDebutDate}; left out of birthdays, no birthdate: ${report.noBirthdate}; left out of birthplaces, no city or state: ${report.noPlace}; not on the map: ${report.unplaced}`)
+console.log(`kept: ${report.players - report.noMlbam}; left out of birth years, no birthdate: ${report.noBirthdate}; left out of birthplaces, no city or state: ${report.noPlace}; not on the map: ${report.unplaced}`)
 console.log(`not on the map, most players: ${report.missedMost.map(([where, n]) => `${where} (${n})`).join('; ') || 'none'}`)
-console.log(`on-this-day: ${report.born} births, ${report.debuted} debuts, ${days.written} shards (${days.swept} swept), largest ${size(onThisDay)} bytes -> ${out}`)
+console.log(`birth years: ${report.born} players born from ${FIRST_BIRTH_YEAR} on -> ${outYears}`)
 console.log(`birthplaces: ${report.places} players, ${places.written} shards (${places.swept} swept), largest ${size(birthplaces)} bytes -> ${outPlaces}`)

@@ -1175,13 +1175,6 @@ for each generator; the reader modules:
   data. `familyBand(personId)` is the player page's read: the entries ordered parents,
   brothers, sons, rest (`orderFamily`), plus the credit lines, or `null` with no relatives.
   `FamilyBand` draws it on the History tab. Spoiler-free: history about people, no game state.
-- `history/onThisDay.js` — who was born, and who debuted, on a calendar day in past
-  years, from `public/data/on-this-day/{MM-DD}.json` (`gen-bio-history.mjs`, hand-run,
-  ADR-0100), one file per day. `onThisDay(month, day)` (1-12, 1-31) returns
-  `{ born, debuted }`, each `[{ personId, name, year }]` (birth year, or debut year),
-  both `[]` for a day with none. The caller passes the month and day of the PAGE'S own
-  date (`src/lib/dates.js`), never a clock of its own. `fetchOnThisDayShard('MM-DD')`
-  returns the whole file, whose `credit` lines print beside the data. Spoiler-free.
 - `history/birthplaces.js` — players grouped by the map point of their birth city, from
   `public/data/birthplaces/{cell}.json` (`gen-bio-history.mjs`, ADR-0100, ADR-0106). A
   cell is 2 degrees square, named by its south-west corner (`40_-74`).

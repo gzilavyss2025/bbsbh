@@ -82,6 +82,11 @@ birth city, under its own credit line.
 Only players count (a row with `debut_p`), and no deaths are read. The `HOF` column
 holds the word `HOF` on 325 rows and is empty on the rest. The generator does not use it.
 
+**Superseded for on this day (2026-12-29).** The slate strip was removed in #1683 and no other
+page was built, so the day files and `onThisDay.js` were deleted. The one other use, birth
+years for the OVR age shift, is now `scripts/data/build-only/birth-years.json` (players born
+from 1970 on), written by the same generator.
+
 ## Third dataset: the 1961-2014 history store (#3135)
 
 `scripts/research/gen-retro-store.mjs` writes the play-by-play history store. Two parts of

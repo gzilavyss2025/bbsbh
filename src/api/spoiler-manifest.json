@@ -766,10 +766,6 @@
       "class": "spoiler-free",
       "why": "Level progression and the career timeline, split from careerRegister.js. Season lines."
     },
-    "history/onThisDay.js": {
-      "class": "spoiler-free",
-      "why": "Static on-this-day/{MM-DD}.json: who was born and who debuted on a calendar day in past years, from Retrosheet's biographical files (ADR-0100). History about people, with no game, score or reveal state. Open surface (ADR-0034); no SealBox."
-    },
     "history/birthplaces.js": {
       "class": "spoiler-free",
       "why": "Static birthplaces/{cell}.json: players grouped by the map point of their birth city, from Retrosheet's biographical files placed with GeoNames (ADR-0100, ADR-0106). Where a man was born says nothing about a game. Open surface (ADR-0034); no SealBox."
