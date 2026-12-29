@@ -17,7 +17,7 @@
 import { join } from 'node:path'
 import { writeJsonAtomic } from './lib/io.js'
 import { METRICS, fetchPercentiles, fetchSavantCsv, num, parseCsv, medianRates, rankPercentiles, rankedPool } from './lib/savant.mjs'
-import { fetchSeasonInPlay } from './lib/time/season-in-play.mjs'
+import { fetchSeasonInPlay, keepFileIfEmpty } from './lib/time/season-in-play.mjs'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'savant-percentiles.json')
@@ -323,6 +323,7 @@ const MEDIAN_BAT_KEYS = [...Object.values(METRICS.bat), 'bsr', 'pop', 'framing']
 const midBat = medianRates(bat, rawBat, MEDIAN_BAT_KEYS, MEDIAN_FLOOR)
 const midPit = medianRates(pit, rawPit, Object.values(METRICS.pit), MEDIAN_FLOOR)
 
+await keepFileIfEmpty(out, season, bat, pit)
 await writeJsonAtomic(out, {
   season,
   generatedAt: new Date().toISOString(),

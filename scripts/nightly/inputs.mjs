@@ -82,10 +82,12 @@ export const skippedDatasets = (open) =>
 
 // What check-data-freshness.mjs must not read as a dead generator tonight: the skipped steps'
 // datasets, and savant-matchup.json while its playing-time floors cannot be met yet. That step
-// still runs then, and keeps last season's file (gen-savant-matchup.mjs).
-export const freshnessExempt = (open, { earlySeason }) => [
+// still runs then, and keeps last season's file (gen-savant-matchup.mjs). WAR and the Savant
+// percentiles do the same on Opening Day alone, before anyone has played (keepFileIfEmpty).
+export const freshnessExempt = (open, { earlySeason, openingDay }) => [
   ...skippedDatasets(open),
   ...(earlySeason ? ['savant-matchup.json'] : []),
+  ...(openingDay ? ['war.json', 'savant-percentiles.json'] : []),
 ]
 
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10)
@@ -113,7 +115,10 @@ async function main() {
     readOrNull(`/api/v1/schedule?sportId=11&startDate=${since}&endDate=${iso(now)}`),
   ])
   const open = decideGates({ upcoming, recent, recentAaa, runAll: process.env.RUN_ALL === 'true' })
-  const skipped = freshnessExempt(open, { earlySeason: await fetchInFirstDays(MATCHUP_FLOOR_DAYS, new Date(now)) })
+  const skipped = freshnessExempt(open, {
+    earlySeason: await fetchInFirstDays(MATCHUP_FLOOR_DAYS, new Date(now)),
+    openingDay: await fetchInFirstDays(1, new Date(now)),
+  })
   console.log(`upcoming=${open.upcoming} finals=${open.finals} finalsAaa=${open.finalsAaa} (Finals since ${since}); skipping ${skipped.length} datasets`)
   if (process.env.GITHUB_OUTPUT) {
     appendFileSync(process.env.GITHUB_OUTPUT, `upcoming=${open.upcoming}\nfinals=${open.finals}\nfinalsAaa=${open.finalsAaa}\nskipped=${skipped.join(',')}\n`)
