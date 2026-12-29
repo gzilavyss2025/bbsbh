@@ -164,3 +164,18 @@ test('rookiesForGameSeason compares to the status file\'s own season stamp, not 
   assert.equal(rookiesForGameSeason(stamped, '2027', 2027), null)
   assert.equal(rookiesForGameSeason(stamped, '1927', 2027), null)
 })
+
+// --- status.json holds only players who can still be on a roster ----------------
+// It carried every debut on record, and a game page downloads all of it for two pills.
+test('rookieStatusOf drops debuts before the cutoff and keeps the open/closed flag for the rest', async () => {
+  const { rookieStatusOf } = await import('../scripts/lib/rookie-shards.mjs')
+  assert.deepEqual(
+    rookieStatusOf({
+      1: { debutDate: '1999-09-30', rookieUntil: null },
+      2: { debutDate: '2000-04-03', rookieUntil: '2000-07-01' },
+      3: { debutDate: '2026-04-05', rookieUntil: null },
+      4: { rookieUntil: null },
+    }),
+    { 2: 0, 3: 1, 4: 1 },
+  )
+})

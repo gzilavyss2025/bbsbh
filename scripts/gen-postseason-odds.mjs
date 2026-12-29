@@ -1,4 +1,5 @@
-// Regenerates public/data/postseason-odds.json — MLB's date-keyed postseason
+// Regenerates public/data/postseason-odds.json, and postseason-odds-latest.json (its newest
+// date alone, for a team page with no past date) — MLB's date-keyed postseason
 // odds (overall / division-winner / bye probability + projected wins),
 // via a Monte Carlo simulation of the rest of each season. Team strength comes
 // from team-score.json (60% actual wins / 40% Pythagorean, already computed by
@@ -25,6 +26,7 @@ import { writeJsonAtomic } from './lib/io.js'
 
 const here = import.meta.dirname
 const out = join(here, '..', 'public', 'data', 'postseason-odds.json')
+const outLatest = join(here, '..', 'public', 'data', 'postseason-odds-latest.json')
 const teamScorePath = join(here, '..', 'scripts', 'data', 'build-only', 'team-score.json')
 const MLB_LEAGUES = [103, 104]
 const HOME_WIN_PROBABILITY = 0.54
@@ -217,6 +219,16 @@ function buildStrength(standings, teamScores, season, cutoff) {
   return strength
 }
 
+// The newest date of the newest season, in the whole file's shape.
+export function latestOdds(data) {
+  const season = Object.keys(data.seasons).sort().at(-1)
+  if (!season) return data
+  const { byTeamId } = data.seasons[season]
+  const date = Object.values(byTeamId).flatMap(Object.keys).sort().at(-1)
+  const newest = Object.entries(byTeamId).filter(([, dates]) => dates[date]).map(([id, dates]) => [id, { [date]: dates[date] }])
+  return { ...data, seasons: { [season]: { byTeamId: Object.fromEntries(newest) } } }
+}
+
 async function loadOutput() {
   try {
     return JSON.parse(await readFile(out, 'utf8'))
@@ -264,7 +276,9 @@ async function main() {
     seasons[season] = { byTeamId }
     console.log(`${date}: ${Object.keys(snapshots).length} MLB postseason-odds snapshots (${sims} sims)`)
   }
-  await writeJsonAtomic(out, { version: 1, generatedAt: new Date().toISOString(), seasons })
+  const data = { version: 1, generatedAt: new Date().toISOString(), seasons }
+  await writeJsonAtomic(out, data)
+  await writeJsonAtomic(outLatest, latestOdds(data))
   console.log(`wrote ${out}`)
 }
 

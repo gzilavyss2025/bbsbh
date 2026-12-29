@@ -173,7 +173,7 @@ for each generator; the reader modules:
   generator's MASTER record and is never fetched by the app. From it,
   `scripts/lib/rookie-shards.mjs` derives what is:
   `public/data/rookies/status.json` — the compact whole-league answer the pills
-  need (`{personId: 1 | 0}`, open or closed, ~230 KB) — and
+  need (`{personId: 1 | 0}`, open or closed, for debuts since 2000, ~70 KB) — and
   `public/data/rookies/records/{NN}.json`, the full records bucketed on
   `personId % 100` for the player page's one-player lookup (`rookieShardKey`).
   The status map cannot be id-sharded: a game asks about ~80 scattered
@@ -1042,7 +1042,9 @@ for each generator; the reader modules:
   probability + projected wins) from `public/data/postseason-odds.json`, the
   Team hub's odds pill. DATE-KEYED: `postseasonOddsFor(data, teamId, season, cutoff)` picks the
   latest snapshot at or before the page's as-of cutoff, so a dated Team Page
-  never renders odds computed with knowledge of games past that date. That
+  never renders odds computed with knowledge of games past that date.
+  `fetchPostseasonOdds(season, cutoff)` reads `postseason-odds-latest.json` (the newest date
+  alone, same shape, under 1 KB) and the whole file only for a cutoff before that date. That
   select-the-latest-eligible-snapshot shape is also how the file rots INVISIBLY
   when its generator stops running — the reader answers with the newest thing
   on disk and has no way to know it is three weeks old. `gen-postseason-odds.mjs`
