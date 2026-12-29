@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { fetchFouls, fetchFoulsFor, batterFoulLine, leagueFoulRates } from '../../../../../api/fouls.js'
+import { fetchFoulLeague, fetchFoulsFor, batterFoulLine, leagueFoulRates } from '../../../../../api/fouls.js'
 import { CountExplorer, Rail, Stat } from '../../parts/CountExplorer.jsx'
 import { Stack } from '../../../../../components/ui/layout/Stack.jsx'
 import { Segmented } from '../../../../../components/ui/control/Segmented.jsx'
@@ -15,7 +15,7 @@ const COPY = {
 }
 
 // His foul balls by count (#1891): a 4 x 3 grid of counts, the picked count's story, and his season
-// baseline against the league. The whole file is the only place the league's cells live, so a
+// baseline against the league. The league's cells are in a file of their own, so a
 // league that fails to load leaves his own numbers, not an empty card.
 export default function FoulsCard({ bio, asOf, season, onEmpty, onCount }) {
   // The nightly file cannot be cut to a past date, as FoulCard does.
@@ -26,7 +26,7 @@ export default function FoulsCard({ bio, asOf, season, onEmpty, onCount }) {
         ? Promise.resolve(null)
         : Promise.all([
             fetchFoulsFor(bio.id, { seasonYear: season, strict: true }),
-            fetchFouls({ seasonYear: season }).catch(() => null),
+            fetchFoulLeague({ seasonYear: season }).catch(() => null),
           ]),
     [skip, bio.id, season],
   )

@@ -466,8 +466,10 @@ for each generator; the reader modules:
   (`gen-fouls.mjs`; the season `fouls/seasons.json` names, ADR-0086) for the
   whole-league Foul Tracker page, and from `public/data/fouls/{season}/{NN}.json` — the same batter/pitcher rows bucketed on
   `personId % 100` (`shardKey100`) — for the player page's one-man card, which
-  used to pull 805 KB to draw four tiles and now reads ~2 KB
-  (`fetchFoulsFor`). Completed-game aggregates → spoiler-free, no SealBox
+  used to pull 805 KB to draw four tiles (`fetchFoulsFor`). The card's league side is
+  `fouls/{season}/league.json` (`fetchFoulLeague`): the league block and the 200+ pitch
+  arms, 9 KB gzipped. `fouls.json` carries no per-player `byCount`, and only each
+  club's top 10 games (`TOP_FOUL_GAMES`). Both are cut in `scripts/lib/fouls/leagueFiles.mjs`. Completed-game aggregates → spoiler-free, no SealBox
   (same footing as WAR); MLB only. A `post` key beside the regular season holds the
   postseason, same shape (ADR-0102); `foulsInScope`/`hasPostseason` pick one for the
   page's Regular season / Postseason toggle. `compareFoulsInScope` reads the compare
