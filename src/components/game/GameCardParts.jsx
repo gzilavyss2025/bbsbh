@@ -7,6 +7,7 @@ import { rescheduleLabel, resumeLabel } from '../../lib/resultCards.js'
 import { jerseyTreatmentFor } from '../../api/jerseys.js'
 import { liveTreatmentFor } from '../../api/uniforms.js'
 import { broadcastLogoFor } from '../../lib/broadcastLogos.js'
+import { useDarkTheme } from '../../hooks/preferences/useDarkTheme.js'
 import { SeriesMark } from '../postseason/SeriesMark.jsx'
 
 // Pure (no JSX), so it also has to be importable from a plain Node test and
@@ -161,7 +162,8 @@ export function ReadyPill({ game }) {
 // subscription package rather than a national TV broadcast and api/broadcast.js
 // now filters it out the same way it filters MLB.TV, so it never reaches here.
 export function NationalTvIcon({ network }) {
-  const logo = broadcastLogoFor(network)
+  const dark = useDarkTheme()
+  const logo = broadcastLogoFor(network, { dark })
   if (logo) {
     // No title tooltip — the logo alone is the label (see the header comment),
     // so `aria-label` on the wrapper is what gives a screen reader the network
