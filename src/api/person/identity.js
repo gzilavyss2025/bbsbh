@@ -3,6 +3,7 @@
 // for the module's overall as-of footing.
 
 import { birthplace } from '../../lib/person/birthplace.js'
+import { signedDraft } from '../../lib/person/draft.js'
 import { rosterStatusView as rosterStatus } from '../../lib/person/rosterStatus.js'
 import { isMlbTeamId, teamFullName } from '../../lib/teams.js'
 import { DASH, num } from './shared.js'
@@ -47,23 +48,19 @@ export function pitcherRole(stat) {
   return 'RP'
 }
 
-// The signed draft, matched to the person's draftYear — NOT drafts[0], which
-// can be an earlier UNSIGNED draft (Judge was a 31st-round 2010 pick out of
-// high school before his 2013 first round). Undrafted / international players
-// carry no draft, so this returns null and the fact box shows "—".
-export function draftInfo(person) {
-  const year = person?.draftYear
-  const drafts = person?.drafts ?? []
-  const signed =
-    drafts.find((d) => String(d.year) === String(year)) ??
-    (drafts.length ? drafts[drafts.length - 1] : null)
-  if (!signed && !year) return null
+// The draft he signed out of (lib/person/draft.js has the rule). Null for an
+// undrafted or international player, so the page falls back to the year he
+// signed. Pass his transactions when they are on hand: they settle the few
+// players whose `draftYear` the feed has wrong.
+export function draftInfo(person, transactions) {
+  const signed = signedDraft(person, transactions)
+  if (!signed) return null
   return {
-    year: year ?? signed?.year ?? '',
-    round: signed?.pickRound ?? '',
-    overall: signed?.pickNumber ?? '',
-    teamId: signed?.team?.id ?? null,
-    teamName: signed?.team?.name ?? '',
+    year: Number(signed.year),
+    round: signed.pickRound ?? '',
+    overall: signed.pickNumber ?? '',
+    teamId: signed.team?.id ?? null,
+    teamName: signed.team?.name ?? '',
   }
 }
 
@@ -116,7 +113,7 @@ export function birthRow(person) {
   return { city: text(person?.birthCity), state: text(person?.birthStateProvince), country: text(person?.birthCountry) }
 }
 
-export function personBio(person) {
+export function personBio(person, transactions) {
   if (!person) return null
   return {
     id: person.id,
@@ -140,7 +137,7 @@ export function personBio(person) {
     birthDate: person.birthDate ?? null,
     born: birthplace(person) || DASH,
     debut: person.mlbDebutDate ?? '',
-    draft: draftInfo(person),
+    draft: draftInfo(person, transactions),
     // `parentOrgId`/`parentOrgName` ride along on `currentTeam` for a MiLB
     // club (verified live) — the parent MLB org that team is affiliated with.
     // Absent for an MLB team, so this doubles as the "is this a MiLB player"

@@ -136,7 +136,7 @@ async function buildPlayerContext(id, asOf) {
   const endDate = asOf ? dayBefore(asOf) : isoToday()
   const [person, txns] = await Promise.all([fetchPerson(id), fetchTransactions(id, endDate)])
   if (!person) return null
-  const bio = personBio(person)
+  const bio = personBio(person, txns)
   // Draft fact fallback for undrafted/international signees (see
   // signedFallback) — cheap, txns is already fetched above.
   bio.signedYear = bio.draft?.year ? null : signedFallback(txns)

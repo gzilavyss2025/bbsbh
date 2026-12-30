@@ -13,6 +13,7 @@ import { fetchPersonBatched } from './personBatch.js'
 import { fetchPlayerContract } from '../person/contracts.js'
 import { fetchTopProspects } from '../prospects/top100.js'
 import { CALLS, FULL_SEASON } from './templates.js'
+import { signedDraft } from '../../lib/person/draft.js'
 import { isMlbTeamId } from '../../lib/teams.js'
 import { shiftDays } from '../../lib/time/standingsDates.js'
 
@@ -222,7 +223,7 @@ export function shapeFacts(person, { contract = null, season, teamId = null, min
     }
   }
 
-  const signed = [...(person.drafts ?? [])].sort((a, b) => Number(a.year) - Number(b.year)).at(-1)
+  const signed = signedDraft(person)
 
   return {
     id: person.id,
@@ -237,8 +238,7 @@ export function shapeFacts(person, { contract = null, season, teamId = null, min
     careerLine: career ? shapeLine(career, pitcher) : null,
     minors: minors ? shapeMinors(minors, pitcher) : null,
     prospect: prospectOf(prospects, person.id),
-    // The draft he signed out of: the latest, since a pick who went back to
-    // school is drafted again.
+    // The draft he signed out of (lib/person/draft.js).
     draft: signed?.team?.id
       ? { teamId: signed.team.id, year: Number(signed.year), round: signed.pickRound ?? null, pick: signed.pickNumber ?? null, school: signed.school?.name ?? null }
       : null,
