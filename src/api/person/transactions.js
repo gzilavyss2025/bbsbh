@@ -207,9 +207,14 @@ export function signedFallback(transactions) {
 }
 
 // Moves of one day in the order they happen, since the feed's own order is not chronological:
-// he leaves a club, then joins one, then is sent somewhere. A code not listed joins the middle.
-const DAY_ORDER = [['DRAFT'], ['DES'], ['OUT', 'REL'], ['DFA'], [], ['SE', 'CU'], ['ASG', 'ASSIGNED', 'OPT']]
-const dayRank = ({ code }) => {
+// he leaves a club, then joins one, then is sent somewhere or placed on the injured list. A code
+// not listed joins the middle. A club that got him and dropped him the same day did it in that
+// order. A signing is left out of that rule: a club releases a player to sign him again.
+const DAY_ORDER = [['DRAFT'], ['DES'], ['OUT', 'REL'], ['DFA'], [], ['SE', 'CU'], ['ASG', 'ASSIGNED', 'OPT'], ['IL']]
+const DROPS = ['DES', 'REL']
+const ARRIVALS = ['TR', 'CLW', 'SE', 'CU']
+const dayRank = ({ code, date, club }, rows) => {
+  if (DROPS.includes(code) && club && rows.some((r) => ARRIVALS.includes(r.code) && r.date === date && r.club?.id === club.id)) return 5.5
   const i = DAY_ORDER.findIndex((codes) => codes.includes(code))
   return i < 0 ? 4 : i
 }
@@ -338,6 +343,6 @@ export function transactionTimelineView(
   }
 
   if (!rows.length) return null
-  rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : dayRank(b) - dayRank(a)))
+  rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : dayRank(b, rows) - dayRank(a, rows)))
   return { rows }
 }

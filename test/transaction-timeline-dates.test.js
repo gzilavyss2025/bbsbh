@@ -109,3 +109,74 @@ test('same-day moves read newest first, whatever order the feed has them in (Rid
   assert.deepEqual(codes(des, fa), ['DFA', 'DES'])
   assert.deepEqual(codes(fa, des), ['DFA', 'DES'])
 })
+
+const DODGERS = { id: 119, name: 'Los Angeles Dodgers' }
+const CARDINALS = { id: 138, name: 'St. Louis Cardinals' }
+const spans = (rows) => injuredListStints(rows).map((s) => [s.start, s.end])
+
+test('an injured-list placement reads a later effective date: he played until then (Jansen, 2018)', () => {
+  assert.deepEqual(spans([
+    row('SC', '2017-01-10', '2018-08-10', 'Los Angeles Dodgers placed RHP Kenley Jansen on the 10-day disabled list. Irregular heartbeat.', DODGERS),
+    row('SC', '2018-08-10', '2018-08-10', 'Los Angeles Dodgers placed RHP Kenley Jansen on the 10-day disabled list. Irregular heartbeat.', DODGERS),
+    row('SC', '2018-08-20', '2018-08-20', 'Los Angeles Dodgers activated RHP Kenley Jansen.', DODGERS),
+  ]), [['2018-08-10', '2018-08-20']])
+})
+
+test('a second placement filed on the day the first stint ends keeps its own stint (Contreras, 2024)', () => {
+  assert.deepEqual(spans([
+    row('SC', '2024-05-08', '2024-05-08', 'St. Louis Cardinals placed C Willson Contreras on the 10-day injured list. Left arm fracture.', CARDINALS),
+    row('SC', '2024-06-24', '2024-08-25', 'St. Louis Cardinals placed C Willson Contreras on the 10-day injured list. Right middle finger fracture.', CARDINALS),
+    row('SC', '2024-06-24', '2024-06-24', 'St. Louis Cardinals activated C Willson Contreras from the 10-day injured list.', CARDINALS),
+  ]), [['2024-05-08', '2024-06-24'], ['2024-08-25', null]])
+})
+
+test('a transfer with no open stint opens one (Crain, 2013)', () => {
+  const RAYS = { id: 139, name: 'Tampa Bay Rays' }
+  const txns = [
+    row('SC', '2013-08-17', '2013-08-17', 'Tampa Bay Rays transferred RHP Jesse Crain from the 15-day disabled list to the 60-day disabled list. Right shoulder strain', RAYS),
+    row('SC', '2013-09-23', '2013-09-23', 'Tampa Bay Rays activated RHP Jesse Crain from the 60-day disabled list.', RAYS),
+  ]
+  const [s] = injuredListStints(txns)
+  // No day count: the day he went on the list is not on file.
+  assert.deepEqual([s?.start, s?.end, s?.days60, s?.days], ['2013-08-17', '2013-09-23', '60', null])
+  assert.equal(view(txns)[0].description, '60-day disabled list (right shoulder strain). Activated Sep 23.')
+})
+
+test('a stint that ends when he signs elsewhere is in the past tense, same season too (Boyd, 2022)', () => {
+  const txns = [
+    placed('2022-03-27', '60-day injured list. Left elbow strain.'),
+    row('ASG', '2022-08-13', '2022-08-13', 'Seattle Mariners sent LHP Matthew Boyd on a rehab assignment to Tacoma Rainiers.', { id: 529, name: 'Tacoma Rainiers' }),
+    row('SFA', '2022-09-01', '2022-09-01', 'Seattle Mariners signed free agent LHP Matthew Boyd.', { id: 136, name: 'Seattle Mariners' }),
+  ]
+  const il = view(txns, { levelByTeamId: new Map([[529, 11]]), endDate: '2022-10-01' }).find((r) => r.code === 'IL')
+  assert.match(il.description, /Rehabbed with AAA team\.$/)
+})
+
+test('an injured-list placement reads as the last move of its day (Webb, 2020-07-20)', () => {
+  const BRAVES = { id: 144, name: 'Atlanta Braves' }
+  const il = row('SC', '2020-07-20', '2020-07-20', 'Atlanta Braves placed RHP Jacob Webb on the 60-day injured list. Right shoulder strain.', BRAVES)
+  const cu = row('CU', '2020-07-20', '2020-07-20', 'Atlanta Braves recalled RHP Jacob Webb from Braves Alternate Training Site.', BRAVES)
+  assert.deepEqual(view([il, cu]).map((r) => r.code), ['IL', 'CU'])
+})
+
+test('a club that gets him and drops him the same day reads in that order (Sandoval, 2021-07-30)', () => {
+  const CLEVELAND = { id: 114, name: 'Cleveland Guardians' }
+  const BRAVES = { id: 144, name: 'Atlanta Braves' }
+  const rel = row('REL', '2021-07-30', '2021-07-30', 'Cleveland Indians released 3B Pablo Sandoval.', CLEVELAND)
+  const tr = row('TR', '2021-07-30', '2021-07-30', 'Cleveland Indians traded LF Eddie Rosario and cash to Atlanta Braves for 3B Pablo Sandoval.', CLEVELAND, BRAVES)
+  assert.deepEqual(view([rel, tr]).map((r) => r.code), ['REL', 'TR'])
+  // Dropped by the club that then trades him away: the drop came first.
+  const des = row('DES', '2021-07-30', '2021-07-30', 'Atlanta Braves designated 3B Pablo Sandoval for assignment.', BRAVES)
+  assert.deepEqual(view([tr, des]).map((r) => r.code), ['TR', 'DES'])
+})
+
+test('a recall made only to put him on the big-league list does not end the stint (Campbell, 2024)', () => {
+  const WORCESTER = { id: 533, name: 'Worcester Red Sox' }
+  const BOSTON = { id: 111, name: 'Boston Red Sox' }
+  const [s] = injuredListStints([
+    row('SC', '2024-07-20', '2024-07-20', 'Worcester Red Sox placed RHP Isaiah Campbell on the 7-day injured list.', WORCESTER),
+    row('SC', '2024-09-07', '2024-09-07', 'Boston Red Sox placed RHP Isaiah Campbell on the 60-day injured list. Right elbow inflammation.', BOSTON),
+    row('CU', '2024-09-07', '2024-09-07', 'Boston Red Sox recalled RHP Isaiah Campbell from Worcester Red Sox.', BOSTON, WORCESTER),
+  ])
+  assert.deepEqual([s.end, s.days60], [null, '60'])
+})

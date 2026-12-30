@@ -82,7 +82,9 @@ Presence measured over 39,247 raw rows.
 **`effectiveDate` is only safe on recent rows.** The table is one 2026 season. Over 482 career
 feeds, 529 of 942 recalls (`CU`) and selections (`SE`) filed before 2021 carry a later
 `effectiveDate`, most often the day of the player's NEXT move; since 2021 it is 2 of 1,319.
-Game logs side with `date`, and so do MLB.com, MiLB.com and Savant. The player page's career
+Game logs side with `date`, and so do MLB.com, MiLB.com and Savant. **A move onto the injured
+list is the opposite:** of 60 placements with a later `effectiveDate`, the player appeared in a
+game between the two dates in 51, so the later date is the right one. The player page's career
 ledger therefore reads `moveDate` (`src/api/rehab/policy.js`), not `txnDate`.
 
 **Joining a row to more data.** One batched `GET /api/v1/people?personIds=a,b,c`
