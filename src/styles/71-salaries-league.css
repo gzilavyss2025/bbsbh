@@ -20,7 +20,7 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-compact);
   font-weight: var(--w-bold);
-  color: var(--text-caption);
+  color: var(--text-on-band); /* it sits on the section band, dark in both themes */
 }
 
 /* The position filter sits UNDER the masthead rather than in it: the club rail
@@ -84,7 +84,7 @@
   font-size: var(--fs-num-lg);
   font-weight: var(--w-bold);
   letter-spacing: var(--ls-tight-score);
-  color: var(--border-rule);
+  color: var(--text-caption);
 }
 .payboard__row--lead .payboard__rank {
   color: var(--text-heading);
@@ -168,6 +168,11 @@
   height: 100%;
   background: var(--club, var(--navy));
   border-right: 3px solid var(--club-2, var(--accent-primary));
+  /* A navy club's bar has no edge on black. The club colour never changes, so
+     the night theme draws the bar's outline instead (none by day). */
+  outline: var(--bw-hair) solid var(--club-fill-edge);
+  outline-offset: calc(-1 * var(--bw-hair));
+  border-radius: 2px;
 }
 
 /* --------------------------------------------------------- club payrolls */
@@ -194,7 +199,7 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--fs-cell);
   font-weight: var(--w-bold);
-  color: var(--graphite-soft);
+  color: var(--text-caption);
 }
 .payclubs__mark {
   flex: none;
