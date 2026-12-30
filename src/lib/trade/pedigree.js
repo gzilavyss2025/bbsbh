@@ -2,6 +2,7 @@
 // generator (scripts/trade/gen-trade-pedigree.mjs) runs it over statsapi's
 // /people?hydrate=draft,transactions, and the trade card reads its output.
 
+import { signedDraft, signingsOf } from '../person/draft.js'
 import { ageOn } from '../person/rosterStatus.js'
 
 // Transaction codes that bring a player into a club from somewhere else.
@@ -19,10 +20,9 @@ const INTO = {
   SFA: 'fa',
 }
 
-
-// The pick that counts: the most recent draft he was taken in.
+// The pick that counts: the one he signed out of (lib/person/draft.js).
 export function draftOf(person) {
-  const d = [...(person?.drafts ?? [])].sort((a, b) => Number(b.year) - Number(a.year))[0]
+  const d = signedDraft(person)
   if (!d) return null
   return {
     year: Number(d.year),
@@ -46,9 +46,8 @@ export function acquisitionOf(person, orgId, { orgOf = new Map() } = {}) {
     const intl = kind === 'fa' && young && person.birthCountry && person.birthCountry !== 'USA'
     events.push({ kind: intl ? 'intl' : kind, date: t.date, fromId: t.fromTeam?.id ?? null })
   }
-  for (const d of person?.drafts ?? []) {
-    if (inOrg(d.team?.id)) events.push({ kind: 'draft', date: `${d.year}-07-01`, fromId: null })
-  }
+  const d = signedDraft(person)
+  if (d && inOrg(d.team?.id)) events.push({ kind: 'draft', date: `${d.year}-07-01`, fromId: null })
   if (!events.length) {
     // A signing with no other trail: a drafted player's own signing, or a re-sign.
     const sgn = (person?.transactions ?? []).find((t) => t.typeCode === 'SGN' && inOrg(t.toTeam?.id))
@@ -89,15 +88,12 @@ export function pedigreeLine(how, draft, abbr = () => null) {
 // June 5 before he signed his first contract is eligible from the fifth Rule 5
 // draft after signing, one 19 or older from the fourth. Rule 5 drafts are held
 // each December, so a player who signs in year Y meets his first that December.
-// His first contract is the draft he signed out of, else his first free-agent
-// signing (an international amateur). Null without a birth date or a signing.
+// His first contract is the draft he signed out of, else his first signing
+// (an international amateur, or a player no club drafted). Null without a birth date or a signing.
 export function rule5Year(person) {
   const draft = draftOf(person)
-  const firstSigning = (person?.transactions ?? [])
-    .filter((t) => t.typeCode === 'SFA' && t.date)
-    .map((t) => Number(t.date.slice(0, 4)))
-    .sort((a, b) => a - b)[0]
-  const signYear = draft?.year ?? firstSigning ?? null
+  const firstSigning = signingsOf(person?.transactions)[0]
+  const signYear = draft?.year ?? (firstSigning ? Number(firstSigning.date.slice(0, 4)) : null)
   if (!signYear || !person?.birthDate) return null
   const age = ageOn(person.birthDate, `${signYear}-06-05`)
   if (age == null) return null
