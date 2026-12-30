@@ -67,3 +67,9 @@ export function roundInt(v) {
 // Shared by transactions.js's awardMonthYear and activity.js's ilMonthDay —
 // one table so the two date-formatting call sites can't drift apart.
 export const MONTH_ABBR = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+// A club's level (sportId) in one season. `levels` holds '2015:564' for a past season and the
+// bare id for today: affiliates change level (Jacksonville was AA in 2015 and is AAA now).
+export function levelInSeason(levels, teamId, year) {
+  return levels.get(`${year}:${teamId}`) ?? levels.get(teamId)
+}

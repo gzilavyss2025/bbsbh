@@ -79,6 +79,12 @@ Presence measured over 39,247 raw rows.
 | `fromTeam` | 29.7% | Only on moves with a losing side. |
 | `team` | **0%** | Never sent on this endpoint, despite appearing in other statsapi shapes. Do not read it. |
 
+**`effectiveDate` is only safe on recent rows.** The table is one 2026 season. Over 482 career
+feeds, 529 of 942 recalls (`CU`) and selections (`SE`) filed before 2021 carry a later
+`effectiveDate`, most often the day of the player's NEXT move; since 2021 it is 2 of 1,319.
+Game logs side with `date`, and so do MLB.com, MiLB.com and Savant. The player page's career
+ledger therefore reads `moveDate` (`src/api/rehab/policy.js`), not `txnDate`.
+
 **Joining a row to more data.** One batched `GET /api/v1/people?personIds=a,b,c`
 (100 per call) returns position, position name, bats/throws, age, height and
 weight, birth date and birthplace, `mlbDebutDate` and an `active` flag.
