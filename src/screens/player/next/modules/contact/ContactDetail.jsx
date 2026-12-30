@@ -41,7 +41,7 @@ export function ContactDetail({ cur, detail }) {
       <span className="fcontact__matchup">
         {cur?.pitcherId && <Headshot personId={cur.pitcherId} name={pitcher ?? ''} isMlb tint={false} className="fcontact__shot" />}
         <span className="fcontact__plate">
-          {opp && <TeamLogo teamId={cur.oppId} name={opp} variant="mono" size={20} />}
+          {opp && <TeamLogo teamId={cur.oppId} name={opp} onInk size={20} />}
           {pitcher && (
             <span className="fcontact__pname">
               {splitDisplayName(pitcher).first}

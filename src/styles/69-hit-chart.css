@@ -663,7 +663,7 @@
 .bflight__fact--tap.is-on :is(.bflight__factlabel, .bflight__factvalue, .bflight__unit) { color: var(--text-on-ink); text-decoration: none; }
 /* The bat-speed drawer (Gary, 2026-10-30): it hangs off the facts box in the same heavy rule, the count large,
    this swing's bin in marker yellow with its speed above it, and the league's average named on the axis below. */
-.bshist { padding: var(--space-6) var(--space-3) var(--space-2); /* room over the plot for this swing's speed */ border: var(--bw-heavy) solid var(--text-heading); border-top: 0; }
+.bshist { padding: var(--space-6) var(--space-3) var(--space-2); /* room over the plot for this swing's speed */ border: var(--bw-heavy) solid var(--border-stamped); border-top: 0; }
 /* layout-exempt: a histogram's bins side by side */
 .bshist__plot { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 56px; border-bottom: var(--bw-heavy) solid var(--text-heading); } /* raw-value-exempt: the plot's height and bin gap */
 .bshist__bar { flex: 1; background: color-mix(in srgb, var(--text-heading) 22%, transparent); }
@@ -678,9 +678,9 @@
 /* The sheet's numbers as their own ruled box under the drawing (Gary, 2026-10-30): the hairline ran through the
    plate's dirt and the strip sat flush on the card's foot, which read as a clipped bug. */
 .bflight--modal { padding-bottom: var(--space-3); }
-.bflight--modal .bflight__facts { margin-top: var(--space-3); border: var(--bw-heavy) solid var(--text-heading); }
+.bflight--modal .bflight__facts { margin-top: var(--space-3); border: var(--bw-heavy) solid var(--border-stamped); }
 .bflight--modal .bflight__fact + .bflight__fact,
-.bflight--modal .bflight__fact--tap { border-left: var(--bw-heavy) solid var(--text-heading); }
+.bflight--modal .bflight__fact--tap { border-left: var(--bw-heavy) solid var(--border-stamped); }
 .bflight--modal .bflight__fact:first-child { border-left: 0; }
 
 /* The home-run parks sheet (#2695): the parks a ball leaves, then the ones it does not. */

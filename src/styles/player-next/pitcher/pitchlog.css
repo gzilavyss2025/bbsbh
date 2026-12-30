@@ -101,7 +101,7 @@
   min-width: 0;
   overflow: hidden;
   font-size: var(--fs-cell);
-  color: var(--text-body);
+  color: var(--text-on-bright);
 }
 .pitchlog__seg + .pitchlog__seg {
   border-inline-start: var(--bw-hair) solid var(--border-stamped);
@@ -123,7 +123,7 @@
   stroke-linejoin: round;
 }
 .pitchlog__mark path:not([stroke]) {
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
 }
 
 /* ---- The game detail view (StartDetail.jsx): a native modal <dialog> that IS the scrim, with

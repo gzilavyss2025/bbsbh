@@ -355,7 +355,7 @@
   cursor: pointer;
 }
 .scorebookstory__momentmeta { display: flex; flex-direction: column; gap: var(--space-1); }
-.scorebookstory__momentmeta b { font-family: var(--font-display); color: var(--marker); }
+.scorebookstory__momentmeta b { font-family: var(--font-display); color: var(--marker-on-ink); }
 .scorebookstory__momentmeta span { font-family: var(--font-mono); font-size: var(--fs-cell); color: var(--graphite-soft); }
 .scorebookstory__moment p { margin: 0; font-family: var(--font-read); font-size: var(--fs-body); line-height: var(--lh-prose); color: var(--text-on-ink); }
 .scorebookstory__moment > strong { justify-self: end; font-family: var(--font-mono); font-size: var(--fs-cell); color: var(--text-on-ink-soft); }

@@ -172,7 +172,7 @@ export function HitChart({
                   teamId={club.teamId}
                   name={club.name}
                   size={22}
-                  variant={on ? 'mono' : 'base'}
+                  onInk={on}
                 />
                 <span className="hitchart__count">{club.count}</span>
               </button>

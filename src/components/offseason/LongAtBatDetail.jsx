@@ -266,7 +266,7 @@ export function AtBatZone({ row }) {
         <div
           className="seasonnote__result seasonnote__result--club"
           // A club may colour a card that identifies the club (ADR-0030's addendum): the batter's.
-          style={{ '--side-club': teamPrimaryColor(row.batter.teamId) || 'var(--surface-stamped-ink)' }}
+          style={{ '--side-club': teamPrimaryColor(row.batter.teamId) || 'var(--surface-band-deep)' }}
         >
           <p className="t-label t-label--bold seasonnote__what">
             Pitch {now.no} of {total}

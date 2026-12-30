@@ -13,7 +13,7 @@
 }
 .pfouls .fouls__seg--out {
   background: var(--field-mint);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
 }
 .pfouls .fouls__seg--walk {
   background: var(--clay-soft);

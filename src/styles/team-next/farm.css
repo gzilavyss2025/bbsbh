@@ -85,7 +85,7 @@
 /* The org's top three read as the rank leaders: their number sits on the marker. */
 .tnext__farm .prospecttable tbody tr:nth-child(-n + 3) .yr {
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-weight: var(--w-bold);
 }
 
@@ -96,7 +96,7 @@
   box-shadow: var(--shadow-stamped-soft);
 }
 .tnext__farm .horizontile__statv {
-  background: linear-gradient(transparent 60%, var(--marker) 60%);
+  background: linear-gradient(transparent 60%, var(--marker-stroke) 60%);
   font-family: var(--font-display);
   font-weight: var(--w-bold);
 }

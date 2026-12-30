@@ -10,7 +10,7 @@
    At 740px and up: the Cluster wraps inside a bordered box. */
 .jumpbar {
   position: relative; /* the items' offsetParent, for the bar's own scroll */
-  border-block: var(--bw-heavy) solid var(--text-heading);
+  border-block: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-card);
   padding: var(--space-2h) var(--space-4);
   overflow-x: auto;
@@ -30,7 +30,7 @@
 @media (min-width: 740px) {
   .jumpbar {
     overflow: visible;
-    border: var(--bw-heavy) solid var(--text-heading);
+    border: var(--bw-heavy) solid var(--border-stamped);
     padding: var(--space-2h) var(--space-3h);
     box-shadow: var(--shadow-stamped);
   }
@@ -90,7 +90,7 @@
   gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
   white-space: nowrap;
-  border: var(--bw-rule) solid var(--text-heading);
+  border: var(--bw-rule) solid var(--border-stamped);
   border-radius: 0;
   background: var(--surface-card);
   color: var(--text-heading);
@@ -124,7 +124,7 @@
 .jumpbar__count {
   display: none; /* Thinner stops, no count boxes (Gary, 2026-10-30). */
   padding: 0 var(--space-1);
-  border: var(--bw-heavy) solid var(--text-heading);
+  border: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-card);
   color: var(--text-heading);
   font-family: var(--font-mono);

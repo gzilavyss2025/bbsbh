@@ -22,7 +22,7 @@
 }
 .rvclub__rankno {
   display: block;
-  color: var(--marker);
+  color: var(--marker-on-ink);
   font-family: var(--font-display);
   font-size: var(--fs-display);
   font-weight: var(--w-bold);
@@ -79,14 +79,14 @@
   background: var(--accent-negative);
 }
 .rvleague__bar.rvleague__bar--mine {
-  background: var(--marker);
+  background: var(--marker-on-ink);
 }
 .rvleague__tag {
   position: absolute;
   top: calc(var(--space-1h) * -1);
   left: 50%;
   transform: translateX(-50%);
-  color: var(--marker);
+  color: var(--marker-on-ink);
   font-family: var(--font-display);
   font-size: var(--fs-label);
   font-weight: var(--w-bold);
@@ -181,7 +181,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .rvsplit__part:hover {
-    border-color: var(--border-stamped);
+    border-color: var(--mark-stamped);
   }
 }
 .rvsplit__part:focus-visible {
@@ -189,7 +189,7 @@
   outline-offset: var(--bw-heavy);
 }
 .rvsplit__part[aria-pressed='true'] {
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   background: var(--surface-stamped-ink);
   box-shadow: var(--shadow-stamped-soft);
   color: var(--text-on-ink-cream);
@@ -341,7 +341,7 @@
   bottom: -3px; /* raw-value-exempt: the zero tick stands 3px out of the bar */
   width: var(--bw-heavy);
   margin-left: calc(var(--bw-heavy) / -2);
-  background: var(--border-stamped);
+  background: var(--mark-stamped);
   z-index: 2;
 }
 

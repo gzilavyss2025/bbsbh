@@ -322,7 +322,7 @@
   display: inline-block;
   width: var(--space-3);
   height: var(--space-3);
-  border: var(--bw-hair) dashed var(--border-stamped);
+  border: var(--bw-hair) dashed var(--mark-stamped);
 }
 
 /* layout-exempt: five chronological day cells per row on a phone, all days wide */
@@ -382,7 +382,7 @@
 .ww-cal__day--next { background: var(--surface-stamped-ink); color: var(--text-on-ink-cream); }
 .ww-cal__day--today .ww-cal__flag,
 .ww-cal__day--next .ww-cal__flag { border-top: var(--bw-hair) solid currentColor; }
-.ww-cal__day--next .ww-cal__flag { color: var(--marker); }
+.ww-cal__day--next .ww-cal__flag { color: var(--marker-on-ink); }
 .ww-cal__day--maybe { border-style: dashed; }
 /* A decided Series: the game's winner in the flag row, under a hairline like Today/Next. */
 .ww-cal__day:has(.ww-cal__winner) .ww-cal__flag { line-height: var(--lh-solid); padding-block: var(--space-1); border-top: var(--bw-hair) solid var(--border-stamped-soft); }
@@ -451,7 +451,7 @@
   .ww-hero__cut { transition: scale var(--dur-med) var(--ease-stamp); }
   .ww-hero__wash { transition: opacity var(--dur-arrive-texture) var(--ease-out); }
   .door.ww-hero__next { transition: translate var(--dur-fast) var(--ease-stamp), box-shadow var(--dur-fast) var(--ease-stamp); }
-  .door.ww-hero__next:active { translate: var(--bw-heavy) var(--bw-heavy); box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped); }
+  .door.ww-hero__next:active { translate: var(--bw-heavy) var(--bw-heavy); box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--shadow-stamped-ink); }
 }
 
 /* Existing one-session arrival, re-timed to land on the next game in ~1 s. */

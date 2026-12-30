@@ -42,7 +42,7 @@
   gap: var(--space-3);
   padding: var(--space-4) var(--space-4) 0;
   background: var(--bar-fill, var(--surface-band-deep));
-  color: var(--bar-text, var(--text-on-ink));
+  color: var(--bar-text, var(--text-on-band));
   border-bottom: var(--bw-heavy) solid var(--bar-accent, var(--marker));
 }
 .pgc__who {
@@ -99,7 +99,7 @@
   font-family: var(--font-mono);
   font-size: var(--fs-hero-sm);
   line-height: var(--lh-solid);
-  color: var(--marker);
+  color: var(--marker-on-ink);
 }
 .pgc__line {
   margin: 0;
@@ -263,7 +263,7 @@
 }
 .pgc__zone {
   fill: none;
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: 1.4;
 }
 .pgc__dot {
@@ -280,7 +280,7 @@
 }
 .pgc__ball {
   fill: none;
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: 4;
 }
 .pgc__ball--hit {

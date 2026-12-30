@@ -300,7 +300,9 @@ export const PAIRINGS = [
   { fg: 'text-heading', bg: 'surface-card', min: TEXT, note: 'plain stat tile label and number' },
   { fg: 'text-caption', bg: 'surface-card', min: TEXT, note: 'plain stat tile caption' },
   { fg: 'text-heading', bg: 'bg-canvas', min: TEXT, note: 'stamped card count tag' },
-  { fg: 'border-stamped', bg: 'bg-canvas', min: UI, note: 'stamped edge and shadow on the page' },
+  { fg: 'border-stamped', bg: 'bg-canvas', min: UI, note: 'stamped edge on the page' },
+  { fg: 'border-stamped', bg: 'surface-card', min: UI, note: 'stamped edge on its own card (a button, a segmented control)' },
+  { fg: 'mark-stamped', bg: 'surface-card', min: UI, note: 'a zone frame, a zero line, the ring on the selected row' },
   { fg: 'border-stamped-soft', bg: 'bg-canvas', min: UI, note: 'soft stamped shadow under the ink tile' },
   // THE NOTIFICATION CARD (ADR-0113): one yellow ground for every card. 14.2:1,
   // 11.6:1, 7.2:1 and 4.58:1 as measured; the name tab is the cream-on-ink pair above.
@@ -329,4 +331,16 @@ export const PAIRINGS = [
   { fg: 'text-on-ink-bright', bg: 'accent-positive', min: TEXT, note: 'season grid: a win cell' },
   { fg: 'clay-deep', bg: 'surface-inset', min: TEXT, note: 'season grid: a loss cell' },
   { fg: 'text-on-ink-bright', bg: 'surface-stamped-ink', min: TEXT, note: 'season grid: the All-Star Game cell' },
+  // NIGHT-MODE FILLS. A fill that stays bright in both themes takes --text-on-bright; the marker as
+  // text on an ink fill takes --marker-on-ink; a stroke under half a figure is dark at night, so the
+  // figure's heading ink reads on it (the whole stroke is asserted, not only the lower half).
+  { fg: 'text-on-bright', bg: 'field-mint', min: TEXT, note: 'plate map and outcome bar: band 3, a walk' },
+  { fg: 'text-on-bright', bg: 'field-outfield', min: TEXT, note: 'plate map and outcome bar: the middle band' },
+  { fg: 'text-on-bright', bg: 'field-dirt', min: TEXT, note: 'plate map and outcome bar: band 1' },
+  { fg: 'text-on-bright', bg: 'field-infield', min: TEXT, note: 'a win chip, a pre-arb year, a good meter part' },
+  { fg: 'text-on-bright', bg: 'winprob-line', min: TEXT, note: 'box score photos: View all' },
+  { fg: 'marker-on-ink', bg: 'surface-stamped-ink', min: TEXT, note: 'a marker figure on an ink tile' },
+  { fg: 'text-heading', bg: 'marker-stroke', min: TEXT, note: 'a figure on its highlighter stroke' },
+  { fg: 'text-heading', bg: 'good-stroke', min: TEXT, note: 'the best stretch on its green stroke' },
+  { fg: 'text-on-band', bg: 'surface-band-deep', min: TEXT, note: 'win probability shares, a matchup tile with no club colour' },
 ]

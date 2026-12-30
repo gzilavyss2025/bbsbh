@@ -54,7 +54,7 @@
 }
 .tnext__sub {
   margin: var(--space-1) 0 0;
-  color: var(--text-on-ink-dim);
+  color: var(--band-text);
   font-family: var(--font-display);
   font-size: var(--fs-label);
   letter-spacing: var(--ls-xwide);
@@ -66,7 +66,7 @@
   padding: var(--space-1) var(--space-2);
   border: var(--bw-heavy) solid var(--border-stamped);
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-family: var(--font-display);
   font-size: var(--fs-label);
   font-weight: var(--w-bold);
@@ -150,6 +150,7 @@
 }
 .tnext__cell--hi {
   background: var(--marker);
+  color: var(--text-on-bright);
 }
 .tnext__cell--mid {
   background: var(--award-soft);
@@ -161,7 +162,7 @@
 .tnext__cell--me {
   position: relative;
   z-index: 1;
-  outline: var(--bw-heavy) solid var(--border-stamped);
+  outline: var(--bw-heavy) solid var(--mark-stamped);
   background: var(--surface-stamped-ink);
   color: var(--text-on-ink-cream);
   animation: card-stamp-in var(--dur-stamp-in) var(--ease-stamp) calc(var(--stagger-step) * 20) backwards;
@@ -323,6 +324,7 @@
 }
 .tnext__chip--w {
   background: var(--field-infield);
+  color: var(--text-on-bright);
 }
 .tnext__chip--l {
   background: var(--clay-soft);
@@ -334,6 +336,7 @@
 }
 .tnext__chip--next {
   background: var(--marker);
+  color: var(--text-on-bright);
   animation: tnext-pop var(--dur-stamp-in) var(--ease-stamp) calc(var(--stagger-step) * 24) backwards;
 }
 .tnext__today {
@@ -411,6 +414,7 @@
 }
 .tnext__seg--rs {
   background: var(--marker);
+  color: var(--text-on-bright);
 }
 .tnext__seg--ra {
   background: var(--surface-inset);
@@ -472,7 +476,7 @@
   font-variant-numeric: tabular-nums;
 }
 .tnext__endv--good {
-  background: linear-gradient(transparent 55%, var(--field-infield) 55%);
+  background: linear-gradient(transparent 55%, var(--good-stroke) 55%);
   width: max-content;
 }
 .tnext__endv--bad {
@@ -565,10 +569,10 @@
   box-shadow: var(--shadow-stamped-soft);
 }
 .tnext__top .tnext__spot[aria-expanded='true'] {
-  box-shadow: inset var(--space-1) 0 0 var(--border-stamped);
+  box-shadow: inset var(--space-1) 0 0 var(--mark-stamped);
 }
 .tnext__top .tnext__tile[aria-expanded='true'] {
-  box-shadow: inset var(--space-1) 0 0 var(--border-stamped), var(--shadow-stamped);
+  box-shadow: inset var(--space-1) 0 0 var(--mark-stamped), var(--shadow-stamped);
 }
 .tnext__ends {
   background: var(--surface-inset);

@@ -75,7 +75,7 @@
   box-sizing: border-box;
   width: 56px;
   height: 56px;
-  border: var(--bw-heavy) solid var(--text-heading);
+  border: var(--bw-heavy) solid var(--border-stamped);
   border-radius: var(--radius-square);
   background: var(--field-wash);
 }

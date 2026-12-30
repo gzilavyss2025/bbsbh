@@ -33,7 +33,7 @@
 
 .fromap__shape--has {
   fill: var(--accent-tint);
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: var(--bw-rule);
 }
 
@@ -45,7 +45,7 @@
 
 .fromap__shape--picked {
   fill: var(--surface-stamped-ink);
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: var(--bw-rule);
 }
 
@@ -58,7 +58,7 @@
 /* The zoomed state's own ground, under its zones. */
 .fromap__shape--here {
   fill: var(--surface-card);
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: var(--bw-rule);
   cursor: default;
 }
@@ -76,7 +76,7 @@
   height: var(--space-3);
   margin-right: var(--space-1);
   vertical-align: -2px;
-  border: var(--bw-rule) solid var(--border-stamped);
+  border: var(--bw-rule) solid var(--mark-stamped);
 }
 
 .fromap__swatch--has {

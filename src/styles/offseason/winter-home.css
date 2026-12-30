@@ -15,7 +15,7 @@
    card, ten moves at a time; each day's dateline is an ink bar. */
 .oseason__ledger {
   border: var(--bw-heavy) solid var(--border-stamped);
-  box-shadow: 4px 4px 0 var(--border-stamped);
+  box-shadow: 4px 4px 0 var(--shadow-stamped-ink);
   background: var(--surface-card);
 }
 /* The door is the card's footer: an ink bar across its foot, like the
@@ -344,7 +344,7 @@
   display: flex;
   flex-direction: column;
   border: var(--bw-heavy) solid var(--border-stamped);
-  box-shadow: 4px 4px 0 var(--border-stamped);
+  box-shadow: 4px 4px 0 var(--shadow-stamped-ink);
   background: var(--surface-card);
 }
 .wintercal__mon {
@@ -413,7 +413,9 @@
   background: var(--marker);
   border-width: var(--bw-heavy);
 }
-.wintercal__item--next .wintercal__day,
+.wintercal__item--next .wintercal__day {
+  color: var(--text-on-bright);
+}
 .wintercal__item--next .wintercal__label {
   color: var(--text-heading);
 }

@@ -29,7 +29,7 @@
   /* The stamped card's hard offset shadow (#1882): no blur, the edge ink
      printed --stamped-offset down and right, so the card reads as a block
      stamped onto the page. The soft form sits under an ink tile. */
-  --shadow-stamped:      var(--stamped-offset) var(--stamped-offset) 0 var(--border-stamped);
+  --shadow-stamped:      var(--stamped-offset) var(--stamped-offset) 0 var(--shadow-stamped-ink);
   --shadow-stamped-soft: var(--stamped-offset) var(--stamped-offset) 0 var(--border-stamped-soft);
 
   /* The band texture of the lineup page (docs/lineup-redesign.md): ripple rings and sheen. */

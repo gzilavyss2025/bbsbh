@@ -19,3 +19,12 @@ test('the dark block leaves the seal and its ink alone', () => {
   const attr = css.match(/:root\[data-theme="dark"\]\s*\{([^}]*)\}/)[1]
   assert.doesNotMatch(attr, /--(seal|text-on-seal)/)
 })
+
+// The frames recede at night and the marks do not (ADR-0130). One ink again would put the white cages back.
+test('the dark block parts the card edge from the mark, and the shadow from the edge', () => {
+  const dark = css.match(/:root\[data-theme="dark"\]\s*\{([^}]*)\}/)[1]
+  const lum = (name) => parseInt(dark.match(new RegExp(`--${name}: #([0-9A-F]{2})`))[1], 16)
+  assert.ok(lum('shadow-stamped-ink') < lum('border-stamped'))
+  assert.ok(lum('border-stamped') < lum('ink-0'))
+  assert.match(css, /--mark-stamped:\s*var\(--ink-0\)/)
+})

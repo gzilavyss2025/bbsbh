@@ -241,7 +241,7 @@
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-xs);
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-size: var(--fs-small);
   font-weight: var(--w-bold);
 }

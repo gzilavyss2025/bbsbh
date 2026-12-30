@@ -64,7 +64,7 @@
   font-size: var(--fs-compact);
   font-weight: var(--w-bold);
   letter-spacing: var(--ls-caps);
-  color: var(--marker);
+  color: var(--marker-on-ink);
 }
 
 /* ----------------------------------------------------------- the matrix

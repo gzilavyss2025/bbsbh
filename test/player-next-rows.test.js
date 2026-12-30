@@ -38,7 +38,7 @@ test('logtable.css: hover tint, the selected row, and the focus ring', () => {
   const sel = ruleBody(c, ".logtable__grid tbody tr[aria-current='true']")
   assert.ok(sel)
   assert.equal(decl(sel, 'background'), 'var(--surface-row-selected)')
-  assert.equal(decl(sel, 'outline'), 'var(--bw-heavy) solid var(--border-stamped)')
+  assert.equal(decl(sel, 'outline'), 'var(--bw-heavy) solid var(--mark-stamped)')
   const ring = ruleBody(c, '.logtable__grid tbody tr:has(:focus-visible)')
   assert.ok(ring)
   assert.equal(decl(ring, 'outline'), 'var(--bw-heavy) solid var(--focus-ring)')

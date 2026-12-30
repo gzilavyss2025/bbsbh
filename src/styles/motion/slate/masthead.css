@@ -60,7 +60,7 @@
 
 .teamfilterstrip--chips .vsteam__team:active {
   transform: translate(var(--bw-heavy), var(--bw-heavy));
-  box-shadow: 0 0 0 var(--border-stamped);
+  box-shadow: 0 0 0 var(--shadow-stamped-ink);
 }
 
 .slatecompact__caret {
@@ -123,7 +123,7 @@
   from {
     opacity: 0;
     transform: translate(var(--stamped-offset), var(--stamped-offset));
-    box-shadow: 0 0 0 var(--border-stamped);
+    box-shadow: 0 0 0 var(--shadow-stamped-ink);
   }
 }
 

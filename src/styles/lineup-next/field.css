@@ -204,12 +204,12 @@
   text-align: center;
 }
 .lpen__cell.is-on {
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   background: var(--text-heading);
   color: var(--surface-card);
 }
 .lpen__cell.is-today {
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   background: var(--accent-tint);
 }
 .lpen__total {

@@ -25,7 +25,7 @@
 }
 .coachstaff__slide--lead {
   background: var(--surface-stamped-ink);
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   color: var(--text-on-ink-cream);
 }
 /* layout-exempt: a photo stacked over its caption inside one tap target; an anchor takes no Stack */
@@ -52,7 +52,7 @@
   background: var(--surface-row-hover);
 }
 .coachstaff__slide--lead .coachstaff__photo {
-  border-bottom-color: var(--border-stamped);
+  border-bottom-color: var(--mark-stamped);
 }
 .coachstaff .coachstaff__photo .shot {
   width: 100%;

@@ -83,11 +83,11 @@ test('the balls not played yet sit at .1', () => {
 
 test('the player buttons: a 3px shadow; a press moves 2px and drops it to 1px over 120ms', () => {
   const b = ruleBody(CSS, '.fcontact__ic')
-  assert.equal(decl(b, 'box-shadow'), 'calc(var(--bw-heavy) * 1.5) calc(var(--bw-heavy) * 1.5) 0 var(--border-stamped)')
+  assert.equal(decl(b, 'box-shadow'), 'calc(var(--bw-heavy) * 1.5) calc(var(--bw-heavy) * 1.5) 0 var(--shadow-stamped-ink)')
   assert.match(decl(b, 'transition'), /^transform var\(--dur-fast\) var\(--ease-stamp\),\s*box-shadow var\(--dur-fast\) var\(--ease-stamp\)$/)
   const a = ruleBody(CSS, '.fcontact__ic:active')
   assert.equal(decl(a, 'transform'), 'translate(var(--bw-heavy), var(--bw-heavy))')
-  assert.equal(decl(a, 'box-shadow'), 'var(--bw-hair) var(--bw-hair) 0 var(--border-stamped)')
+  assert.equal(decl(a, 'box-shadow'), 'var(--bw-hair) var(--bw-hair) 0 var(--shadow-stamped-ink)')
 })
 
 test('the timeline fill glides over 320ms; the wrapper wears the house focus ring', () => {

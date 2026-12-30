@@ -10,8 +10,9 @@
    `.gdnext-band`) do not invert: they carry light text on a band that is dark in both themes, so
    their subtree keeps the light values too. Their own fill reads --surface-band, below.
    Two ink stages do the same, because their white knockout marks and light ink text need a dark
-   ground: the World Series hero (`.ww-hero__stage`) and the Gameday Scout verdict (`.gdverdict`). */
-:root, .theme-paper, .inhead, .psboard, .bcast, .seasonseries__round, .gdnext-band, .ww-hero__stage, .gdverdict {
+   ground: the World Series hero (`.ww-hero__stage`) and the Gameday Scout verdict (`.gdverdict`). So do three tiles filled with a
+   club's colour: the offseason matchup tile and result bar, and the Wild Rides swing plate. */
+:root, .theme-paper, .inhead, .psboard, .bcast, .seasonseries__round, .gdnext-band, .ww-hero__stage, .gdverdict, .seasonnote__side, .seasonnote__result--club, .wr-plate {
   /* ---- Base neutrals: paper & ink ---- */
   --paper-0:  #F6EFDC;   /* deepest manila — app canvas */
   /* FOLDED INTO --paper-0 (#1128). At CIE76 dE 1.2 — and 0.76 under the more
@@ -196,7 +197,22 @@
      same #DED6C0. The pairs are in src/lib/design/contrastPairings.js. */
   --border-stamped:       var(--ink-0);
   --border-stamped-soft:  var(--graphite);
+  /* By day these are one ink. At night they part, so the numbers lead and the frames recede (ADR-0130):
+     the edge is a mid grey, its shadow a darker one, and the MARK stays bright. A mark carries meaning:
+     a strike zone's frame, a zero line, the ring on the selected row. A frame is only a frame. */
+  --shadow-stamped-ink:   var(--border-stamped);
+  --mark-stamped:         var(--ink-0);
   --surface-stamped-ink:  var(--ink-0);
+  /* The marker as TEXT on an ink fill. At night that fill is near-white and yellow does not read on it,
+     so the dark block takes the light theme's award ink. */
+  --marker-on-ink:        var(--marker);
+  /* A highlighter stroke UNDER the lower half of a figure: the text crosses both the card and the
+     stroke, so at night the stroke is a dark tint (35% over the card) that light text reads on. */
+  --marker-stroke:        var(--marker);
+  --good-stroke:          var(--field-infield);
+  /* The ground of a round club chip. Club marks keep their colours in both themes, and many are too
+     dark for a dark chip, so the chip stays paper at night. */
+  --surface-logo-chip:    var(--surface-inset);
   --surface-stamped-tint: var(--field-wash);
   /* A stamped table's head and group rows: the card paper with a touch of
      ink, so it reads gray against the black stamped edge rather than tan. */
@@ -431,6 +447,13 @@
   --accent-tint: #1C3729;
   --fav-ink-mix: 45%;
   --text-on-ink: #000000;
+  --border-stamped: #6B6B6B;
+  --shadow-stamped-ink: #2E2E2E;
+  --shadow-stamped-soft: var(--shadow-stamped);
+  --marker-on-ink: #8A5A1E;
+  --marker-stroke: #604F27;
+  --good-stroke: #46503F;
+  --surface-logo-chip: #FBF6E9;
   --surface-band: #1C1C1C;
   --surface-band-deep: #1C1C1C;
   --band-hairline: var(--border-rule);
@@ -480,6 +503,13 @@
     --accent-tint: #1C3729;
     --fav-ink-mix: 45%;
     --text-on-ink: #000000;
+    --border-stamped: #6B6B6B;
+    --shadow-stamped-ink: #2E2E2E;
+    --shadow-stamped-soft: var(--shadow-stamped);
+    --marker-on-ink: #8A5A1E;
+    --marker-stroke: #604F27;
+    --good-stroke: #46503F;
+    --surface-logo-chip: #FBF6E9;
     --surface-band: #1C1C1C;
     --surface-band-deep: #1C1C1C;
     --band-hairline: var(--border-rule);

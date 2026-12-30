@@ -268,7 +268,7 @@
   font-weight: var(--w-bold);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
-  color: var(--accent-primary);
+  color: var(--text-on-bright);
   cursor: pointer;
 }
 .photostrip__viewall:hover {

@@ -83,17 +83,21 @@
   font-variant-numeric: tabular-nums;
 }
 /* THE RANK MARK. Mono, on a highlighter stroke: rank emphasis takes --marker (ADR-0083).
-   --text-heading on --marker is 10.5:1; on the ink fill the stroke goes and the text
+   The stroke crosses half the text, so it reads --marker-stroke (dark at night); on the ink fill the stroke goes and the text
    takes the paper ink. */
 .rankmark {
   display: inline-block;
   margin: var(--space-1) 0 0;
-  background: linear-gradient(transparent 55%, var(--rank-stroke, var(--marker)) 55%);
+  background: linear-gradient(transparent 55%, var(--rank-stroke, var(--marker-stroke)) 55%);
   color: var(--text-heading);
   font-family: var(--font-mono);
   font-size: var(--fs-cell);
   font-variant-numeric: tabular-nums;
   font-weight: var(--w-bold);
+}
+/* The ink fill turns light at night, so a stroke on it stays the full marker. */
+.card--ink {
+  --marker-stroke: var(--marker);
 }
 .card--ink .rankmark {
   --rank-stroke: transparent;

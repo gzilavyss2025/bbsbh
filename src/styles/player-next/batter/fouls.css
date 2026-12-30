@@ -218,7 +218,7 @@
 }
 .fouls__seg--walk {
   background: var(--field-mint);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
 }
 .fouls__seg--out {
   background: var(--clay-soft);

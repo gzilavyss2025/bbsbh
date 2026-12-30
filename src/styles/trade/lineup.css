@@ -190,7 +190,7 @@
 }
 
 .lineupsheet__row--weak .lineupsheet__tag {
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   background: var(--marker);
   color: var(--text-on-bright);
 }

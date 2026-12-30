@@ -54,7 +54,7 @@
 
 .segmented .segmented__btn[aria-pressed='true'] {
   background: var(--text-heading);
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   color: var(--text-on-ink);
 }
 

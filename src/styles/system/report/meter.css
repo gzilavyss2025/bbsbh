@@ -49,7 +49,7 @@
   letter-spacing: var(--ls-none);
 }
 /* A ringed part sits on card paper, so it takes the heading ink whatever its tone. */
-.meter__seg--ring {
+.meter__seg.meter__seg--ring {
   --meter-ink: var(--text-heading);
   background: var(--surface-card);
   box-shadow: inset 0 0 0 var(--space-1) var(--meter-fill, var(--text-caption));
@@ -58,10 +58,12 @@
 .meter__seg--good,
 .key__swatch--good {
   --meter-fill: var(--field-infield);
+  --meter-ink: var(--text-on-bright);
 }
 .meter__seg--caution,
 .key__swatch--caution {
   --meter-fill: var(--marker);
+  --meter-ink: var(--text-on-bright);
 }
 .meter__seg--bad,
 .key__swatch--bad {

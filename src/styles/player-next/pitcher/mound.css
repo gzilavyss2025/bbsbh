@@ -199,7 +199,7 @@
 }
 .mound__bar--last {
   background: var(--award-line);
-  box-shadow: inset 0 0 0 var(--bw-heavy) var(--border-stamped);
+  box-shadow: inset 0 0 0 var(--bw-heavy) var(--mark-stamped);
 }
 .mound__pv {
   position: absolute;
@@ -309,7 +309,7 @@
   color: var(--clay-deep);
 }
 .mound__gap--now {
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   background: var(--award-soft);
 }
 .mound__gap--now b {

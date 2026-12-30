@@ -56,7 +56,7 @@ export function LineupDock({ onReload, loading, lastUpdated, isLive, keepAwake, 
               onClick={() => !t.active && onSection(t.section)}
             >
               {/* The current tab sits on the dock's navy: its white knockout mark (ADR-0031). */}
-              {t.teamId && <TeamLogo teamId={t.teamId} size={28} variant={t.active ? 'mono' : undefined} className="ldock__mark" />}
+              {t.teamId && <TeamLogo teamId={t.teamId} size={28} onInk={t.active} className="ldock__mark" />}
               {t.label}
             </button>
           ))}

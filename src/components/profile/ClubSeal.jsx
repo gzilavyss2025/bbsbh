@@ -11,6 +11,7 @@ import { TeamLogo } from '../logo/TeamLogo.jsx'
 // it flattens every mark whose interior detail is drawn in a light fill into an
 // unreadable blob. A club with no knockout art yet falls back to its full-colour
 // mark on its own (see TeamLogo's fallback chain), which is the right degrade.
+// At night the ink disc turns light, so `onInk` draws the full-colour mark on it.
 //
 // The ring, its ticks and the two diamonds are drawn here in CSS/SVG rather than
 // shipped as an asset, so the seal inherits the paper-and-ink tokens and costs
@@ -37,7 +38,7 @@ export function ClubSeal({ teamId, name, size = 96 }) {
         <path className="clubseal__diamond" d="M50 72 58 80 50 88 42 80Z" />
       </svg>
       <span className="clubseal__mark">
-        <TeamLogo teamId={teamId} name={name} variant="mono" size={Math.round(size * 0.42)} />
+        <TeamLogo teamId={teamId} name={name} onInk size={Math.round(size * 0.42)} />
       </span>
     </span>
   )

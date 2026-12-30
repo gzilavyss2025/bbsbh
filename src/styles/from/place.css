@@ -63,7 +63,7 @@
 
 .fromloc__state {
   fill: var(--surface-card);
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: var(--bw-rule);
 }
 

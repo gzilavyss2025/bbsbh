@@ -213,7 +213,7 @@
 .tradedesk__controls .chips > .btn[aria-pressed='true'],
 .tradedesk__posrow > .btn[aria-pressed='true'] {
   background: var(--text-heading);
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   color: var(--text-on-ink);
 }
 
