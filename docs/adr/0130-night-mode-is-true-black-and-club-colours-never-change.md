@@ -145,3 +145,8 @@ with exact values, and the build only follows this record.
 
 - A navy bar on black has no edge, and its length is the data. The club colour does not change (item 5), so the
   bar takes a hairline outline, `--club-fill-edge`. It is transparent by day. The Salaries bars use it.
+
+## Amendment, 2026-12-30 (network wordmarks with black lettering)
+
+- FOX, Peacock, NBC and Apple TV print black lettering, which vanished on a dark slate card. Each has a `-night.png`
+  with white lettering and unchanged brand colours; `broadcastLogoFor(network, { dark })` picks it.

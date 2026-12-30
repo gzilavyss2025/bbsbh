@@ -33,7 +33,14 @@ const NETWORK_LOGOS = {
   netflix: '/broadcast-logos/netflix.png',
 }
 
-export function broadcastLogoFor(network) {
+// Wordmarks with black lettering, which vanishes on a dark card (ADR-0130). Each has a
+// `-night.png` beside it with the lettering in white and the brand colours unchanged. The
+// others hold up on black as they are: a colour of their own, or white letters on a plate.
+const NIGHT_WORDMARKS = new Set(['fox', 'peacock', 'nbc', 'apple tv'])
+
+export function broadcastLogoFor(network, { dark = false } = {}) {
   if (!network) return null
-  return NETWORK_LOGOS[network.trim().toLowerCase()] ?? null
+  const key = network.trim().toLowerCase()
+  const logo = NETWORK_LOGOS[key] ?? null
+  return logo && dark && NIGHT_WORDMARKS.has(key) ? logo.replace('.png', '-night.png') : logo
 }
