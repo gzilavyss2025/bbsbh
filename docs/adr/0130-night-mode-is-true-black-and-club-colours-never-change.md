@@ -140,3 +140,8 @@ with exact values, and the build only follows this record.
 
 - The page's warm highlight was a raw cream `rgba()`, so on black it became a grey haze. It is now `--page-glow`,
   and it is `transparent` at night: the canvas is true black from the top edge down.
+
+## Amendment, 2026-12-30 (a club-coloured bar gets an outline at night)
+
+- A navy bar on black has no edge, and its length is the data. The club colour does not change (item 5), so the
+  bar takes a hairline outline, `--club-fill-edge`. It is transparent by day. The Salaries bars use it.

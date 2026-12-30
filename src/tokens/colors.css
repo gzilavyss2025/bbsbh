@@ -204,6 +204,8 @@
   --mark-stamped:         var(--ink-0);
   /* The warm highlight at the top of the page (01-base.css). */
   --page-glow:            rgba(255, 253, 246, 0.7);
+  /* The outline of a chart bar filled with a club colour. Night only: navy has no edge on black. */
+  --club-fill-edge:       transparent;
   --surface-stamped-ink:  var(--ink-0);
   /* The marker as TEXT on an ink fill. At night that fill is near-white and yellow does not read on it,
      so the dark block takes the light theme's award ink. */
@@ -450,6 +452,7 @@
   --fav-ink-mix: 45%;
   --text-on-ink: #000000;
   --page-glow: transparent;
+  --club-fill-edge: #8C8C8C;
   --border-stamped: #6B6B6B;
   --shadow-stamped-ink: #2E2E2E;
   --shadow-stamped-soft: var(--shadow-stamped);
@@ -507,6 +510,7 @@
     --fav-ink-mix: 45%;
     --text-on-ink: #000000;
     --page-glow: transparent;
+    --club-fill-edge: #8C8C8C;
     --border-stamped: #6B6B6B;
     --shadow-stamped-ink: #2E2E2E;
     --shadow-stamped-soft: var(--shadow-stamped);
