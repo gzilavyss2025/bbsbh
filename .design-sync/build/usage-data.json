@@ -49,6 +49,7 @@
   "border-grid": "Graph-paper grid lines.",
   "border-stamped": "The 2px edge of a stamped card. A frame, never a data mark: that is mark-stamped.",
   "shadow-stamped-ink": "The colour of the hard offset shadow. Same ink as the edge by day, darker than it in the dark theme.",
+  "page-glow": "The warm highlight at the top of the page. Off in the dark theme, where it would be a grey haze.",
   "mark-stamped": "A line that carries meaning: a strike zone frame, a zero line, the ring on the selected row. Bright in the dark theme.",
   "border-stamped-soft": "The soft shadow under an ink tile, where an ink shadow would not show.",
   "marker-on-ink": "The marker as text on an ink fill. The dark theme swaps it, because that fill turns light (ADR-0130).",

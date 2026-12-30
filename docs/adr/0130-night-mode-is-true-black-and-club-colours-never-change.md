@@ -135,3 +135,8 @@ with exact values, and the build only follows this record.
   read `--mark-stamped`. A card, a button, and a rule between sections read `--border-stamped`.
 - The edge holds 3:1 on the page and on its own card, because buttons and segmented controls use it too.
 - Light mode does not change: all three names are the same ink there.
+
+## Amendment, 2026-12-30 (no highlight at the top of the page)
+
+- The page's warm highlight was a raw cream `rgba()`, so on black it became a grey haze. It is now `--page-glow`,
+  and it is `transparent` at night: the canvas is true black from the top edge down.
