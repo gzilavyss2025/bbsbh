@@ -15,6 +15,7 @@
 /* The best five ranks take the whole marker stroke; the others keep the half underline. */
 .rnk__tile--best .rankmark {
   background: var(--marker);
+  color: var(--text-on-bright);
 }
 
 /* Wide: five cells across, so a tile keeps its phone size instead of stretching. */

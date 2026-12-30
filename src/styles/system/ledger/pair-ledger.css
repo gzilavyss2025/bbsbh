@@ -136,7 +136,7 @@
 }
 
 .pair-ledger__figure--lead {
-  background: linear-gradient(transparent 72%, var(--marker) 72%);
+  background: linear-gradient(transparent 72%, var(--marker-stroke) 72%);
 }
 
 .pair-ledger__figure--failed,
@@ -175,7 +175,7 @@
   display: inline-block;
   width: var(--space-5);
   height: var(--space-2);
-  background: var(--marker);
+  background: var(--marker-stroke);
 }
 
 @media (min-width: 740px) {

@@ -57,7 +57,8 @@ margin only just clears its tab, and block margins collapse; a Stack's gap does 
 The dark block sits at the end of `tokens/colors.css`, written twice (the `data-theme` attribute and the
 media query); `test/dark-theme-tokens.test.js` pins that the copies match. It sets base tokens, so a rule
 that reads `--ink-*`, `--navy` or a paper needs nothing. Three rules: a fill that stays bright in both
-themes (marker, award gold, an OVR chip) carries `--text-on-bright`, never `--text-heading`; a band that
+themes (marker, award gold, mint, an OVR chip) carries `--text-on-bright`, never `--text-heading` (`test/night-fills.test.js`),
+and yellow text on an ink fill reads `--marker-on-ink`, a stroke under half a figure `--marker-stroke`; a band that
 does not invert reads `--surface-band` and `--text-on-band` (the five big bands also keep the light values
 for their subtree, through the selector list on the light block); a subtree that stays paper takes
 `.theme-paper`. `check-contrast.mjs` runs every pairing again against the dark block.

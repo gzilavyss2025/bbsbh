@@ -44,7 +44,7 @@
 .stnd__rank {
   display: inline-block;
   margin: var(--space-1) 0 0;
-  background: linear-gradient(transparent 62%, var(--marker) 62%);
+  background: linear-gradient(transparent 62%, var(--marker-stroke) 62%);
   color: var(--text-heading);
   font-family: var(--font-display);
   font-size: var(--fs-score-lg);
@@ -95,6 +95,7 @@
 }
 .stnd__best {
   background: var(--marker);
+  color: var(--text-on-bright);
 }
 
 /* THE RAILS: the same strips, one a part, folded. */

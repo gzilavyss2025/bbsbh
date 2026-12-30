@@ -205,7 +205,7 @@
 .chalplot__tabfig {
   font-family: var(--font-mono);
   letter-spacing: var(--ls-none);
-  color: var(--marker);
+  color: var(--marker-on-ink);
 }
 
 /* layout-exempt: the key's swatches wrap as one row of labelled marks */

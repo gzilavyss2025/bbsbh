@@ -294,7 +294,7 @@
   box-shadow: var(--shadow-raised);
 }
 .posspend__chip--lead .posspend__pos {
-  color: var(--marker);
+  color: var(--marker-on-ink);
 }
 .posspend__money {
   font-family: var(--font-mono);

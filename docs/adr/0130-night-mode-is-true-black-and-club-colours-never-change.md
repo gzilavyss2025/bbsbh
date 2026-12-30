@@ -111,3 +111,17 @@ with exact values, and the build only follows this record.
   not only their own fill, so their inner ink rows and `--text-on-ink*` text do not invert.
 - A club band with no triad falls back to `--surface-band` and `--text-on-band`.
 - **`--surface-band-deep`** (the darkest ink in light, `#1C1C1C` at night) is the fill of `.inhead` and `.gdnext-band`, which were the darkest ink before night mode; the other three bands read `--surface-band`. All five take a 1px `--band-hairline` outline at night.
+
+## Amendment, 2026-12-30 (text and marks that vanished at night)
+
+- An audit of rendered pages found rules that still wrote `--text-heading` on a bright fill, or `--marker`
+  on an ink fill. `check-contrast.mjs` checks named pairs, so it could not see them.
+  `test/night-fills.test.js` now reads the rules themselves.
+- `--marker-on-ink`: the marker as text on an ink fill. At night that fill is near-white, so the token takes
+  the light theme's `--award-ink` value.
+- `--marker-stroke` and `--good-stroke`: a stroke under the lower half of a figure. The text crosses both the
+  card and the stroke, so at night the stroke is a dark tint.
+- `--surface-logo-chip`: a round club chip stays paper at night, because the marks on it keep their colours
+  (item 5). `TeamLogo`'s `onInk` draws the white knockout on an ink fill by day and the full-colour art at night.
+- Three club-coloured tiles (the offseason matchup tile and result bar, the Wild Rides swing plate) join the
+  light block's selector list, as the five bands do.

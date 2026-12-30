@@ -64,7 +64,7 @@ async function loadTeams(bio, group, asOf) {
 function Face({ teamId, name, sub, cur, flips }) {
   return (
     <span className={`teamhist__face${cur ? ' teamhist__face--cur' : ''}`}>
-      <TeamLogo teamId={teamId} size={26} variant={cur ? 'mono' : 'base'} />
+      <TeamLogo teamId={teamId} size={26} onInk={cur} />
       <span className="teamhist__nm">
         <b>{name}</b>
         <span className="mono">{sub}</span>

@@ -200,12 +200,15 @@
 }
 .fstretch__seg[data-i='1'] {
   background: var(--field-mint);
+  color: var(--text-on-bright);
 }
 .fstretch__seg[data-i='2'] {
   background: var(--field-outfield);
+  color: var(--text-on-bright);
 }
 .fstretch__seg[data-i='3'] {
   background: var(--field-dirt);
+  color: var(--text-on-bright);
 }
 .fstretch__seg[data-i='4'] {
   background: var(--clay);

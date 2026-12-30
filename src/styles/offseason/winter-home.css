@@ -413,7 +413,9 @@
   background: var(--marker);
   border-width: var(--bw-heavy);
 }
-.wintercal__item--next .wintercal__day,
+.wintercal__item--next .wintercal__day {
+  color: var(--text-on-bright);
+}
 .wintercal__item--next .wintercal__label {
   color: var(--text-heading);
 }

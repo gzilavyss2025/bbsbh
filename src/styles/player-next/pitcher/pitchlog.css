@@ -101,7 +101,7 @@
   min-width: 0;
   overflow: hidden;
   font-size: var(--fs-cell);
-  color: var(--text-body);
+  color: var(--text-on-bright);
 }
 .pitchlog__seg + .pitchlog__seg {
   border-inline-start: var(--bw-hair) solid var(--border-stamped);

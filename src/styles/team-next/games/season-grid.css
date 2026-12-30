@@ -101,7 +101,7 @@
   padding-inline: var(--space-3);
   border-top: var(--bw-heavy) solid var(--border-stamped);
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-family: var(--font-display);
   font-size: var(--fs-label);
   font-weight: var(--w-bold);
@@ -190,7 +190,7 @@
 .sgrid__game--next {
   border-color: var(--border-stamped);
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
 }
 .sgrid__game--todo {
   border-style: dashed;

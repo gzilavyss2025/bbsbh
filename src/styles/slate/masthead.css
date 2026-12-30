@@ -420,7 +420,7 @@
   padding: 0;
   border: var(--bw-heavy) solid var(--border-stamped);
   border-radius: 50%; /* raw-value-exempt: a round club chip, a circle not a corner */
-  background: var(--surface-inset);
+  background: var(--surface-logo-chip);
   box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped);
 }
 
@@ -449,7 +449,7 @@
    full strength (out-ranking the tray's own hover fade in 26-player-page.css). */
 @media (hover: hover) {
   .teamfilterstrip--chips .vsteam__team:hover {
-    background: color-mix(in srgb, var(--chip-hover, var(--surface-inset)) 22%, var(--surface-inset));
+    background: color-mix(in srgb, var(--chip-hover, var(--surface-logo-chip)) 22%, var(--surface-logo-chip));
   }
 
   .teamfilterstrip--chips .vsteam__team:not(.is-active):hover .teamlogo {
@@ -461,7 +461,7 @@
    picked style (a card fill and the soft card shadow, 26-player-page.css)
    would otherwise win and make it read as a different control. */
 .teamfilterstrip--chips .vsteam__team.is-active {
-  background: var(--surface-inset);
+  background: var(--surface-logo-chip);
   box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped);
 }
 

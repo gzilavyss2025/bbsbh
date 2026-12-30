@@ -72,7 +72,7 @@
   font-size: var(--fs-small);
   font-weight: inherit;
   text-transform: uppercase;
-  color: var(--text-heading);
+  color: var(--text-on-bright);
 }
 
 .degrees__caption {

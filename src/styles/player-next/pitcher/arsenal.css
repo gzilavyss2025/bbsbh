@@ -68,7 +68,7 @@
   overflow: hidden;
   border-right: var(--bw-heavy) solid var(--border-stamped);
   background: var(--pitch, var(--text-caption));
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-family: var(--font-display);
   font-size: var(--fs-label);
   line-height: var(--lh-solid);

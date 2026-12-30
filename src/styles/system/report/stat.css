@@ -54,7 +54,7 @@
   display: inline-block;
   margin-inline: var(--space-3);
   padding-inline: 0;
-  background: linear-gradient(transparent 62%, var(--marker) 62%);
+  background: linear-gradient(transparent 62%, var(--marker-stroke) 62%);
 }
 
 /* layout-exempt: the strip's cells share one row and wrap by their own minimum width */
@@ -101,5 +101,5 @@
   color: var(--text-on-ink-dim);
 }
 .statcell--lead .statcell__value {
-  color: var(--marker);
+  color: var(--marker-on-ink);
 }

@@ -382,7 +382,7 @@
 .ww-cal__day--next { background: var(--surface-stamped-ink); color: var(--text-on-ink-cream); }
 .ww-cal__day--today .ww-cal__flag,
 .ww-cal__day--next .ww-cal__flag { border-top: var(--bw-hair) solid currentColor; }
-.ww-cal__day--next .ww-cal__flag { color: var(--marker); }
+.ww-cal__day--next .ww-cal__flag { color: var(--marker-on-ink); }
 .ww-cal__day--maybe { border-style: dashed; }
 /* A decided Series: the game's winner in the flag row, under a hairline like Today/Next. */
 .ww-cal__day:has(.ww-cal__winner) .ww-cal__flag { line-height: var(--lh-solid); padding-block: var(--space-1); border-top: var(--bw-hair) solid var(--border-stamped-soft); }

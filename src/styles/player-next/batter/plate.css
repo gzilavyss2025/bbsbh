@@ -89,14 +89,17 @@
 .fplate__cell[data-band='1'],
 .fplate__swatch[data-band='1'] {
   background: var(--field-dirt);
+  color: var(--text-on-bright);
 }
 .fplate__cell[data-band='2'],
 .fplate__swatch[data-band='2'] {
   background: var(--field-outfield);
+  color: var(--text-on-bright);
 }
 .fplate__cell[data-band='3'],
 .fplate__swatch[data-band='3'] {
   background: var(--field-mint);
+  color: var(--text-on-bright);
 }
 .fplate__cell[data-band='4'],
 .fplate__swatch[data-band='4'] {

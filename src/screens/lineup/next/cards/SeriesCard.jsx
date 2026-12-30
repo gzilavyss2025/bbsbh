@@ -71,8 +71,8 @@ export function SeriesCard({ data }) {
               </b>
               <span className="lss__vs">
                 <i>{cell.homeId === meta.id ? 'vs' : '@'}</i>
-                {/* On the navy current cell a dark mark would vanish: its one-colour knockout instead (Gary, 2026-10-28). */}
-                <TeamLogo teamId={oppMeta.id} name={oppMeta.name} size={20} variant={cell.isCurrent ? 'mono' : undefined} />
+                {/* On the ink current cell a dark mark would vanish by day, a white one at night: `onInk` picks (Gary, 2026-10-28). */}
+                <TeamLogo teamId={oppMeta.id} name={oppMeta.name} size={20} onInk={cell.isCurrent} />
               </span>
               {(cell.round || cell.isCurrent) && (
                 <em className="lss__tag">{[cell.round && (cell.seriesGame ? `${cell.round} · G${cell.seriesGame}` : cell.round), cell.isCurrent && (cell.final ? 'This game' : 'Today')].filter(Boolean).join(' · ')}</em>

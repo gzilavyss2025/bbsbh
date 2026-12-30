@@ -423,7 +423,7 @@
   padding: 0 2px;
   border-radius: var(--radius-xs);
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
 }
 
 .cwb__candid,

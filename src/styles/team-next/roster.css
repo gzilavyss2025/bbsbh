@@ -156,6 +156,6 @@
 /* The staff's WAR leader: the whole cell in marker yellow, navy figure (Gary, 2026-10-30). */
 .rosterbox tbody td.rosterbox__war--lead {
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-weight: var(--w-bold);
 }

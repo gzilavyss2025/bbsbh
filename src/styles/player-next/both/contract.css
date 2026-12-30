@@ -56,7 +56,7 @@
   transform: translateX(-50%);
   padding: var(--space-1) var(--space-2);
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-family: var(--font-mono);
   font-size: var(--fs-cell);
   white-space: nowrap;
@@ -120,6 +120,7 @@
 }
 .cnext__yr--now {
   background: var(--marker);
+  color: var(--text-on-bright);
 }
 /* layout-exempt: a status line over its money, centred in the cell */
 .cnext__st {
@@ -150,6 +151,7 @@
 }
 .cnext__st--preArb {
   background: var(--field-infield);
+  color: var(--text-on-bright);
 }
 .cnext__st--arb {
   background: color-mix(in srgb, var(--marker) 40%, var(--surface-card));

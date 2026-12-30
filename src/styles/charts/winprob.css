@@ -55,7 +55,7 @@
   gap: var(--space-1);
   font-weight: var(--w-semibold);
   letter-spacing: var(--ls-label);
-  color: var(--text-on-ink);
+  color: var(--text-on-band);
 }
 
 .winprob__team::before {
@@ -63,11 +63,11 @@
   width: 9px;
   height: 9px;
   border-radius: 2px;
-  border: var(--bw-hair) solid color-mix(in srgb, var(--text-on-ink) 45%, transparent);
+  border: var(--bw-hair) solid color-mix(in srgb, var(--text-on-band) 45%, transparent);
   background: var(--team-color, var(--graphite-soft));
 }
 
-.winprob__pct { display: inline-block; width: 4ch; text-align: right; color: var(--text-on-ink); }
+.winprob__pct { display: inline-block; width: 4ch; text-align: right; color: var(--text-on-band); }
 
 /* The plot bleeds past the card's side padding, so its bands meet the
    card's edges (the Card's overflow: hidden clips it there). */

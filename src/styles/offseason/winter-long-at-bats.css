@@ -223,8 +223,8 @@
   min-height: 112px;
   padding: 0 0 0 var(--space-3);
   border: var(--bw-rule, 2px) solid var(--text-heading);
-  background: var(--side-club, var(--surface-stamped-ink));
-  color: var(--text-on-ink-bright);
+  background: var(--side-club, var(--surface-band-deep));
+  color: var(--text-on-band);
 }
 .seasonnote__sidemark {
   position: absolute;
@@ -315,6 +315,7 @@ button.seasonnote__barrow[aria-pressed='true'] {
   text-overflow: ellipsis;
 }
 #root .seasonnote__barrow .seasonnote__barname--p { color: var(--text-caption); font-weight: var(--w-regular, 500); }
+#root .seasonnote__barrow[aria-pressed='true'] :is(.seasonnote__barname--p, .seasonnote__barmeta) { color: var(--text-muted); }
 /* layout-exempt: date over result, right */
 .seasonnote__barmeta {
   display: flex;

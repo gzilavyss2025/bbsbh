@@ -260,7 +260,7 @@ const Plate = memo(function Plate({ game, shown, fieldRef }) {
       className={`wr-plate${b ? '' : ' is-waiting'}`}
       aria-hidden={!b}
       // A club may colour a card that identifies the club (ADR-0030's addendum): the batting side's.
-      style={{ '--side-club': teamPrimaryColor(team) || 'var(--surface-stamped-ink)' }}
+      style={{ '--side-club': teamPrimaryColor(team) || 'var(--surface-band-deep)' }}
     >
       <TeamLogo teamId={team} size={120} variant="mono" className="wr-plate-mark" />
       {b ? (

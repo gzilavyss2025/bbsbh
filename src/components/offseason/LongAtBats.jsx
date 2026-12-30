@@ -255,7 +255,7 @@ export function LongAtBats({ season }) {
                   key={role}
                   className="seasonnote__side"
                   // A club may colour a card that identifies the club (ADR-0030's addendum).
-                  style={{ '--side-club': teamPrimaryColor(p.teamId) || 'var(--surface-stamped-ink)' }}
+                  style={{ '--side-club': teamPrimaryColor(p.teamId) || 'var(--surface-band-deep)' }}
                 >
                   <TeamLogo teamId={p.teamId} size={120} variant="mono" className="seasonnote__sidemark" />
                   <div className="seasonnote__who">

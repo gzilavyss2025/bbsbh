@@ -193,7 +193,7 @@
   border: var(--bw-heavy) solid color-mix(in srgb, var(--marker) 70%, var(--text-heading));
   border-radius: var(--radius-xs);
   background: var(--marker);
-  color: var(--text-heading);
+  color: var(--text-on-bright);
   font-size: var(--fs-label);
 }
 
