@@ -5,9 +5,9 @@ import { broadcastLogoFor } from '../src/lib/broadcastLogos.js'
 
 const NETWORKS = ['FOX', 'Peacock', 'TBS', 'NBC', 'Apple TV', 'MLB Net', 'ABC', 'FS1', 'Prime Video', 'ESPN', 'Netflix']
 
-test('a wordmark with black lettering has a night version; the others do not change', () => {
+test('a wordmark with black lettering or a black plate has a night version; the others do not change', () => {
   const swapped = NETWORKS.filter((n) => broadcastLogoFor(n, { dark: true }) !== broadcastLogoFor(n))
-  assert.deepEqual(swapped, ['FOX', 'Peacock', 'NBC', 'Apple TV'])
+  assert.deepEqual(swapped, ['FOX', 'Peacock', 'TBS', 'NBC', 'Apple TV', 'ABC'])
   assert.equal(broadcastLogoFor('Peacock', { dark: true }), '/broadcast-logos/peacock-night.png')
 })
 

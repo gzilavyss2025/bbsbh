@@ -33,10 +33,10 @@ const NETWORK_LOGOS = {
   netflix: '/broadcast-logos/netflix.png',
 }
 
-// Wordmarks with black lettering, which vanishes on a dark card (ADR-0130). Each has a
-// `-night.png` beside it with the lettering in white and the brand colours unchanged. The
-// others hold up on black as they are: a colour of their own, or white letters on a plate.
-const NIGHT_WORDMARKS = new Set(['fox', 'peacock', 'nbc', 'apple tv'])
+// Wordmarks that lose something on a dark card (ADR-0130). Each has a `-night.png` beside it:
+// black lettering turns white, and a black plate (ABC, TBS) gets a grey outline. The brand
+// colours do not change. The others hold up on black as they are.
+const NIGHT_WORDMARKS = new Set(['fox', 'peacock', 'nbc', 'apple tv', 'abc', 'tbs'])
 
 export function broadcastLogoFor(network, { dark = false } = {}) {
   if (!network) return null
