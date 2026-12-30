@@ -133,7 +133,7 @@ test('menu state CSS: cards share the row from a 150px basis; the pick is mint w
   assert.equal(decl(card, 'border-radius'), '0')
   const pick = ruleBody(c, ".menurail__card.btn[aria-pressed='true']")
   assert.equal(decl(pick, 'background'), 'var(--accent-tint)')
-  assert.equal(decl(pick, 'box-shadow'), 'var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped)')
+  assert.equal(decl(pick, 'box-shadow'), 'var(--bw-heavy) var(--bw-heavy) 0 var(--shadow-stamped-ink)')
   assert.equal(decl(ruleBody(c, ".menurail__card.btn[aria-pressed='true']::before"), 'content'), 'none')
   assert.equal(decl(ruleBody(c, '.menurail__fold'), 'grid-template-rows'), '1fr')
   const figs = ruleBody(c, '.menurail__figs')

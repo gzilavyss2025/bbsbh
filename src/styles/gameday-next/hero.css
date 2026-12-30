@@ -80,7 +80,7 @@
 .gdhero__out { position: absolute; z-index: 2; right: calc(-0.5 * var(--bw-hair)); bottom: 0; height: 30%; aspect-ratio: 1; transform: translateX(50%);
   border-radius: 50%; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--graphite) 14%, var(--surface-inset));
   box-sizing: border-box; font: var(--w-bold) var(--fs-title-sm) / 1 var(--font-display); color: var(--text-heading); }
-.gdhero__out.is-out { border: var(--bw-heavy) solid var(--border-stamped); } /* an out: the scorer rings the number */
+.gdhero__out.is-out { border: var(--bw-heavy) solid var(--mark-stamped); } /* an out: the scorer rings the number */
 
 .gdhero__who { font: var(--w-bold) var(--fs-title-sm) / var(--lh-tight) var(--font-display); letter-spacing: var(--ls-title); color: var(--text-heading); }
 .gdhero__who small { display: block; margin-top: var(--space-1); font: var(--w-medium) var(--fs-cell) / 1.2 var(--font-body); letter-spacing: var(--ls-none); color: var(--text-caption); }

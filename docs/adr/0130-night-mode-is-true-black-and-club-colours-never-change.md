@@ -125,3 +125,13 @@ with exact values, and the build only follows this record.
   (item 5). `TeamLogo`'s `onInk` draws the white knockout on an ink fill by day and the full-colour art at night.
 - Three club-coloured tiles (the offseason matchup tile and result bar, the Wild Rides swing plate) join the
   light block's selector list, as the five bands do.
+
+## Amendment, 2026-12-30 (frames recede, marks stay bright)
+
+- By day a stamped card's edge, its hard shadow and a data line are one ink. Inverted, every card became a
+  white cage that was louder than its numbers. At night they part: `--border-stamped` is `#6B6B6B`,
+  `--shadow-stamped-ink` is `#2E2E2E`, and `--mark-stamped` stays `--ink-0`.
+- **A frame is only a frame; a mark carries meaning.** A strike zone, a zero line, and the ring on a selected row
+  read `--mark-stamped`. A card, a button, and a rule between sections read `--border-stamped`.
+- The edge holds 3:1 on the page and on its own card, because buttons and segmented controls use it too.
+- Light mode does not change: all three names are the same ink there.

@@ -69,7 +69,7 @@
 /* The in-play dot takes the tap: BallFlight's button lies over it. */
 .gdzonemap__pitch.has-flight { pointer-events: auto; z-index: 2; }
 /* A pitch outside the stage: a small square box at the edge, its arrow then its number. */
-.gdzonemap__pitch.is-off { width: auto; height: auto; padding: 1px var(--space-1); border-radius: 0; gap: 2px; border: var(--bw-rule) solid var(--border-stamped); }
+.gdzonemap__pitch.is-off { width: auto; height: auto; padding: 1px var(--space-1); border-radius: 0; gap: 2px; border: var(--bw-rule) solid var(--mark-stamped); }
 .gdzonemap__offarrow { font-size: var(--fs-cell); line-height: var(--lh-solid); }
 /* The uniform figure keeps its own tall canvas, unclipped, at the sprite's height. */
 .gdzonemap__batter.is-uniform { aspect-ratio: 496 / 1050; clip-path: none; }

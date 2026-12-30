@@ -352,14 +352,14 @@
 
 /* A game that reliever started: his count in an outlined cell, not the ink fill. */
 .ww-bulltable__start {
-  box-shadow: inset 0 0 0 var(--bw-heavy) var(--border-stamped);
+  box-shadow: inset 0 0 0 var(--bw-heavy) var(--mark-stamped);
   color: var(--text-heading);
 }
 .ww-bulltable__startswatch {
   display: inline-block;
   width: var(--space-3);
   height: var(--space-3);
-  border: var(--bw-heavy) solid var(--border-stamped);
+  border: var(--bw-heavy) solid var(--mark-stamped);
 }
 
 .ww-hr__rows {

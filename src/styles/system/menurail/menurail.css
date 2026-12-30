@@ -68,9 +68,9 @@
 }
 .menurail__card.btn[aria-pressed='true'] {
   background: var(--accent-tint);
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   color: var(--text-heading);
-  box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped);
+  box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--shadow-stamped-ink);
 }
 /* The pick is the mint and the shadow. No tick. */
 .menurail__card.btn[aria-pressed='true']::before {

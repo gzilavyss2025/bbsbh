@@ -211,7 +211,7 @@
    open button, so a tap on the box-score row below does not press the card. */
 .gamecard:has(.gamecard__open:active) {
   transform: translate(var(--bw-heavy), var(--bw-heavy));
-  box-shadow: calc(var(--stamped-offset) - var(--bw-heavy)) calc(var(--stamped-offset) - var(--bw-heavy)) 0 var(--border-stamped);
+  box-shadow: calc(var(--stamped-offset) - var(--bw-heavy)) calc(var(--stamped-offset) - var(--bw-heavy)) 0 var(--shadow-stamped-ink);
 }
 
 /* A back-to-back twin bill before first pitch: one card standing for two

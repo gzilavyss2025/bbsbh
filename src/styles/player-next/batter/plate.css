@@ -60,7 +60,7 @@
   font-size: 0.6em;
 }
 .fplate__cell[aria-pressed='true'] {
-  border: var(--bw-heavy) solid var(--border-stamped);
+  border: var(--bw-heavy) solid var(--mark-stamped);
 }
 .fplate__cell:focus-visible {
   outline: 3px solid var(--focus-ring);
@@ -72,7 +72,7 @@
   left: 20%;
   width: 60%;
   height: 60%;
-  border: 3px solid var(--border-stamped);
+  border: 3px solid var(--mark-stamped);
   pointer-events: none;
 }
 

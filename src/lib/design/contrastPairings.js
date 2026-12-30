@@ -300,7 +300,9 @@ export const PAIRINGS = [
   { fg: 'text-heading', bg: 'surface-card', min: TEXT, note: 'plain stat tile label and number' },
   { fg: 'text-caption', bg: 'surface-card', min: TEXT, note: 'plain stat tile caption' },
   { fg: 'text-heading', bg: 'bg-canvas', min: TEXT, note: 'stamped card count tag' },
-  { fg: 'border-stamped', bg: 'bg-canvas', min: UI, note: 'stamped edge and shadow on the page' },
+  { fg: 'border-stamped', bg: 'bg-canvas', min: UI, note: 'stamped edge on the page' },
+  { fg: 'border-stamped', bg: 'surface-card', min: UI, note: 'stamped edge on its own card (a button, a segmented control)' },
+  { fg: 'mark-stamped', bg: 'surface-card', min: UI, note: 'a zone frame, a zero line, the ring on the selected row' },
   { fg: 'border-stamped-soft', bg: 'bg-canvas', min: UI, note: 'soft stamped shadow under the ink tile' },
   // THE NOTIFICATION CARD (ADR-0113): one yellow ground for every card. 14.2:1,
   // 11.6:1, 7.2:1 and 4.58:1 as measured; the name tab is the cream-on-ink pair above.

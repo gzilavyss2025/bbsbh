@@ -277,7 +277,7 @@
 @media (hover: hover) and (pointer: fine) {
   .gdnext__bar :is(.gdnext__menu, .gdnext__defbtn, .gdnext__sheetbtn, .gdnext__switch .btn, .gdnext__advance):where(:not([aria-disabled='true'])):hover {
     transform: translate(calc(-1 * var(--bw-heavy)), calc(-1 * var(--bw-heavy)));
-    box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--text-heading);
+    box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--shadow-stamped-ink);
   }
 }
 .gdnext__bar :is(.gdnext__menu, .gdnext__defbtn, .gdnext__sheetbtn, .gdnext__switch .btn, .gdnext__advance):where(:not([aria-disabled='true'])):active {

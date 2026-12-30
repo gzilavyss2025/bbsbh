@@ -31,8 +31,8 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--bw-heavy);
-  background: var(--text-heading);
-  border: var(--bw-heavy) solid var(--text-heading);
+  background: var(--border-stamped);
+  border: var(--bw-heavy) solid var(--border-stamped);
 }
 @container (min-width: 520px) {
   .pnext-adv__grid {

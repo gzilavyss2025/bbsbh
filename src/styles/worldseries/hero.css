@@ -322,7 +322,7 @@
   display: inline-block;
   width: var(--space-3);
   height: var(--space-3);
-  border: var(--bw-hair) dashed var(--border-stamped);
+  border: var(--bw-hair) dashed var(--mark-stamped);
 }
 
 /* layout-exempt: five chronological day cells per row on a phone, all days wide */
@@ -451,7 +451,7 @@
   .ww-hero__cut { transition: scale var(--dur-med) var(--ease-stamp); }
   .ww-hero__wash { transition: opacity var(--dur-arrive-texture) var(--ease-out); }
   .door.ww-hero__next { transition: translate var(--dur-fast) var(--ease-stamp), box-shadow var(--dur-fast) var(--ease-stamp); }
-  .door.ww-hero__next:active { translate: var(--bw-heavy) var(--bw-heavy); box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped); }
+  .door.ww-hero__next:active { translate: var(--bw-heavy) var(--bw-heavy); box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--shadow-stamped-ink); }
 }
 
 /* Existing one-session arrival, re-timed to land on the next game in ~1 s. */

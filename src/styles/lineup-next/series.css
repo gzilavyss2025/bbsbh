@@ -91,7 +91,7 @@
   background: var(--clay-soft);
 }
 .lss__cell.is-post {
-  box-shadow: inset 0 3px 0 var(--border-stamped);
+  box-shadow: inset 0 3px 0 var(--mark-stamped);
 }
 .lss__cell.is-current {
   background: var(--text-heading);

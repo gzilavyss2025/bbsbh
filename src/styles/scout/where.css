@@ -27,7 +27,7 @@
 .scout__mappanel {
   margin-inline: calc(-1 * var(--app-gutter));
   padding: var(--space-3) var(--space-2);
-  border-block: var(--bw-heavy) solid var(--text-heading);
+  border-block: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-card);
 }
 .scout__mappanel .scout__figcap {
@@ -56,7 +56,7 @@
   .scout__mappanel {
     margin-inline: 0;
     padding: var(--space-3) var(--space-4);
-    border: var(--bw-heavy) solid var(--text-heading);
+    border: var(--bw-heavy) solid var(--border-stamped);
     box-shadow: var(--shadow-stamped);
   }
   .scout__mappanel .scout__map,
@@ -157,7 +157,7 @@
   flex-direction: column;
   min-width: 0;
   padding: var(--space-3);
-  border: var(--bw-heavy) solid var(--text-heading);
+  border: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-card);
 }
 .scout__spottitle {

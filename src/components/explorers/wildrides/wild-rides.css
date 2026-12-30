@@ -5,7 +5,7 @@
 .wr-eyebrow { font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: var(--ls-label); color: var(--text-caption); }
 .wr-card {
   display: grid; gap: var(--space-3); padding: var(--space-3);
-  background: var(--surface-card); border: var(--bw-heavy) solid var(--text-heading); box-shadow: var(--space-1h) var(--space-1h) 0 var(--text-heading);
+  background: var(--surface-card); border: var(--bw-heavy) solid var(--border-stamped); box-shadow: var(--space-1h) var(--space-1h) 0 var(--shadow-stamped-ink);
 }
 .wr svg { display: block; width: 100%; height: auto; overflow: visible; }
 .wr button:focus-visible, .wr-ride:focus-visible { outline: var(--bw-heavy) solid var(--focus-ring); outline-offset: var(--bw-heavy); }
@@ -49,7 +49,7 @@
 
 /* The chart: a tug of war. Each half fills in its club's colour as the line draws; innings
    are faint alternating bands, extras tinted, numbers along the foot. */
-.wr-stage { position: relative; display: grid; border: var(--bw-heavy) solid var(--text-heading); background: var(--surface-card); }
+.wr-stage { position: relative; display: grid; border: var(--bw-heavy) solid var(--border-stamped); background: var(--surface-card); }
 /* layout-exempt: the home label and the controls share the head strip */
 .wr-stagehead { display: flex; align-items: center; justify-content: space-between; height: 28px; padding-left: var(--space-2); border-bottom: var(--bw-hair) solid var(--border-hairline); }
 /* layout-exempt: a club mark beside its label */

@@ -57,7 +57,7 @@
 }
 .strikezone__frame {
   fill: none;
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: 3;
 }
 .strikezone__third {
@@ -92,7 +92,7 @@
    below) rather than shrinking the pitch plot to make room. */
 .strikezone__box {
   fill: none;
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: 2;
 }
 .strikezone__battersil {
@@ -820,4 +820,4 @@
 .szmodal--bare .pitchlist__row--decisive > :is(.pitchlist__type, .pitchlist__meta) { color: var(--text-heading); font-weight: var(--w-bold); }
 /* Every row's speed and call in the pitch names' face, so the list reads as one type. */
 .szmodal--bare .szmodal__body .pitchlist__meta { font-family: var(--font-display); font-size: var(--fs-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
-.szmodal--bare .pitchlist__row--decisive .pitchlist__num { outline-color: var(--border-stamped); }
+.szmodal--bare .pitchlist__row--decisive .pitchlist__num { outline-color: var(--mark-stamped); }

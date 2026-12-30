@@ -148,8 +148,8 @@
   align-items: flex-start;
   padding: var(--space-2) var(--space-3);
   background: var(--surface-card);
-  border: var(--bw-hair) solid var(--text-heading);
-  box-shadow: 3px 3px 0 var(--text-heading);
+  border: var(--bw-hair) solid var(--border-stamped);
+  box-shadow: 3px 3px 0 var(--shadow-stamped-ink);
   pointer-events: none;
   white-space: nowrap;
 }
@@ -222,7 +222,7 @@
   gap: 0;
   min-height: 112px;
   padding: 0 0 0 var(--space-3);
-  border: var(--bw-rule, 2px) solid var(--text-heading);
+  border: var(--bw-rule, 2px) solid var(--border-stamped);
   background: var(--side-club, var(--surface-band-deep));
   color: var(--text-on-band);
 }

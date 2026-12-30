@@ -78,7 +78,7 @@
 }
 .logtable__grid tbody tr[aria-current='true'] {
   background: var(--surface-row-selected);
-  outline: var(--bw-heavy) solid var(--border-stamped);
+  outline: var(--bw-heavy) solid var(--mark-stamped);
   outline-offset: calc(var(--bw-heavy) * -1);
 }
 .logtable__grid tbody tr:has(:focus-visible) {

@@ -95,7 +95,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
-  border: var(--bw-heavy) solid var(--text-heading);
+  border: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-card);
 }
 .scout__mfacts > div {
@@ -215,7 +215,7 @@
    result) and the pitches, the contact line and the play at the right (V05). From 740px the cards
    are narrow, so the cell moves to a row across the card's top. */
 .scout__pa {
-  border: var(--bw-heavy) solid var(--text-heading);
+  border: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-card);
 }
 /* layout-exempt: the scorebook cell beside the pitches */

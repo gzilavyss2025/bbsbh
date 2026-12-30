@@ -28,7 +28,7 @@
   left: calc(100% / var(--stops, 5) / 2);
   width: calc(100% * (var(--farm, 5) - 1) / var(--stops, 5));
   height: var(--bw-heavy);
-  background: var(--border-stamped);
+  background: var(--mark-stamped);
 }
 
 .levelladder__ball {
@@ -56,7 +56,7 @@
 
 .levelladder__hide {
   fill: var(--surface-inset);
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: 2;
 }
 

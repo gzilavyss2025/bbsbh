@@ -61,9 +61,9 @@
   filter: grayscale(1);
 }
 .splitsmod__club[aria-pressed='true'] {
-  border-color: var(--border-stamped);
+  border-color: var(--mark-stamped);
   background: var(--surface-inset);
-  box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped);
+  box-shadow: var(--bw-heavy) var(--bw-heavy) 0 var(--shadow-stamped-ink);
 }
 .splitsmod__club[aria-pressed='true'] img {
   opacity: 1;

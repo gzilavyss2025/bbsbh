@@ -92,7 +92,7 @@ test('the fold chevron turns, and a club press shrinks the club', () => {
 test('the picked club prints with the canvas offset shadow', () => {
   const body = ruleBody(parts, ".splitsmod__club[aria-pressed='true']")
   assert.ok(body)
-  assert.equal(decl(body, 'box-shadow'), 'var(--bw-heavy) var(--bw-heavy) 0 var(--border-stamped)')
+  assert.equal(decl(body, 'box-shadow'), 'var(--bw-heavy) var(--bw-heavy) 0 var(--shadow-stamped-ink)')
   assert.equal(decl(ruleBody(parts, '.splitsmod__club') ?? '', 'box-shadow'), undefined, 'an unpicked club has no shadow')
 })
 

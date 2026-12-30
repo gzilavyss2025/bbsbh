@@ -17,7 +17,7 @@
 /* layout-exempt: "No." over the number inside the round seal */
 .prospectstamp__seal {
   container-type: inline-size;
-  --ink: var(--stamp-ink, var(--border-stamped));
+  --ink: var(--stamp-ink, var(--mark-stamped));
   flex: 0 0 auto;
   display: inline-flex;
   flex-direction: column;

@@ -222,7 +222,7 @@
   margin-top: var(--space-3);
   /* Square, black-ruled, no soft shadow (Gary, 2026-10-30). */
   border-radius: 0;
-  border: var(--bw-rule) solid var(--text-heading);
+  border: var(--bw-rule) solid var(--border-stamped);
   box-shadow: none;
 }
 .fcontact__facts .factgrid__grid {
@@ -264,7 +264,7 @@
   border: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-inset);
   color: var(--text-heading);
-  box-shadow: calc(var(--bw-heavy) * 1.5) calc(var(--bw-heavy) * 1.5) 0 var(--border-stamped);
+  box-shadow: calc(var(--bw-heavy) * 1.5) calc(var(--bw-heavy) * 1.5) 0 var(--shadow-stamped-ink);
   transition: transform var(--dur-fast) var(--ease-stamp), box-shadow var(--dur-fast) var(--ease-stamp);
 }
 .fcontact__ic--play {
@@ -272,7 +272,7 @@
 }
 .fcontact__ic:active {
   transform: translate(var(--bw-heavy), var(--bw-heavy));
-  box-shadow: var(--bw-hair) var(--bw-hair) 0 var(--border-stamped);
+  box-shadow: var(--bw-hair) var(--bw-hair) 0 var(--shadow-stamped-ink);
 }
 .fcontact__ic:disabled {
   opacity: 0.4;
@@ -298,7 +298,7 @@
   position: absolute;
   inset: 50% 0 auto;
   height: var(--bw-heavy);
-  background: var(--border-stamped);
+  background: var(--mark-stamped);
 }
 .fcontact__tl-fill {
   position: absolute;

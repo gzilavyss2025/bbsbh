@@ -43,7 +43,7 @@
 }
 .leaderrow--mine {
   background: var(--surface-mine);
-  box-shadow: inset var(--space-1) 0 0 var(--border-stamped);
+  box-shadow: inset var(--space-1) 0 0 var(--mark-stamped);
 }
 
 .leaderrow__mark {

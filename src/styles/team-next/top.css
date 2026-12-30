@@ -162,7 +162,7 @@
 .tnext__cell--me {
   position: relative;
   z-index: 1;
-  outline: var(--bw-heavy) solid var(--border-stamped);
+  outline: var(--bw-heavy) solid var(--mark-stamped);
   background: var(--surface-stamped-ink);
   color: var(--text-on-ink-cream);
   animation: card-stamp-in var(--dur-stamp-in) var(--ease-stamp) calc(var(--stagger-step) * 20) backwards;
@@ -569,10 +569,10 @@
   box-shadow: var(--shadow-stamped-soft);
 }
 .tnext__top .tnext__spot[aria-expanded='true'] {
-  box-shadow: inset var(--space-1) 0 0 var(--border-stamped);
+  box-shadow: inset var(--space-1) 0 0 var(--mark-stamped);
 }
 .tnext__top .tnext__tile[aria-expanded='true'] {
-  box-shadow: inset var(--space-1) 0 0 var(--border-stamped), var(--shadow-stamped);
+  box-shadow: inset var(--space-1) 0 0 var(--mark-stamped), var(--shadow-stamped);
 }
 .tnext__ends {
   background: var(--surface-inset);

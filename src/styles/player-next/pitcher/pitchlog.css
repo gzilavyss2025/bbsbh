@@ -123,7 +123,7 @@
   stroke-linejoin: round;
 }
 .pitchlog__mark path:not([stroke]) {
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
 }
 
 /* ---- The game detail view (StartDetail.jsx): a native modal <dialog> that IS the scrim, with

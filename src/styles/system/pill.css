@@ -202,7 +202,7 @@
    rule edge, one step heavier than a tag's hairline, so a small box still reads. */
 .pill--marker {
   --pill-fill: var(--marker);
-  --pill-edge: var(--border-stamped);
+  --pill-edge: var(--mark-stamped);
   --pill-text: var(--text-on-bright);
 }
 

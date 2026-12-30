@@ -93,7 +93,7 @@
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  border: var(--bw-heavy) solid var(--text-heading);
+  border: var(--bw-heavy) solid var(--border-stamped);
   background: var(--surface-card);
 }
 /* layout-exempt: a column of lines */

@@ -213,7 +213,7 @@
   height: var(--space-3h);
   margin-left: calc(var(--space-3h) / -2);
   background: var(--cbk-club);
-  box-shadow: 0 0 0 var(--bw-heavy) var(--border-stamped);
+  box-shadow: 0 0 0 var(--bw-heavy) var(--mark-stamped);
   z-index: 1;
 }
 .cbk__rate--over {

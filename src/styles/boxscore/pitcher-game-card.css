@@ -263,7 +263,7 @@
 }
 .pgc__zone {
   fill: none;
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: 1.4;
 }
 .pgc__dot {
@@ -280,7 +280,7 @@
 }
 .pgc__ball {
   fill: none;
-  stroke: var(--border-stamped);
+  stroke: var(--mark-stamped);
   stroke-width: 4;
 }
 .pgc__ball--hit {

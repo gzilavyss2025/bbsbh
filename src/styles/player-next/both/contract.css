@@ -70,7 +70,7 @@
 .cnext__fill {
   height: 100%;
   background: var(--field-infield);
-  border-right: var(--space-1) solid var(--border-stamped);
+  border-right: var(--space-1) solid var(--mark-stamped);
 }
 .cnext__ends {
   display: flex;
@@ -169,7 +169,7 @@
 }
 .cnext__st--fa {
   background: var(--surface-inset);
-  border-left: var(--bw-heavy) dashed var(--border-stamped);
+  border-left: var(--bw-heavy) dashed var(--mark-stamped);
 }
 .cnext__st--other {
   background: var(--surface-card);
