@@ -40,6 +40,18 @@ export async function fetchTeam(teamId) {
   }
 }
 
+// The level (sportId) each club played at in one season, as [teamId, sportId] pairs. The static
+// snapshot knows only today's levels. Degrades to [], and the caller falls back to the snapshot.
+export async function fetchTeamLevels(teamIds, season) {
+  if (!teamIds?.length) return []
+  try {
+    const data = await getJson(`/api/v1/teams?teamId=${teamIds.join(',')}&season=${season}&fields=teams,id,sport`)
+    return (data.teams ?? []).map((t) => [t.id, t.sport?.id ?? null])
+  } catch {
+    return []
+  }
+}
+
 // The park a club used in one season, as the API names it for that year (`teams/{id}?season=`:
 // 158 is "Miller Park" in 2018, "Sick's Stadium" in 1969). Any level. Null with no id or season, no
 // park on the team, or a failed read: the caller then never falls back to today's park.

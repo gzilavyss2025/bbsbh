@@ -13,7 +13,8 @@ import {
   MILESTONE_EVENTS,
 } from '../person-fetch.js'
 import { resolveCareerOrgs } from '../careerTimeline.js'
-import { fetchTeam } from '../team/fetch.js'
+import { moveDate } from '../rehab/policy.js'
+import { fetchTeam, fetchTeamLevels } from '../team/fetch.js'
 import {
   awardsView,
   fieldingView,
@@ -25,6 +26,7 @@ import {
   tradeKey,
   transactionTimelineView,
 } from '../person.js'
+import { isoToday } from '../../lib/dates.js'
 import { teamFullName } from '../../lib/teams.js'
 import { boxscoreLinks, playerContext } from './context.js'
 
@@ -89,6 +91,14 @@ export async function transactionRowsFor(bio, txns, rookieInfo, endDate) {
   // players in each trade (named only as free text on the player's own row), and
   // his draft record.
   const asgTeamIds = new Set()
+  // season -> the clubs he moved between that year. Today's snapshot has the current season.
+  const pastSeasons = new Map()
+  const thisYear = isoToday().slice(0, 4)
+  const addClub = (t, club) => {
+    asgTeamIds.add(club.id)
+    const year = moveDate(t).slice(0, 4)
+    if (year && year !== thisYear) pastSeasons.set(year, (pastSeasons.get(year) ?? new Set()).add(club.id))
+  }
   const trades = []
   for (const t of txns) {
     // Every ASG row's clubs go in, rehab included — the "real affiliate move"
@@ -96,19 +106,21 @@ export async function transactionRowsFor(bio, txns, rookieInfo, endDate) {
     // transactionTimelineView's own labeling (which re-checks the rehab regex
     // itself), not to gathering the ids a level lookup needs.
     if (t.typeCode === 'ASG' && t.fromTeam?.id && t.toTeam?.id) {
-      asgTeamIds.add(t.fromTeam.id)
-      asgTeamIds.add(t.toTeam.id)
+      addClub(t, t.fromTeam)
+      addClub(t, t.toTeam)
     }
     // A one-sided ASG/SC row (invite, All-Star, national team) needs its club's level too.
     if ((t.typeCode === 'ASG' || t.typeCode === 'SC') && !t.fromTeam?.id && t.toTeam?.id && !/All-Stars?\b/i.test(t.description || '')) {
-      asgTeamIds.add(t.toTeam.id)
+      addClub(t, t.toTeam)
     }
     if (t.typeCode === 'TR' && t.fromTeam?.id && t.toTeam?.id) trades.push(t)
   }
-  const [levelPairs, cohorts] = await Promise.all([
+  const [levelPairs, seasonLevels, cohorts] = await Promise.all([
     // Level per affiliate id, from the static team snapshot (reliable at the
     // standard levels, unlike the live teams endpoint's default-season sportId).
     Promise.all([...asgTeamIds].map(async (tid) => [tid, (await fetchTeam(tid))?.sport?.id ?? null])),
+    // His clubs' levels in each past season: one call per season.
+    Promise.all([...pastSeasons].map(async ([year, ids]) => (await fetchTeamLevels([...ids], year)).map(([tid, sid]) => [`${year}:${tid}`, sid]))),
     // One team+date lookup per trade returns every player in that swap.
     Promise.all(
       trades.map(async (t) => {
@@ -119,11 +131,11 @@ export async function transactionRowsFor(bio, txns, rookieInfo, endDate) {
           .filter((r) => r.typeCode === 'TR' && pair.has(r.fromTeam?.id) && pair.has(r.toTeam?.id))
           .map((r) => r.person)
           .filter((p) => p?.id && p.id !== bio.id)
-        return [tradeKey(t.effectiveDate || t.date, t.fromTeam.id, t.toTeam.id), others]
+        return [tradeKey(moveDate(t), t.fromTeam.id, t.toTeam.id), others]
       }),
     ),
   ])
-  const levelByTeamId = new Map(levelPairs.filter(([, sid]) => sid != null))
+  const levelByTeamId = new Map([...levelPairs, ...seasonLevels.flat()].filter(([, sid]) => sid != null))
   const tradeOthers = new Map()
   for (const [key, others] of cohorts) {
     const list = tradeOthers.get(key) ?? []

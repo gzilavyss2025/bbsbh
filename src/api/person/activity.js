@@ -6,7 +6,7 @@
 import { SPORT_LABEL } from '../../lib/teams.js'
 import {
   meetsStintCap,
-  txnDate,
+  moveDate,
   isRehabTxn,
   openRehabStint,
   mentionsInjuredList,
@@ -19,6 +19,7 @@ import { aggregateSplits, milbCareerStat, hitterTiles, pitcherTiles, splitsView 
 import { gameLogLimit, gameLogView } from './gameLog.js'
 import { milestoneWatchView, mlbCareerThroughCutoff } from './milestones.js'
 import { arsenalView } from './advanced.js'
+import { levelInSeason } from './shared.js'
 import { careerRegisterView, levelSeasonStat, LEVEL_ORDER_DESC } from './careerRegister.js'
 
 // ---------------------------------------------------------------------------
@@ -105,12 +106,12 @@ function isIlEndingTxn(t) {
 // caller capped the feed with) is treated as cleared even if no explicit
 // closing transaction was recorded.
 export function detectInjuredList(transactions, asOf) {
-  const placements = (transactions ?? []).filter((t) => isIlPlacementOrTransferTxn(t) && txnDate(t))
+  const placements = (transactions ?? []).filter((t) => isIlPlacementOrTransferTxn(t) && moveDate(t))
   if (!placements.length) return null
-  const latest = placements.reduce((a, b) => (txnDate(a) >= txnDate(b) ? a : b))
-  const start = txnDate(latest)
+  const latest = placements.reduce((a, b) => (moveDate(a) >= moveDate(b) ? a : b))
+  const start = moveDate(latest)
   if (asOf && start.slice(0, 4) < asOf.slice(0, 4)) return null
-  const ends = (transactions ?? []).some((t) => txnDate(t) > start && isIlEndingTxn(t))
+  const ends = (transactions ?? []).some((t) => moveDate(t) > start && (isIlEndingTxn(t) || isOwnClubActivation(t, latest.toTeam)))
   if (ends) return null
   const days = transferDestinationDays(latest)
   return {
@@ -174,26 +175,40 @@ function daysBetween(from, to) {
   return Number.isFinite(ms) ? Math.round(ms / 86400000) : null
 }
 
+// "San Francisco Giants activated LHP Jake McGee.": no list is named, but the club that
+// placed him did it. The club test keeps out an All-Star or national team's activation.
+function isOwnClubActivation(t, club) {
+  return t.typeCode === 'SC' && /activated/i.test(t.description || '') && Boolean(club) && t.toTeam?.id === club.id
+}
+
 export function injuredListStints(transactions) {
-  const rows = (transactions ?? []).filter((t) => txnDate(t)).slice()
+  const rows = (transactions ?? []).filter((t) => moveDate(t)).slice()
   // Stable sort by date — same-day rows keep feed order, which puts a placement
   // ahead of the activation that can share its date on a one-day stint.
-  rows.sort((a, b) => (txnDate(a) < txnDate(b) ? -1 : txnDate(a) > txnDate(b) ? 1 : 0))
+  rows.sort((a, b) => (moveDate(a) < moveDate(b) ? -1 : moveDate(a) > moveDate(b) ? 1 : 0))
+
+  // A club recalls or selects an injured minor leaguer to put him on its own list that day.
+  const listDays = new Set(rows.filter(isIlPlacementOrTransferTxn).map(moveDate))
+  const calledUpHurt = (t) => (t.typeCode === 'CU' || t.typeCode === 'SE') && listDays.has(moveDate(t))
 
   const stints = []
   let open = null
-  const close = (end) => {
+  const close = (end, code = null) => {
     if (!open) return
     open.end = end
-    open.days = end ? daysBetween(open.start, end) : null
+    open.endCode = code
+    // A stint known only from its transfer has no first day on file, so no span.
+    open.days = end && !isIlTransferTxn(open.placement) ? daysBetween(open.start, end) : null
     stints.push(open)
     open = null
   }
 
   for (const t of rows) {
-    const date = txnDate(t)
-    if (isIlTransferTxn(t)) {
-      if (open) open.days60 = transferDestinationDays(t) ?? open.days60
+    const date = moveDate(t)
+    // A stint never crosses a season, so a later season's move did not end it.
+    if (open && open.start.slice(0, 4) !== date.slice(0, 4)) close(null)
+    if (open && isIlTransferTxn(t)) {
+      open.days60 = transferDestinationDays(t) ?? open.days60
       continue
     }
     if (isIlPlacementOrTransferTxn(t)) {
@@ -203,19 +218,16 @@ export function injuredListStints(transactions) {
       // the 10-day → 60-day move as a fresh "placed … on the 60-day injured
       // list" as often as it writes a "transferred" row (Judge's 2026 rib
       // fracture is the placed form), and splitting on it produced two rows for
-      // one absence, the first of them showing no return at all. Guarded by
-      // season so a genuinely missed closer can't fuse two years into one stint
-      // — the same season-boundary reasoning detectInjuredList uses.
-      if (open && open.start.slice(0, 4) === date.slice(0, 4)) {
+      // one absence, the first of them showing no return at all.
+      if (open) {
         open.days60 = injuredListDays(t) ?? open.days60
         continue
       }
-      if (open) close(null) // a missed closer across a season — never span it
       open = {
         start: date,
         end: null,
         days: null,
-        days60: injuredListDays(t),
+        days60: transferDestinationDays(t),
         placement: t,
         club: t.toTeam?.id ? { id: t.toTeam.id, name: t.toTeam.name || '' } : null,
         rehabClubs: [],
@@ -233,7 +245,7 @@ export function injuredListStints(transactions) {
       }
       continue
     }
-    if (date > open.start && isIlEndingTxn(t)) close(date)
+    if (date > open.start && !calledUpHurt(t) && (isIlEndingTxn(t) || isOwnClubActivation(t, open.club))) close(date, t.typeCode)
   }
   if (open) close(null)
 
@@ -283,7 +295,7 @@ function tidyFeedProse(text) {
 // the regex hasn't seen should degrade to the old wording, not vanish.
 function ilPlacementProse(t) {
   const full = tidyFeedProse(t.description)
-  const stripped = full.match(/\bon the ((?:\d+[- ]day )?(?:injured|disabled) list\b.*)$/is)?.[1] ?? full
+  const stripped = full.match(/\b(?:on|to) the ((?:\d+[- ]day )?(?:injured|disabled) list\b.*)$/is)?.[1] ?? full
   const m = stripped.match(/^((?:\d+[- ]day )?(?:injured|disabled) list)(\s+retroactive to [^.]+)?\.\s*(.*)$/is)
   if (!m) return stripped
   const [, listPhrase, retro = '', injury = ''] = m
@@ -308,10 +320,10 @@ function humanJoin(items) {
 // failed) is dropped rather than guessed. Deduped to unique LEVELS, in visit
 // order — a five-affiliate tour still tops out around AAA/AA/A+/A/ROK, so
 // unlike the old per-club list this never needs a "+N more" overflow.
-function rehabLevels(clubs, levelByTeamId) {
+function rehabLevels(clubs, levelByTeamId, year) {
   const levels = []
   for (const c of clubs) {
-    const label = SPORT_LABEL[levelByTeamId.get(c.id)]
+    const label = SPORT_LABEL[levelInSeason(levelByTeamId, c.id, year)]
     if (label && !levels.includes(label)) levels.push(label)
   }
   return levels
@@ -325,22 +337,30 @@ function rehabLevels(clubs, levelByTeamId) {
 // computed span → no "after N days" (see injuredListStints on why a missed
 // closer's days stays null rather than invented). A rehab with no recorded
 // activation yet reads as its own present-tense clause instead of vanishing.
-function ilArcClause(s, levelByTeamId) {
-  const levels = rehabLevels(s.rehabClubs, levelByTeamId)
+// A stint that ends because he left the club says so, and gives no span: nothing says that he
+// was on the list to that day.
+const DEPARTURES = { REL: 'Released', RET: 'Retired', DFA: 'Elected free agency', DES: 'Designated for assignment' }
+
+function ilArcClause(s, levelByTeamId, asOfYear) {
+  const year = s.start.slice(0, 4)
+  const levels = rehabLevels(s.rehabClubs, levelByTeamId, year)
   const rehab = levels.length ? `${humanJoin(levels)} team${levels.length === 1 ? '' : 's'}` : ''
-  if (!s.end) return rehab ? `Rehabbing with ${rehab}.` : ''
+  // Signed by another club: he had already left, on a day the feed does not give.
+  if (!s.end || s.endCode === 'SFA') return rehab ? `${s.end || (asOfYear && asOfYear > year) ? 'Rehabbed' : 'Rehabbing'} with ${rehab}.` : ''
+  const left = DEPARTURES[s.endCode]
+  if (left) return `${rehab ? `Rehabbed with ${rehab}. ` : ''}${left} ${monthDayName(s.end)}.`
   const span = s.days != null ? ` after ${s.days} ${s.days === 1 ? 'day' : 'days'}` : ''
   return rehab
     ? `Rehabbed with ${rehab}, then activated ${monthDayName(s.end)}${span}.`
     : `Activated ${monthDayName(s.end)}${span}.`
 }
 
-export function ilStintRow(s, levelByTeamId) {
+export function ilStintRow(s, levelByTeamId, asOfYear) {
   const parts = [ilPlacementProse(s.placement)]
-  if (s.days60 && s.days60 !== injuredListDays(s.placement)) {
+  if (s.days60 && s.days60 !== transferDestinationDays(s.placement)) {
     parts.push(`Later transferred to the ${s.days60}-day list.`)
   }
-  const arc = ilArcClause(s, levelByTeamId)
+  const arc = ilArcClause(s, levelByTeamId, asOfYear)
   if (arc) parts.push(arc)
   return {
     sig: `IL|${s.start}`,

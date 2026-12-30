@@ -310,3 +310,19 @@ test('a 15-day to 60-day transfer reads as the 60-day list', () => {
     { days: '60', label: '60-Day', team: BREWERS },
   )
 })
+
+// --- His own club activates him, with no list named --------------------------
+//
+// Kershaw 2022, pulled live on 2026-12-30. The ledger ended this stint and the banner did not.
+test('an own-club activation that names no list clears the banner', () => {
+  const kershaw = [
+    {
+      typeCode: 'SC', date: '2022-05-13', effectiveDate: '2022-05-09', toTeam: DODGERS,
+      description: 'Los Angeles Dodgers placed LHP Clayton Kershaw on the 15-day injured list retroactive to May 9, 2022. Right SI joint inflammation.',
+    },
+    { typeCode: 'SC', date: '2022-06-11', effectiveDate: '2022-06-11', toTeam: DODGERS, description: 'Los Angeles Dodgers activated LHP Clayton Kershaw.' },
+  ]
+  assert.equal(detectInjuredList(kershaw, '2022-08-01'), null)
+  const allStar = { ...kershaw[1], toTeam: NL_ALL_STARS, description: 'National League All-Stars activated LHP Clayton Kershaw.' }
+  assert.equal(detectInjuredList([kershaw[0], allStar], '2022-08-01')?.days, '15')
+})

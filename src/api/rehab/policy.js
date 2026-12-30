@@ -90,6 +90,23 @@ export function txnDate(t) {
   return t.effectiveDate || t.date || ''
 }
 
+// The day a move happened, for a CAREER ledger. `effectiveDate` cannot be trusted there:
+// on a recall or selection before 2021 it is often the day of the player's NEXT move (Taylor
+// Ward, recalled 2019-09-01, "effective" 2020-08-18). Game logs show him playing from the filed
+// day, and MLB.com and Savant print the filed day. So a later effective date is used only for a
+// move onto the injured list, where the game logs show him playing up to it (Kenley Jansen, filed
+// 2017-01-10, effective 2018-08-10). An earlier one is a real backdate (a retroactive IL
+// placement, a late filing), except that one more than 30 days back is a typo in the year
+// (Springer, 2022, "retroactive to 2020") unless it is an activation. txnDate stays the rule for the league and club windows (ADR-0058).
+const MAX_BACKDATE_DAYS = 30
+export function moveDate(t) {
+  const { date, effectiveDate: effective } = t
+  if (!date || !effective) return date || effective || ''
+  if (effective >= date) return isIlPlacementOrTransferTxn(t) ? effective : date
+  const activation = t.typeCode === 'SC' && /activated/i.test(t.description || '')
+  return activation || isoDaysBetween(effective, date) <= MAX_BACKDATE_DAYS ? effective : date
+}
+
 // Arrival/move rows are the one cross-level clock available to the player
 // career register: Stats API returns MLB and each MiLB level separately, and
 // the stat splits carry no stint date. A signing explicitly identified as a
