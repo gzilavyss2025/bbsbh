@@ -147,12 +147,13 @@ body {
   margin: 0;
   color: var(--text-body);
   overscroll-behavior-y: none;
-  /* Faint 24px scorebook rule + a soft warm highlight up top over manila. */
+  /* Faint 24px scorebook rule + a soft warm highlight up top over manila.
+     The highlight is off at night: on black it is a grey haze (ADR-0130). */
   background-color: var(--bg-canvas);
   background-image:
     radial-gradient(
       120% 60% at 50% -10%,
-      rgba(255, 253, 246, 0.7),
+      var(--page-glow),
       transparent 60%
     ),
     linear-gradient(var(--border-grid) 1px, transparent 1px),
