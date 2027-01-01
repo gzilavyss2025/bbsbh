@@ -4,53 +4,50 @@
 /* Set inline on each mark by its chart: a share or a position. */
 .hl { --w: 0; --x: 0; --y: 0; }
 
-/* ---- the chain of teammates ---- */
-.hl-hero__label { font-family: var(--font-display); font-size: var(--fs-field); letter-spacing: var(--ls-caps); }
-.hl-hero__pick { align-items: flex-end; }
-.hl-hero__field { flex: 0 1 15rem; }
-.hl-chain { display: flex; gap: var(--space-2h); margin: 0; padding: 0; list-style: none; }
-.hl-chain__step { position: relative; flex: 1 1 0; min-width: 0; max-width: 200px; }
-.plink.hl-chain__card {
-  display: block;
+/* ---- the hitters with the game on the line ---- */
+/* layout-exempt: seven across so the 14 stand in two full rows; two across on a phone */
+.hl-clutch { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-2h); margin: 0; padding: 0; list-style: none; }
+.hl-clutch li { display: flex; }
+/* layout-exempt: a button's own parts, stacked; Stack draws no button */
+.hl-clutch__card {
+  display: flex;
+  flex-direction: column;
   width: 100%;
+  padding: 0;
   border: var(--bw-heavy) solid var(--border-stamped);
+  border-radius: 0;
   background: var(--surface-card);
+  color: var(--text-heading);
   text-align: left;
+  cursor: pointer;
 }
-.shot.hl-chain__shot { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: 0; font-size: var(--fs-hero-lg); }
-.shot--fallback.hl-chain__shot { display: flex; align-items: center; justify-content: center; }
-.hl-chain__name {
-  display: block;
-  box-sizing: border-box;
-  min-height: calc(2.1em + 2 * var(--space-2));
+.hl-clutch__card[aria-pressed='true'] { box-shadow: 0 0 0 var(--bw-heavy) var(--border-stamped); }
+.hl-clutch__card:focus-visible { outline: var(--bw-heavy) solid var(--focus-ring); outline-offset: var(--space-1); }
+.shot.hl-clutch__shot { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: 0; font-size: var(--fs-hero-lg); }
+.hl-clutch__name {
+  flex: 1;
   padding: var(--space-2);
   font-family: var(--font-display);
   font-size: var(--fs-title-md);
   line-height: var(--lh-tight);
-  color: var(--text-heading);
 }
-/* Sits under the gap between its two players. */
-.hl-chain__link {
-  position: relative;
-  left: calc(50% + var(--space-1h));
-  display: block;
-  margin-top: var(--space-2h);
-  padding: var(--space-1h) var(--space-1);
-  border: var(--bw-heavy) solid var(--border-stamped);
-  background: var(--marker);
-  color: var(--text-on-bright);
+.hl-clutch__mark {
+  padding: var(--space-1h) var(--space-2);
+  border-top: var(--bw-heavy) solid var(--border-stamped);
   font-family: var(--font-mono);
   font-size: var(--fs-small);
   line-height: var(--lh-snug);
-  text-align: center;
 }
+.is-hit .hl-clutch__mark { background: var(--marker); color: var(--text-on-bright); }
+.hl-clutch__story { padding-left: var(--space-4); border-left: var(--space-1) solid var(--border-stamped); }
+.hl-clutch__date { margin: 0 0 var(--space-1h); font-family: var(--font-display); font-size: var(--fs-title-md); }
 @media (max-width: 899px) {
-  .hl-chain { display: block; }
-  .hl-chain__step { max-width: none; }
-  .plink.hl-chain__card { display: flex; align-items: center; }
-  .shot.hl-chain__shot { flex: none; width: 54px; }
-  .hl-chain__name { min-height: 0; }
-  .hl-chain__link { left: auto; width: max-content; margin: 0 0 0 25px; padding: var(--space-1) var(--space-2h); border-block-width: 0; text-align: left; }
+  .hl-clutch { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  /* layout-exempt: the logo beside a name over its result */
+  .hl-clutch__card { display: grid; grid-template-columns: 54px minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .shot.hl-clutch__shot { grid-row: span 2; width: 54px; height: 100%; aspect-ratio: auto; }
+  .hl-clutch__name { padding-block: var(--space-1h); font-size: var(--fs-title-sm); }
+  .hl-clutch__mark { padding-block: var(--space-1); }
 }
 
 /* ---- the winter strip ---- */

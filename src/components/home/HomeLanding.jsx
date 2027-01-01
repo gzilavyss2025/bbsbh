@@ -4,6 +4,7 @@ import findings from '../../lib/data/home-findings.json'
 import { PAGE_GROUPS } from '../../lib/reportPages.js'
 import { useRouteLink } from '../../lib/nav.js'
 import { slatePath } from '../../lib/route.js'
+import { FEATURED_CHAINS, FEATURED_NAMES, teammatesPath } from '../../lib/teammates/featured.js'
 import { scoutPath } from '../../lib/scout/path.js'
 import { SiteHeader } from '../chrome/SiteHeader.jsx'
 import { SiteFooter } from '../chrome/SiteFooter.jsx'
@@ -11,7 +12,7 @@ import { Door } from '../ui/control/Door.jsx'
 import { Card } from '../ui/frame/Card.jsx'
 import { Grid } from '../ui/layout/Grid.jsx'
 import { Stack } from '../ui/layout/Stack.jsx'
-import { ChainHero } from './ChainHero.jsx'
+import { ClutchHero } from './ClutchHero.jsx'
 import { WinterStrip } from './WinterStrip.jsx'
 import { LostSeptembers } from './LostSeptembers.jsx'
 import { RideChart } from './RideChart.jsx'
@@ -22,6 +23,8 @@ import { Band, Finding } from './Band.jsx'
 import { COPY } from './copy.js'
 
 const GROUPS = PAGE_GROUPS.filter((g) => g.id !== 'yours')
+// Cy Young to Paul Skenes, the pair the words name.
+const MATES = [FEATURED_CHAINS[2][0], FEATURED_CHAINS[2].at(-1)].map((id) => ({ id, name: FEATURED_NAMES[id] }))
 const REPORTS = GROUPS.reduce((n, g) => n + g.pages.length, 0)
 
 // The brand bar, with the page's own links. Reports and Gameday jump down the page and leave the
@@ -56,7 +59,6 @@ export function HomeLanding({ winter, onShowLogos }) {
   const games = slatePath(winter.today)
   const { stretch, rings, longShots, scout } = findings
   const cards = [
-    { ...COPY.cards.longShots, figure: `${longShots.hits} of ${longShots.of}`, path: '/pressure-moments' },
     { ...COPY.cards.stretch, figure: stretch.figure, path: stretch.path },
     { ...COPY.cards.rings, figure: `${rings.rings} of ${rings.of}`, path: '/run-differential' },
   ]
@@ -64,6 +66,7 @@ export function HomeLanding({ winter, onShowLogos }) {
 
   const asks = [
     { ...COPY.ask.scout, path: scoutPair },
+    { ...COPY.ask.mates, path: teammatesPath(...MATES) },
     { ...COPY.ask.streaks, path: '/streaks' },
     { ...COPY.ask.log, path: '/research' },
   ]
@@ -72,7 +75,7 @@ export function HomeLanding({ winter, onShowLogos }) {
     <div className="hl">
       <Bar games={games} />
       <main>
-        <ChainHero />
+        <ClutchHero data={longShots} />
         <WinterStrip winter={winter} games={games} />
         <LostSeptembers data={findings.elimination} />
         <RideChart ride={findings.ride} />

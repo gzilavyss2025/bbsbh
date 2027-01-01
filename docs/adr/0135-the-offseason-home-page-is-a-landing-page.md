@@ -23,7 +23,10 @@ nothing of the 41 standalone reports, which are what a new reader cannot get els
 5. **The words have one file and one voice.** `src/components/home/copy.js`: a 1990s sports desk.
    Names and numbers first, no slogans, no em dashes. `test/home-landing.test.js` holds the numbers in
    the words to the findings.
-6. **No payroll or salary finding** (Gary does not trust that data yet).
+6. **The hero is the 14 hitters who came up with the bases loaded, two outs and the home club down
+   one** in the 9th or later (Gary, 2027-01-01). It replaced a chain of teammates from Ruth to Ohtani,
+   which he did not want as the splash. Each card tells its own at-bat and opens that inning.
+7. **No payroll or salary finding** (Gary does not trust that data yet).
 
 It is an open page (ADR-0034), not one of the four scoring surfaces, so it may print results.
 

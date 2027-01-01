@@ -10,5 +10,7 @@ room. Every other address, today's own dated one included, keeps the slate and i
   `scripts/home/gen-home-findings.mjs`. Never type a number the file holds without the test that
   ties them (`test/home-landing.test.js`).
 - **No payroll or salary claim.**
-- The featured chains are in `src/lib/teammates/featured.js`; `/teammates?a=&an=&b=&bn=` opens a pair.
+- The hero (`ClutchHero.jsx`) is one season's bases-loaded, two-out, down-one at-bats; `turnStory.js`
+  writes each sentence. Not a chain of teammates: Gary took that off the splash.
+- The featured chains (the "Settle an argument" row, `/teammates`) are in `src/lib/teammates/featured.js`; `/teammates?a=&an=&b=&bn=` opens a pair.
 - An open page (ADR-0034): no SealBox. Styles: `src/styles/home/`, imported by `HomeLanding.jsx`.

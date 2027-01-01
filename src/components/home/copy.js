@@ -6,12 +6,12 @@
 // left in the fact. No em dashes, no slogans, no "not X but Y", no rhetorical questions.
 export const COPY = {
   hero: {
-    title: (from, to, n) => `${from} is ${n} teammates from ${to}`,
-    body: 'Every player in the chain shared a club and a season with the next one, and there is no shorter route. You can link any two big leaguers through 2025. Tally is free and made for people who keep score by hand.',
-    link: 'Open this chain',
-    fields: ['From', 'To'],
-    empty: 'Choose a player',
-    button: 'Link them',
+    title: 'Bases loaded, two outs, down one: 3 for 14',
+    body: 'Fourteen home hitters came up that way in the 9th or later in 2026, postseason included. Brandon Lowe, Kyle Tucker and Jackson Chourio singled, and the other 11 made the last out. Pick a name to see how it went. Tally is free and made for people who keep score by hand.',
+    hit: 'Single',
+    out: 'Out',
+    link: 'See the biggest at-bats',
+    game: 'Play this inning in Gameday',
   },
   winter: {
     opener: 'to planned opener',
@@ -49,11 +49,6 @@ export const COPY = {
     bottom: '30th: lowest. One dot per champion.',
   },
   cards: {
-    longShots: {
-      title: 'Hits with the game on the line',
-      body: 'In 2026, postseason included, 14 hitters came up in the bottom of the 9th or later with the bases loaded, two outs and the home club down one. Jackson Chourio got one of the three hits, in October.',
-      link: 'See the biggest at-bats',
-    },
     stretch: {
       title: 'Aaron Judge’s best 162 games',
       body: 'Judge had a 1.277 OPS over that stretch. Among AL and NL hitters since 1901, only Bonds, Ruth, Hornsby and Williams have had a better one.',
@@ -68,6 +63,7 @@ export const COPY = {
   ask: {
     title: 'Settle an argument',
     scout: { title: 'Who owns whom', body: 'Matt Olson is 0 for 24 with 16 strikeouts against Gerrit Cole in the regular season. Pick a pitcher and a hitter in Matchup Scout.' },
+    mates: { title: 'Who played with whom', body: 'Pick any two big leaguers through 2025 and get the shortest chain of teammates between them. Cy Young is eight teammates from Paul Skenes.' },
     streaks: { title: 'The last time your club did it', body: 'Give Streak Finder a club, a stat and a number of games in a row.' },
     log: { title: 'Plays going back to 1961', body: 'Use Ask the Play Log to search by batter, pitcher, count and more.' },
   },

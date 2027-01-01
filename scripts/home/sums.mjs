@@ -35,7 +35,13 @@ export const power = ({ champions }) =>
 const HIT = /^(singled|doubled|tripled|homered)/
 export function longShots({ plays }) {
   const all = plays.filter((p) => p.li >= 9.99 && !p.top && p.inn >= 9)
-  return { hits: all.filter((p) => HIT.test(p.what)).length, of: all.length }
+  const turns = all
+    .sort((a, b) => a.d.localeCompare(b.d))
+    .map((p) => ({
+      id: p.bid, name: p.bn, pitcher: p.pn, hit: HIT.test(p.what), what: p.what,
+      date: p.d, inning: p.inn, away: p.aw, home: p.hm, runs: [p.as, p.hs],
+    }))
+  return { hits: turns.filter((t) => t.hit).length, of: turns.length, turns }
 }
 
 // How many of the ten best run differentials since `since` won the World Series.
