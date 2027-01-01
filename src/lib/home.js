@@ -10,3 +10,7 @@
 export function goHome(path = '/') {
   window.location.assign(path)
 }
+
+// The season the offseason home page's findings are about (lib/data/home-findings.json). The
+// landing page shows only in the winter after it; move it when gen-home-findings.mjs is rerun.
+export const HOME_SEASON = 2026

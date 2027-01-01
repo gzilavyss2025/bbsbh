@@ -5,6 +5,7 @@ import { useDocumentTitle } from '../../hooks/useDocumentTitle.js'
 import { getJson } from '../../api/statsapi.js'
 import { loadTeamSeasons } from '../../api/team/seasons.js'
 import { findChain, missingFrom } from '../../lib/teammates/chain.js'
+import { featuredChain, pairFromQuery, teammatesPath } from '../../lib/teammates/featured.js'
 import { SiteHeader } from '../../components/chrome/SiteHeader.jsx'
 import { SiteSearchModal } from '../../components/chrome/SiteSearch.jsx'
 import { ReportFooter } from '../../components/chrome/ReportFooter.jsx'
@@ -31,7 +32,9 @@ async function search(a, b) {
     const who = [a, b].filter((p) => absent.includes(p.id)).map((p) => p.name)
     return { pair, chain: null, absent: who, throughSeason: data.throughSeason, credit: data.credit }
   }
-  const chain = findChain(data, a.id, b.id, MAX_LINKS)
+  const found = findChain(data, a.id, b.id, MAX_LINKS)
+  // The home page's pairs show the home page's chain, one of several just as short.
+  const chain = featuredChain(a.id, b.id, found) ?? found
   if (!chain) return { pair, chain: null, credit: data.credit }
   const ids = chain.filter((_, i) => i % 2 === 0)
   const names = new Map([[a.id, a.name], [b.id, b.name]])
@@ -54,7 +57,7 @@ async function search(a, b) {
 // score, so this is an open surface (ADR-0034): no SealBox.
 export function TeammatesPage() {
   useDocumentTitle('Six Degrees of Teammates')
-  const [picks, setPicks] = useState([null, null])
+  const [picks, setPicks] = useState(() => pairFromQuery(window.location.search))
   const [open, setOpen] = useState(null)
   const [a, b] = picks
   const result = useAsync(() => (a && b ? search(a, b) : Promise.resolve(null)), [a?.id, b?.id])
@@ -92,7 +95,10 @@ export function TeammatesPage() {
             placeholder: 'Search players',
             accept: (person) => person.id !== picks[1 - open]?.id,
             onPick: (person) => {
-              setPicks((p) => p.map((x, i) => (i === open ? person : x)))
+              const next = picks.map((x, i) => (i === open ? person : x))
+              setPicks(next)
+              // The pair rides the query, so a link opens the same chain.
+              if (next[0] && next[1]) window.history.replaceState(window.history.state, '', teammatesPath(...next))
               setOpen(null)
             },
           }}

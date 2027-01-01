@@ -1,0 +1,148 @@
+/* THE OFFSEASON HOME PAGE (components/home/, ADR-0135): a landing page of full-width bands, one
+   finding each. Lazy, so HomeLanding.jsx imports this file and findings.css. The bands, the type
+   and the two-part split are here; each picture is in findings.css. */
+.hl {
+  --hl-gutter: clamp(var(--space-4), 5vw, 80px);
+  --hl-pad: clamp(var(--space-10), 7vw, 104px);
+  --hl-width: 1240px;
+  color: var(--text-heading);
+  overflow-x: clip;
+}
+.hl__bar,
+.hl__foot {
+  max-width: var(--hl-width);
+  margin: 0 auto;
+  padding-inline: var(--hl-gutter);
+  box-sizing: content-box;
+}
+.hl__foot .sitefooter { margin-inline: 0; padding-inline: 0; }
+.hl__nav {
+  display: flex;
+  order: 3;
+  flex: 1 0 100%;
+  gap: var(--space-6);
+}
+.hl__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-family: var(--font-display);
+  font-size: var(--fs-field);
+  letter-spacing: var(--ls-caps);
+  color: var(--text-heading);
+  text-decoration: none;
+}
+.hl__nav a:hover { text-decoration: underline; }
+@media (min-width: 740px) {
+  .hl__nav { order: 0; flex: 0 0 auto; margin-left: var(--space-8); }
+}
+
+/* ---- bands ---- */
+.hl__band { padding: var(--hl-pad) var(--hl-gutter); scroll-margin-top: 0; }
+.hl__in { max-width: var(--hl-width); margin: 0 auto; }
+.hl__band--cards { padding-top: 0; }
+.hl__band--tint,
+.hl__shell {
+  background: var(--accent-tint);
+  border-block: var(--bw-heavy) solid var(--border-stamped);
+}
+.hl__shell { min-height: 100dvh; }
+.hl__band--card {
+  background: var(--surface-card);
+  border-bottom: var(--bw-heavy) solid var(--border-stamped);
+}
+.hl__band--wash { background: var(--surface-stamped-tint); }
+.hl__band--marker { background: var(--marker-on-ink); }
+.hl__band--ink { background: var(--surface-band-deep); color: var(--text-on-band); }
+
+/* ---- type ---- */
+.hl-hero__title,
+.hl__title,
+.hl__cardtitle,
+.hl__asktitle,
+.hl__figure,
+.hl__group {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--w-bold);
+  line-height: var(--lh-score);
+  text-wrap: balance;
+}
+.hl-hero__title { font-size: clamp(48px, 7.4vw, 108px); line-height: var(--lh-display); max-width: 21ch; }
+.hl__title { font-size: clamp(36px, 5vw, 68px); max-width: 20ch; }
+.hl__cardtitle { font-size: var(--fs-h1); }
+.hl__asktitle { font-size: var(--fs-hero-sm); }
+.hl__figure { font-size: clamp(56px, 6vw, 84px); }
+.hl__group { font-size: var(--fs-title-md); }
+.hl__prose,
+.hl__credit {
+  margin: 0;
+  max-width: 52ch;
+  font-family: var(--font-body);
+  font-size: var(--fs-field);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+.hl__credit { max-width: none; padding-top: var(--space-6); font-size: var(--fs-small); color: var(--text-caption); }
+#root .hl__prose,
+#root .hl__credit { text-transform: none } /* caps-exempt: the findings read as sentences */
+.door.hl__door {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--tap-min);
+  padding-inline: 0;
+  font-size: var(--fs-title-sm);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: var(--bw-heavy);
+  text-underline-offset: 5px;
+}
+.hl__band--ink .door.hl__door { color: var(--marker); }
+
+/* A band needs more air than the scale's loosest Stack. */
+.hl__stack { gap: var(--space-5); }
+.hl__stack--wide { gap: var(--space-8); }
+
+/* ---- words beside a picture ---- */
+/* layout-exempt: an authored two-part split, not a run of like cells */
+.hl__split { display: grid; gap: clamp(var(--space-8), 5vw, var(--space-16)); align-items: center; }
+.hl__split > * { min-width: 0; }
+@media (min-width: 900px) {
+  .hl__split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .hl__split--low { align-items: end; }
+}
+
+/* ---- the cards, the three questions, the directory ---- */
+.hl__card { padding-block: var(--space-2); }
+.hl__asks { margin: 0; padding: 0; list-style: none; border-top: var(--bw-heavy) solid var(--border-stamped); }
+.hl__ask {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  border-bottom: var(--bw-heavy) solid var(--border-stamped);
+  color: inherit;
+  text-decoration: none;
+}
+.hl__ask .hl__prose { display: block; padding-top: var(--space-1h); }
+.hl__ask:hover .hl__asktitle { text-decoration: underline; }
+.hl__groups { margin-top: var(--space-8); }
+.hl__groups .hl__group { padding-bottom: var(--space-2); border-bottom: var(--bw-heavy) solid var(--border-stamped); }
+.hl__report {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  border-bottom: var(--bw-hair) solid var(--border-hairline);
+  font-family: var(--font-body);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-snug);
+  color: var(--text-body);
+  text-decoration: none;
+}
+.hl__report:hover { text-decoration: underline; }
+#root .hl__report { text-transform: none } /* caps-exempt: a directory of names, read down the page */
+.hl a:focus-visible { outline: var(--bw-heavy) solid var(--focus-ring); outline-offset: 2px; }
+.hl__band--ink a:focus-visible,
+.hl__band--ink button:focus-visible { outline-color: var(--focus-ring-band); }

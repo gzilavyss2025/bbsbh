@@ -1,0 +1,132 @@
+/* The pictures on the offseason home page (components/home/, ADR-0135), one block per band.
+   landing.css holds the bands and the type. */
+
+/* Set inline on each mark by its chart: a share or a position. */
+.hl { --w: 0; --x: 0; --y: 0; }
+
+/* ---- the chain of teammates ---- */
+.hl-hero__label { font-family: var(--font-display); font-size: var(--fs-field); letter-spacing: var(--ls-caps); }
+.hl-hero__pick { align-items: flex-end; }
+.hl-hero__field { flex: 0 1 15rem; }
+.hl-chain { display: flex; gap: var(--space-2h); margin: 0; padding: 0; list-style: none; }
+.hl-chain__step { position: relative; flex: 1 1 0; min-width: 0; max-width: 200px; }
+.plink.hl-chain__card {
+  display: block;
+  width: 100%;
+  border: var(--bw-heavy) solid var(--border-stamped);
+  background: var(--surface-card);
+  text-align: left;
+}
+.shot.hl-chain__shot { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 0; border-radius: 0; font-size: var(--fs-hero-lg); }
+.shot--fallback.hl-chain__shot { display: flex; align-items: center; justify-content: center; }
+.hl-chain__name {
+  display: block;
+  box-sizing: border-box;
+  min-height: calc(2.1em + 2 * var(--space-2));
+  padding: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-title-md);
+  line-height: var(--lh-tight);
+  color: var(--text-heading);
+}
+/* Sits under the gap between its two players. */
+.hl-chain__link {
+  position: relative;
+  left: calc(50% + var(--space-1h));
+  display: block;
+  margin-top: var(--space-2h);
+  padding: var(--space-1h) var(--space-1);
+  border: var(--bw-heavy) solid var(--border-stamped);
+  background: var(--marker);
+  color: var(--text-on-bright);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+  text-align: center;
+}
+@media (max-width: 899px) {
+  .hl-chain { display: block; }
+  .hl-chain__step { max-width: none; }
+  .plink.hl-chain__card { display: flex; align-items: center; }
+  .shot.hl-chain__shot { flex: none; width: 54px; }
+  .hl-chain__name { min-height: 0; }
+  .hl-chain__link { left: auto; width: max-content; margin: 0 0 0 25px; padding: var(--space-1) var(--space-2h); border-block-width: 0; text-align: left; }
+}
+
+/* ---- the winter strip ---- */
+.hl-winter { --hl-pad: var(--space-6); }
+.hl-winter .hl__in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-8); }
+.hl-winter__facts { display: flex; gap: var(--space-6) var(--space-10); margin: 0; }
+.hl-winter__facts dd { order: -1; margin: 0; font-family: var(--font-mono); font-size: var(--fs-title-lg); line-height: var(--lh-title); }
+/* layout-exempt: the figure sits over its own caption */
+.hl-winter__facts div { display: flex; flex-direction: column; gap: var(--space-1); }
+.hl-winter__facts dt { font-family: var(--font-display); font-size: var(--fs-ui); letter-spacing: var(--ls-caps); line-height: var(--lh-tight); color: var(--text-muted); }
+@media (max-width: 899px) {
+  .hl-winter .hl__in { display: block; }
+  .hl-winter__facts { gap: var(--space-4); margin-bottom: var(--space-3); }
+  .hl-winter__facts div { flex: 1 1 0; }
+  .hl-winter__facts dd { font-size: var(--fs-title-md); }
+}
+
+/* ---- games after elimination ---- */
+/* layout-exempt: a name and a figure over one bar */
+.hl-lost__row { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1h) var(--space-3); align-items: baseline; }
+.hl-lost__club { font-family: var(--font-display); font-size: var(--fs-title-lg); }
+.hl-lost__n { font-family: var(--font-mono); font-size: var(--fs-hero-sm); }
+.hl-lost__bar { grid-column: 1 / -1; width: var(--w); height: 34px; border: var(--bw-heavy) solid var(--border-stamped); }
+.hl-lost__bar--good { background: var(--accent-positive); }
+.hl-lost__bar--bad { background: var(--accent-negative); }
+.hl-lost__bar--mine { background: var(--marker); }
+.btn.hl-lost__pick { padding-inline: 0; }
+
+/* ---- the comeback ---- */
+.hl-ride { margin: 0; }
+.hl-ride__head { padding-bottom: var(--space-2h); font-family: var(--font-display); font-size: var(--fs-h2); }
+.hl-ride__plot { position: relative; }
+.hl-ride__plot svg { display: block; width: 100%; height: clamp(200px, 25vw, 340px); overflow: visible; }
+.hl-ride__half { stroke: var(--graphite-soft); stroke-width: var(--bw-rule); stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+.hl-ride__line { fill: none; stroke: var(--marker); stroke-width: 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hl-ride__tag { position: absolute; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: var(--lh-snug); }
+.hl-ride__tag--half { top: calc(50% - 22px); right: 24%; }
+.hl-ride__tag--low { bottom: var(--space-4); left: var(--x); color: var(--marker); }
+.hl-ride__tag--end { top: 0; right: 4%; color: var(--marker); text-align: right; }
+.hl-ride__innings { display: flex; padding-top: var(--space-2); font-family: var(--font-mono); font-size: var(--fs-small); }
+.hl-ride__innings span { flex: 1 1 0; padding-left: var(--space-1); border-left: var(--bw-hair) solid var(--graphite-soft); }
+
+/* ---- one city and 15 states ---- */
+.hl-town { margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--fs-small); line-height: var(--lh-compact); }
+.hl-town__row { display: flex; align-items: center; gap: var(--space-2); min-height: 21px; }
+.hl-town__row > span:first-child { flex: 0 0 clamp(118px, 13vw, 176px); }
+.hl-town__bar { width: calc((100% - 210px) * var(--w)); height: 12px; background: var(--text-heading); }
+.hl-town__row--lead { min-height: 38px; font-size: var(--fs-body); }
+.hl-town__row--lead .hl-town__bar { box-sizing: border-box; height: 26px; background: var(--accent-negative); border: var(--bw-heavy) solid var(--border-stamped); }
+@media (max-width: 899px) {
+  .hl-town__bar { width: calc((100% - 160px) * var(--w)); }
+}
+
+/* ---- champions by home run rate ---- */
+.hl-power { margin: 0; }
+.hl-power__note { margin: 0; font-family: var(--font-mono); font-size: var(--fs-ui); line-height: var(--lh-snug); color: var(--text-muted); }
+.hl-power__plot { position: relative; height: clamp(190px, 20vw, 280px); margin: var(--space-4) var(--space-2h); background: linear-gradient(var(--border-rule), var(--border-rule)) center / 100% var(--bw-hair) no-repeat; }
+.hl-power__dot {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  translate: -50% -50%;
+  border: var(--bw-heavy) solid var(--text-heading);
+  border-radius: var(--radius-pill);
+  background: var(--accent-positive);
+}
+.hl-power__dot--last { width: 20px; height: 20px; background: var(--marker); }
+.hl-power__years { position: relative; height: 1.6em; margin: 0 var(--space-2h) var(--space-2); font-family: var(--font-mono); font-size: var(--fs-ui); }
+.hl-power__years span { position: absolute; left: var(--x); translate: -50% 0; white-space: nowrap; }
+.hl-power__years .is-end { right: calc(-1 * var(--space-2h)); left: auto; translate: none; }
+
+/* ---- Gameday ---- */
+.btn.hl-gd__next { --btn-fill: var(--marker); --btn-ink: var(--text-on-bright); --btn-edge: var(--marker); --btn-fill-hover: var(--marker); }
+.hl-gd { justify-self: center; width: min(100%, 390px); border: var(--bw-heavy) solid var(--border-stamped); box-shadow: var(--shadow-stamped-soft); }
+.hl-gd img { display: block; width: 100%; height: auto; }
+.hl-gd img[hidden] { display: none; }
