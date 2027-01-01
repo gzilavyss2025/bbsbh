@@ -9,14 +9,18 @@ import { Band } from './Band.jsx'
 import { COPY } from './copy.js'
 
 // Where the winter stands, off MLB's own season dates, and the three doors a fan wants in it.
-export function WinterStrip({ winter, games }) {
+export function WinterStrip({ today, winter, games }) {
   const linkProps = useRouteLink()
   const [finding, setFinding] = useState(false)
-  const days = (n) => (n > 0 ? `${n} ${n === 1 ? 'day' : 'days'}` : null)
-  const lockedOut = lockoutView(winter.today, winter.openingDay)?.lockedOutDays
+  // A dash holds the figure's place until the dates are in.
+  const days = (date) => {
+    const n = winter ? daysBetween(today, date) : null
+    return winter ? n > 0 && `${n} ${n === 1 ? 'day' : 'days'}` : '–'
+  }
+  const lockedOut = lockoutView(today, winter?.openingDay)?.lockedOutDays
   const facts = [
-    [days(daysBetween(winter.today, winter.openingDay)), COPY.winter.opener],
-    [days(daysBetween(winter.today, winter.springStartDate)), COPY.winter.spring],
+    [days(winter?.openingDay), COPY.winter.opener],
+    [days(winter?.springStartDate), COPY.winter.spring],
     [lockedOut > 0 ? `Day ${lockedOut}` : null, COPY.winter.lockout],
   ].filter(([v]) => v)
   return (

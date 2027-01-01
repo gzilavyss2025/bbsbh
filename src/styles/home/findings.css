@@ -124,6 +124,7 @@
 
 /* ---- Gameday ---- */
 .btn.hl-gd__next { --btn-fill: var(--marker); --btn-ink: var(--text-on-bright); --btn-edge: var(--marker); --btn-fill-hover: var(--marker); }
-.hl-gd { justify-self: center; width: min(100%, 390px); border: var(--bw-heavy) solid var(--border-stamped); box-shadow: var(--shadow-stamped-soft); }
-.hl-gd img { display: block; width: 100%; height: auto; }
-.hl-gd img[hidden] { display: none; }
+/* layout-exempt: two screens in one cell, one seen at a time */
+.hl-gd { display: grid; justify-self: center; width: min(100%, 390px); border: var(--bw-heavy) solid var(--border-stamped); box-shadow: var(--shadow-stamped-soft); }
+.hl-gd img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.hl-gd img[hidden] { visibility: hidden; }

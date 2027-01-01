@@ -38,15 +38,13 @@
 }
 
 /* ---- bands ---- */
-.hl__band { padding: var(--hl-pad) var(--hl-gutter); scroll-margin-top: 0; }
+.hl__band { padding: var(--hl-pad) var(--hl-gutter); }
 .hl__in { max-width: var(--hl-width); margin: 0 auto; }
 .hl__band--cards { padding-top: 0; }
-.hl__band--tint,
-.hl__shell {
+.hl__band--tint {
   background: var(--accent-tint);
   border-block: var(--bw-heavy) solid var(--border-stamped);
 }
-.hl__shell { min-height: 100dvh; }
 .hl__band--card {
   background: var(--surface-card);
   border-bottom: var(--bw-heavy) solid var(--border-stamped);

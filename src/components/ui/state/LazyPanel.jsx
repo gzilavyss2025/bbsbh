@@ -5,7 +5,8 @@ import { reportCrash } from '../../../lib/crash/report.js'
 // height (`.slate-reserve--{reserve}`, 25-wide-layout.css) so the games below do
 // not jump; if the chunk fails to load (a 404 after a deploy, a phone gone
 // offline) the panel is simply absent — it never takes the slate down
-// (MoveRow.jsx's WireFactsBoundary is the same rule).
+// (MoveRow.jsx's WireFactsBoundary is the same rule). `onFail` tells a page that has something to
+// draw instead.
 export class PanelBoundary extends Component {
   state = { failed: false }
 
@@ -16,6 +17,7 @@ export class PanelBoundary extends Component {
   componentDidCatch() {
     // The crash signal (#2514): the kind only, never the error (lib/crash/report.js).
     reportCrash({ kind: 'render' })
+    this.props.onFail?.()
   }
 
   render() {
@@ -23,9 +25,9 @@ export class PanelBoundary extends Component {
   }
 }
 
-export function LazyPanel({ reserve, children }) {
+export function LazyPanel({ reserve, onFail, children }) {
   return (
-    <PanelBoundary>
+    <PanelBoundary onFail={onFail}>
       <Suspense fallback={<div aria-hidden="true" className={`slate-reserve slate-reserve--${reserve}`} />}>
         {children}
       </Suspense>

@@ -15,8 +15,7 @@ export function LostSeptembers({ data }) {
   const fewest = ranked[0]
   const most = ranked.at(-1)
   const ends = [fewest.id, most.id]
-  const mine = hasClubOpinion && !ends.includes(favoriteTeamId) ? favoriteTeamId : null
-  const [picked, setPicked] = useState(mine)
+  const [picked, setPicked] = useState(hasClubOpinion ? favoriteTeamId : null)
   const extra = ranked.find((c) => c.id === picked && !ends.includes(c.id))
   const row = ({ id, n }, tone) => (
     <div key={tone} className="hl-lost__row">

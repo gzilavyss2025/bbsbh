@@ -1,14 +1,16 @@
 // The offseason home page's sums, pure: each takes a report's file and returns what the home page
 // shows. gen-home-findings.mjs writes them; test/home-landing.test.js holds the page's words
 // to the written file.
+import { summarize } from '../../src/api/eliminated/eliminated.js'
+import { batterWon, momentParts } from '../../src/api/tensest/tensest.js'
 import { decodeShape } from '../../src/lib/wildrides/shape.js'
 
 // Games each club played after it was out, every season on file: { first, clubs: { teamId: games } }.
+// The report's own sum, so the two pages cannot differ.
 export function elimination({ first, seasons }) {
-  const clubs = {}
-  for (const season of Object.values(seasons))
-    for (const [id, club] of Object.entries(season)) clubs[id] = (clubs[id] ?? 0) + club.rows.length
-  return { first, clubs }
+  const years = Object.keys(seasons).map(Number)
+  const clubs = summarize({ seasons }, Math.min(...years), Math.max(...years))
+  return { first, clubs: Object.fromEntries(clubs.map((c) => [c.teamId, c.outGames])) }
 }
 
 // One town against every US state: how many big leaguers were born there, and the states with
@@ -17,7 +19,6 @@ export function outdoneStates(places, slug, states) {
   const count = (ps) => ps.reduce((n, p) => n + p.players.length, 0)
   const town = places.find((p) => p.slug === slug)
   return {
-    name: town.name,
     players: town.players.length,
     states: Object.entries(states)
       .map(([st, ps]) => [st, count(ps)])
@@ -32,16 +33,16 @@ export const power = ({ champions }) =>
 
 // The top of the leverage scale (9.99) in the bottom of the 9th or later IS one situation: bases
 // loaded, two outs, home club down one.
-const HIT = /^(singled|doubled|tripled|homered)/
 export function longShots({ plays }) {
   const all = plays.filter((p) => p.li >= 9.99 && !p.top && p.inn >= 9)
   const turns = all
     .sort((a, b) => a.d.localeCompare(b.d))
     .map((p) => ({
-      id: p.bid, name: p.bn, pitcher: p.pn, hit: HIT.test(p.what), what: p.what,
-      date: p.d, inning: p.inn, away: p.aw, home: p.hm, runs: [p.as, p.hs],
+      id: p.bid, name: p.bn, pitcher: p.pn, what: p.what,
+      result: momentParts(p).prep === 'off' ? 'hit' : batterWon(p) ? 'safe' : 'out',
+      date: p.d, inning: p.inn, away: p.aw, home: p.hm, runs: [p.as, p.hs], game: p.gn,
     }))
-  return { hits: turns.filter((t) => t.hit).length, of: turns.length, turns }
+  return { hits: turns.filter((t) => t.result === 'hit').length, of: turns.length, turns }
 }
 
 // How many of the ten best run differentials since `since` won the World Series.

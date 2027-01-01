@@ -4,7 +4,7 @@ import findings from '../../lib/data/home-findings.json'
 import { PAGE_GROUPS } from '../../lib/reportPages.js'
 import { useRouteLink } from '../../lib/nav.js'
 import { slatePath } from '../../lib/route.js'
-import { FEATURED_CHAINS, FEATURED_NAMES, teammatesPath } from '../../lib/teammates/featured.js'
+import { FEATURED_PAIR, teammatesPath } from '../../lib/teammates/featured.js'
 import { scoutPath } from '../../lib/scout/path.js'
 import { SiteHeader } from '../chrome/SiteHeader.jsx'
 import { SiteFooter } from '../chrome/SiteFooter.jsx'
@@ -23,8 +23,6 @@ import { Band, Finding } from './Band.jsx'
 import { COPY } from './copy.js'
 
 const GROUPS = PAGE_GROUPS.filter((g) => g.id !== 'yours')
-// Cy Young to Paul Skenes, the pair the words name.
-const MATES = [FEATURED_CHAINS[2][0], FEATURED_CHAINS[2].at(-1)].map((id) => ({ id, name: FEATURED_NAMES[id] }))
 const REPORTS = GROUPS.reduce((n, g) => n + g.pages.length, 0)
 
 // The brand bar, with the page's own links. Reports and Gameday jump down the page and leave the
@@ -53,20 +51,19 @@ function Bar({ games }) {
 
 // THE OFFSEASON HOME PAGE (ADR-0135): bare '/' in the MLB winter. One finding per section, each a
 // door onto the report it came from. An open page, not a scoring surface (ADR-0034): no SealBox.
+// `winter` (MLB's season dates) is null until the slate's loader has it: only the strip waits.
 // The slate with its level ladder is one tap away, at today's dated address ("Games").
-export function HomeLanding({ winter, onShowLogos }) {
+export function HomeLanding({ today, winter, onShowLogos }) {
   const linkProps = useRouteLink()
-  const games = slatePath(winter.today)
+  const games = slatePath(today)
   const { stretch, rings, longShots, scout } = findings
   const cards = [
     { ...COPY.cards.stretch, figure: stretch.figure, path: stretch.path },
     { ...COPY.cards.rings, figure: `${rings.rings} of ${rings.of}`, path: '/run-differential' },
   ]
-  const scoutPair = scoutPath(scout)
-
   const asks = [
-    { ...COPY.ask.scout, path: scoutPair },
-    { ...COPY.ask.mates, path: teammatesPath(...MATES) },
+    { ...COPY.ask.scout, path: scoutPath(scout) },
+    { ...COPY.ask.mates, path: teammatesPath(...FEATURED_PAIR) },
     { ...COPY.ask.streaks, path: '/streaks' },
     { ...COPY.ask.log, path: '/research' },
   ]
@@ -76,7 +73,7 @@ export function HomeLanding({ winter, onShowLogos }) {
       <Bar games={games} />
       <main>
         <ClutchHero data={longShots} />
-        <WinterStrip winter={winter} games={games} />
+        <WinterStrip today={today} winter={winter} games={games} />
         <LostSeptembers data={findings.elimination} />
         <RideChart ride={findings.ride} />
         <Finding tone="marker" words={COPY.town} path="/from">
@@ -133,20 +130,9 @@ export function HomeLanding({ winter, onShowLogos }) {
         </Band>
       </main>
       <div className="hl__foot">
-        <p className="hl__credit">Teammate data from Retrosheet (www.retrosheet.org).</p>
+        <p className="hl__credit">{findings.credit}</p>
         <SiteFooter onShowLogos={onShowLogos} />
       </div>
-    </div>
-  )
-}
-
-// What holds the page while the slate is still deciding that it is winter: the bar and the hero's
-// ground, a screen tall, so nothing below jumps when the landing page draws.
-export function HomeLandingShell({ today }) {
-  return (
-    <div className="hl" aria-busy="true">
-      <Bar games={slatePath(today)} />
-      <div className="hl__shell" />
     </div>
   )
 }

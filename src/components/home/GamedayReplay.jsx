@@ -23,13 +23,13 @@ export function GamedayReplay({ clubGames }) {
   const words = COPY.gameday
   return (
     <Band tone="ink" id="gameday">
-      <div className="hl__split hl__split--device">
+      <div className="hl__split">
         <Stack gap="loose" className="hl__stack">
           <h2 className="hl__title">{words.title}</h2>
           {words.body.map((t) => <p key={t} className="hl__prose">{t}</p>)}
           <Cluster gap="base">
             <Button className="hl-gd__next" onClick={() => setStep(1 - step)}>{step ? words.back : words.next}</Button>
-            <Button href={PATH} {...linkProps(PATH)}>{words.open}</Button>
+            <Button {...linkProps(PATH)}>{words.open}</Button>
           </Cluster>
           {own && (
             <Door className="hl__door" {...linkProps(gamePath(own[0], teamAbbr({ id: own[1] }), teamAbbr({ id: own[2] }), 'top1'))}>
@@ -38,7 +38,7 @@ export function GamedayReplay({ clubGames }) {
           )}
         </Stack>
         <div className="hl-gd" aria-live="polite">
-          {/* Both screens stay mounted, so the second is loaded before it is asked for. */}
+          {/* Stacked, and hidden by visibility: an image with no box would not load until it was asked for. */}
           {words.alt.map((alt, i) => (
             <img key={alt} src={`/home/gameday-${i + 1}.webp`} alt={alt} width="780" height="1524" loading="lazy" decoding="async" hidden={i !== step} />
           ))}

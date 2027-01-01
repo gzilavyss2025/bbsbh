@@ -5,9 +5,9 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { COPY } from '../src/components/home/copy.js'
 import { turnStory } from '../src/components/home/turnStory.js'
-import { HOME_SEASON } from '../src/lib/home.js'
+import { HOME_SEASON, HOME_UNTIL, inHomeWinter } from '../src/lib/home.js'
 import { findChain } from '../src/lib/teammates/chain.js'
-import { FEATURED_CHAINS, FEATURED_NAMES, featuredChain, pairFromQuery, teammatesPath } from '../src/lib/teammates/featured.js'
+import { FEATURED_CHAIN, FEATURED_PAIR, featuredChain, pairFromQuery, teammatesPath } from '../src/lib/teammates/featured.js'
 import { clubGames, elimination, longShots, outdoneStates, runDiffRings } from '../scripts/home/sums.mjs'
 import { encodeShape } from '../src/lib/wildrides/shape.js'
 
@@ -33,9 +33,9 @@ test('every number written into the copy is the number in the findings', () => {
   assert.deepEqual(power.filter(([, , rank]) => rank === 30).map(([y, id]) => [y, id]), [[2012, 137], [2026, 158]])
   assert.match(COPY.hero.title, new RegExp(`${shots.hits} for ${shots.of}$`))
   assert.deepEqual([shots.of, shots.hits, shots.turns.length], [14, 3, 14]) // spelled out in the body
-  assert.deepEqual(shots.turns.filter((t) => t.hit).map((t) => t.name), ['Brandon Lowe', 'Kyle Tucker', 'Jackson Chourio'])
-  assert.ok(shots.turns.filter((t) => t.hit).every((t) => t.what.startsWith('singled'))) // the card says Single
-  assert.equal((FEATURED_CHAINS[2].length - 1) / 2, 8) // Young to Skenes, in COPY.ask.mates
+  assert.deepEqual(shots.turns.filter((t) => t.result === 'hit').map((t) => t.name), ['Brandon Lowe', 'Kyle Tucker', 'Jackson Chourio'])
+  assert.ok(shots.turns.filter((t) => t.result === 'hit').every((t) => t.what.startsWith('singled'))) // the card says Single
+  assert.equal((FEATURED_CHAIN.length - 1) / 2, 8) // Young to Skenes, in COPY.ask.mates
   assert.deepEqual([rings.rings, rings.of, rings.since], [2, 10, 1995])
 })
 
@@ -44,19 +44,22 @@ test('the house style: no em dashes, no exclamation points', () => {
   assert.doesNotMatch(words, /[—!]/)
 })
 
-test('every featured chain is real, and as short as the shortest', () => {
+test('the featured chain is real, and as short as the shortest', () => {
   const index = new Map(teams.players.map((id, i) => [id, i]))
-  for (const chain of FEATURED_CHAINS) {
-    for (let i = 0; i + 2 < chain.length; i += 2) {
-      const [a, label, b] = chain.slice(i, i + 3)
-      const together = teams.teamSeasons.some((r) => r[1] === label && r[2].includes(index.get(a)) && r[2].includes(index.get(b)))
-      assert.ok(together, `${FEATURED_NAMES[a]} and ${FEATURED_NAMES[b]}, ${label}`)
-    }
-    const found = findChain(teams, chain[0], chain.at(-1))
-    assert.equal(found.length, chain.length)
-    assert.equal(featuredChain(chain[0], chain.at(-1), found), chain)
+  const chain = FEATURED_CHAIN
+  for (let i = 0; i + 2 < chain.length; i += 2) {
+    const [a, label, b] = chain.slice(i, i + 3)
+    assert.ok(teams.teamSeasons.some((r) => r[1] === label && r[2].includes(index.get(a)) && r[2].includes(index.get(b))), `${a} and ${b}, ${label}`)
   }
-  assert.equal(featuredChain(121578, 660271, [1, 'x', 2]), null)
+  assert.deepEqual([chain[0], chain.at(-1)], FEATURED_PAIR.map((p) => p.id))
+  const found = findChain(teams, chain[0], chain.at(-1))
+  assert.equal(featuredChain(chain[0], chain.at(-1), found), chain)
+  assert.equal(featuredChain(chain[0], chain.at(-1), found.slice(2)), null)
+  assert.equal(featuredChain(1, chain.at(-1), found), null)
+})
+
+test('the home page shows in one winter only', () => {
+  assert.deepEqual(['2026-10-31', '2026-11-01', '2027-01-01', '2027-02-18', HOME_UNTIL, '2027-11-15'].map(inHomeWinter), [false, true, true, true, false, false])
 })
 
 test('a pair round-trips through the teammates address', () => {
@@ -76,6 +79,12 @@ test('the sums behind the findings', () => {
   const play = { li: 9.99, top: false, inn: 9, what: 'singled to left', d: 'd2' }
   const shots = longShots({ plays: [play, { ...play, what: 'struck out', d: 'd1' }, { ...play, top: true }, { ...play, li: 5 }] })
   assert.deepEqual([shots.hits, shots.of, shots.turns.map((t) => t.date)], [1, 2, ['d1', 'd2']])
+  // The report's own wording: a homer is a hit, a walk is neither a hit nor an out.
+  const result = (what, more) => longShots({ plays: [{ ...play, what, ...more }] }).turns[0]
+  assert.equal(result('hit a grand slam to left').result, 'hit')
+  assert.equal(result('walked in a run').result, 'safe')
+  assert.equal(result('struck out looking').result, 'out')
+  assert.equal(result('singled', { gn: 2 }).game, 2)
   const row = (season, diff, ring) => ({ season, diff, postseason: { ring } })
   assert.deepEqual(runDiffRings({ rows: [row(1990, 999, true), row(2000, 9, true), row(2001, 8, false), row(2002, 1, true)] }, 1995, 2), { since: 1995, rings: 1, of: 2 })
 })
@@ -93,8 +102,8 @@ test('a hitter’s story reads as a sentence, the winner’s runs first', () => 
   const club = (id) => ({ 1: 'Padres', 2: 'Brewers' })[id]
   const turn = { name: 'A B', pitcher: 'C D', inning: 9, away: 1, home: 2 }
   assert.equal(
-    turnStory({ ...turn, hit: true, what: 'singled to center, scoring X and Y', runs: [3, 4] }, club),
+    turnStory({ ...turn, what: 'singled to center, scoring X and Y', runs: [3, 4] }, club),
     'A B singled to center off C D in the 9th, scoring X and Y. Final: Brewers 4, Padres 3.',
   )
-  assert.equal(turnStory({ ...turn, hit: false, what: 'popped out to first', runs: [4, 3] }, club), 'A B popped out to first against C D in the 9th. Final: Padres 4, Brewers 3.')
+  assert.equal(turnStory({ ...turn, what: 'popped out to first', runs: [4, 3] }, club), 'A B popped out to first against C D in the 9th. Final: Padres 4, Brewers 3.')
 })

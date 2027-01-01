@@ -4,12 +4,13 @@
 // committed file, so the home page and the report it opens cannot disagree. The words are
 // in src/components/home/copy.js, written by hand, one season at a time.
 //
-// Run by hand once the season's reports are final (November), then set HOME_SEASON in
+// Run by hand once the season's reports are final (November), then set HOME_SEASON and HOME_UNTIL in
 // src/lib/home.js. Until both are done the next winter shows the plain offseason page:
 //   node scripts/home/gen-home-findings.mjs --season=2026
 import { join } from 'node:path'
 import { readdirSync, readFileSync } from 'node:fs'
 import { writeJsonAtomic } from '../lib/io.js'
+import { RETROSHEET_CREDIT } from '../lib/open-data/credits.mjs'
 import { getJson } from '../lib/statsapi.mjs'
 import { parseArgs, strOpt } from '../lib/args.mjs'
 import { buildRide, RIDE_FIELDS } from '../../src/lib/wildrides/ride.js'
@@ -60,6 +61,7 @@ const out = {
   stretch: byHand.stretch,
   rings: runDiffRings(data('run-differential.json'), 1995),
   scout: byHand.scout,
+  credit: RETROSHEET_CREDIT, // the teammate data's, word for word
   clubGames: clubGames(data(`wild-rides/${season}-shapes.json`).games),
 }
 await writeJsonAtomic(join(root, 'src', 'lib', 'data', 'home-findings.json'), out)

@@ -19,9 +19,10 @@ export function ClutchHero({ data }) {
   const [at, setAt] = useState(data.turns.length - 1)
   const t = data.turns[at]
   const words = COPY.hero
-  const game = gamePath(t.date, teamAbbr({ id: t.away }), teamAbbr({ id: t.home }), `bottom${t.inning}`)
+  // Gameday keeps extra innings locked until the 9th is played (ADR-0008), so those open there.
+  const game = gamePath(t.date, teamAbbr({ id: t.away }), teamAbbr({ id: t.home }), `bottom${Math.min(t.inning, 9)}`, t.game)
   return (
-    <Band tone="tint" className="hl-hero">
+    <Band tone="tint">
       <Stack gap="loose" className="hl__stack">
         <h1 className="hl-hero__title">{words.title}</h1>
         <p className="hl__prose">{words.body}</p>
@@ -30,13 +31,13 @@ export function ClutchHero({ data }) {
             <li key={`${p.date}:${p.id}`}>
               <button
                 type="button"
-                className={`hl-clutch__card${p.hit ? ' is-hit' : ''}`}
+                className={`hl-clutch__card${p.result === 'hit' ? ' is-hit' : ''}`}
                 aria-pressed={i === at}
                 onClick={() => setAt(i)}
               >
                 <Headshot personId={p.id} name={p.name} teamId={p.home} className="hl-clutch__shot" />
                 <span className="hl-clutch__name">{p.name}</span>
-                <span className="hl-clutch__mark">{p.hit ? words.hit : words.out}</span>
+                <span className="hl-clutch__mark">{words.results[p.result]}</span>
               </button>
             </li>
           ))}
@@ -47,7 +48,7 @@ export function ClutchHero({ data }) {
         </div>
         <Cluster gap="base">
           <Door className="hl__door" {...linkProps('/pressure-moments')}>{words.link}</Door>
-          <Door className="hl__door" {...linkProps(game)}>{words.game}</Door>
+          <Door className="hl__door" {...linkProps(game)}>{t.inning > 9 ? words.extras : words.game}</Door>
         </Cluster>
       </Stack>
     </Band>

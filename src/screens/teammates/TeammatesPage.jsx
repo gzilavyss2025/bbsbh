@@ -33,7 +33,7 @@ async function search(a, b) {
     return { pair, chain: null, absent: who, throughSeason: data.throughSeason, credit: data.credit }
   }
   const found = findChain(data, a.id, b.id, MAX_LINKS)
-  // The home page's pairs show the home page's chain, one of several just as short.
+  // The home page's pair gets the chain with the best names, one of several just as short.
   const chain = featuredChain(a.id, b.id, found) ?? found
   if (!chain) return { pair, chain: null, credit: data.credit }
   const ids = chain.filter((_, i) => i % 2 === 0)

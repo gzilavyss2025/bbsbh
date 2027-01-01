@@ -8,10 +8,10 @@ export const COPY = {
   hero: {
     title: 'Bases loaded, two outs, down one: 3 for 14',
     body: 'Fourteen home hitters came up that way in the 9th or later in 2026, postseason included. Brandon Lowe, Kyle Tucker and Jackson Chourio singled, and the other 11 made the last out. Pick a name to see how it went. Tally is free and made for people who keep score by hand.',
-    hit: 'Single',
-    out: 'Out',
+    results: { hit: 'Single', safe: 'Safe', out: 'Out' },
     link: 'See the biggest at-bats',
     game: 'Play this inning in Gameday',
+    extras: 'Pick it up in the 9th in Gameday',
   },
   winter: {
     opener: 'to planned opener',
