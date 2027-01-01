@@ -22,8 +22,9 @@ const AccountButton = isClerkEnabled
 // ride on the same row so site-wide search, the Game Log, and the standalone
 // pages (standings, prospects, etc.) are reachable from anywhere (the slate
 // gets its own copy in its topbar — see GameSelect — since it doesn't render
-// SiteHeader).
-export function SiteHeader() {
+// SiteHeader). `children` is a page's own links, drawn between the mark and the icons (the
+// offseason home page's).
+export function SiteHeader({ children }) {
   return (
     <div className="sitebar">
       <button
@@ -34,6 +35,7 @@ export function SiteHeader() {
       >
         <TallyLockup height={22} />
       </button>
+      {children}
       <div className="sitebar__actions">
         <SiteSearchButton />
         <LogbookButton />

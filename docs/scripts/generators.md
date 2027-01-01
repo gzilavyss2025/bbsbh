@@ -104,6 +104,9 @@ don't run these by hand.
 > in the PR body so the committed data is reviewable rather than just present. A
 > generator merged with an empty surface waiting for its first cron is a feature
 > that ships broken and looks finished.
+- `home/gen-home-findings.mjs` → `src/lib/data/home-findings.json` — the offseason landing page's
+  findings (ADR-0135), worked out from the reports' own files. Hand-run each November, with the words
+  in `src/components/home/copy.js` and `HOME_SEASON` and `HOME_UNTIL` in `src/lib/home.js`.
 - `gen-top-free-agents.mjs` → `public/data/top-free-agents.json` — the MLB offseason
   home page's "Top free agents" block: six unsigned major leaguers per group (SP, RP,
   CL by `freeAgentRole`, C, IF, OF, DH, and across all), by WAR, each with the player hover card's four season stats.

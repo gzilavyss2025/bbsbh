@@ -1,4 +1,5 @@
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { preload } from 'react-dom'
 import { lazyNamed } from '../lib/react/lazyNamed.js'
 import { useNav } from '../lib/nav.js'
 import { slatePath, teamPath } from '../lib/route.js'
@@ -11,6 +12,7 @@ import { useSlateDay } from '../hooks/slate/useSlateDay.js'
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js'
 import { useFavoriteTeam } from '../hooks/preferences/useFavoriteTeam.js'
 import { toApiDate, addDays, humanDate } from '../lib/dates.js'
+import { MVP_PHOTOS, championPhotoUrl } from '../lib/postseason/mvpLine.js'
 import { slateWaitsOnSeasonRow } from '../lib/postseason/capSlateDate.js'
 import { usePostseasonBracket } from '../hooks/postseason/usePostseasonBracket.js'
 import { bracketOpensByItself, offDayAliveTeams } from '../lib/postseason/bracketDisplay.js'
@@ -27,7 +29,7 @@ import { SiteSearchButton } from '../components/chrome/SiteSearch.jsx'
 import { SiteMenuButton } from '../components/chrome/SiteMenu.jsx'
 import { LogbookButton } from '../components/chrome/LogbookButton.jsx'
 import { LazyPanel } from '../components/ui/state/LazyPanel.jsx'
-import { goHome } from '../lib/home.js'
+import { goHome, inHomeWinter } from '../lib/home.js'
 import { isClerkEnabled } from '../lib/clerkConfig.js'
 import { SiteFooter } from '../components/chrome/SiteFooter.jsx'
 import { OffDaySection } from '../components/team/OffDaySection.jsx'
@@ -71,6 +73,10 @@ const BracketDock = lazyNamed(() => import('../components/bracket/BracketDock.js
 // season-row chain resolve (#2907).
 const loadOffseasonSlot = () => import('../components/offseason/OffseasonSlot.jsx')
 const OffseasonSlot = lazyNamed(() => import('../components/offseason/OffseasonSlot.jsx'), 'OffseasonSlot')
+
+// THE OFFSEASON HOME PAGE (ADR-0135): bare '/' in the MLB winter. Every other address, today's own
+// dated one included, keeps the slate.
+const HomeLanding = lazyNamed(() => import('../components/home/HomeLanding.jsx'), 'HomeLanding')
 
 // Neither the league nor the date persists anywhere. Both live in the URL
 // ('/aaa/08152026'; a missing league means MLB and a missing date means today,
@@ -186,8 +192,11 @@ export function GameSelect({
   // whichever one you changed the URL still names the exact page on screen.
   // Today is passed as null, which is how slatePath knows to leave the date
   // off (see its header).
-  const goToSlate = (apiDate, level, league = null) =>
-    navigate(slatePath(apiDate === todayStr ? null : apiDate, level, league))
+  // In the MLB winter bare '/' is the home page, not the slate, so MLB's today keeps its date.
+  const goToSlate = (apiDate, level, league = null) => {
+    const bare = apiDate === todayStr && !(level === SPORT_IDS.MLB && inHomeWinter(todayStr))
+    navigate(slatePath(bare ? null : apiDate, level, league))
+  }
   const goToDate = (apiDate) => goToSlate(apiDate, sportId, activeLeagueId)
   // A ladder stop carries a leagueId for the WINTER stop and null for the five
   // ordinary levels, because one stop covers four leagues (issue #1055).
@@ -331,9 +340,17 @@ export function GameSelect({
   const holdForWinter = winterMaybe && (offseason ? loading || isEmptyDay : isEmptyDay)
   // Pending rows only matter where a winter is plausible; an in-season MiLB off day keeps its banner fast.
   const winterWait = winterPending && expectWinter
+  // Bare '/' in the home page's winter. The date alone decides, so the page draws on the first
+  // frame. If it cannot load (offline, say), the slate and its own winter page take over.
+  const [homeFailed, setHomeFailed] = useState(false)
+  const home = date === null && sportId === SPORT_IDS.MLB && inHomeWinter(todayStr) && !homeFailed
   useEffect(() => {
-    if (offseason) loadOffseasonSlot()
-  }, [offseason])
+    if (offseason && !home) loadOffseasonSlot().catch(() => {})
+  }, [offseason, home])
+  // The slate's winter page opens on the champion slide, whose photo URL is static: start it now, not
+  // after the hero's chunk and the postseason schedule land (its LCP, #3042). React dedupes the call.
+  const championPhoto = sportId === SPORT_IDS.MLB && !home ? MVP_PHOTOS[offseason?.seasonEnded] : null
+  if (championPhoto) preload(championPhotoUrl(championPhoto.id), { as: 'image', fetchPriority: 'high' })
 
   // The banner's date always comes from an actual forward schedule scan
   // (fetchNextGameDate), never straight from statsapi's firstDate2ndHalf —
@@ -459,6 +476,14 @@ export function GameSelect({
           onBoxScore={isPastFinal || isSuspended ? () => onPick(g, pickDate, 'boxscore') : null}
         />
       </li>
+    )
+  }
+
+  if (home) {
+    return (
+      <LazyPanel reserve="offseason" onFail={() => setHomeFailed(true)}>
+        <HomeLanding today={todayStr} winter={winterRows} onShowLogos={onShowLogos} />
+      </LazyPanel>
     )
   }
 
